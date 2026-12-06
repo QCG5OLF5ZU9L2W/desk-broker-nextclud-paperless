@@ -21,10 +21,10 @@ class InstallerTests(unittest.TestCase):
                 installer.main()
             manifest=root/'.mozilla/native-messaging-hosts/paperless_send_api.json'
             data=json.loads(manifest.read_text())
-            self.assertEqual(data['allowed_extensions'],['paperless-send@local'])
+            self.assertEqual(data['allowed_extensions'],['send-to-paperless-ngx@paperless-send.local','paperless-send@local'])
             import struct
             message=b'{"id":1,"action":"ping"}'
-            proc=subprocess.run([data['path'],str(manifest),'paperless-send@local'],input=struct.pack('=I',len(message))+message,capture_output=True,check=True)
+            proc=subprocess.run([data['path'],str(manifest),'send-to-paperless-ngx@paperless-send.local'],input=struct.pack('=I',len(message))+message,capture_output=True,check=True)
             length=struct.unpack('=I',proc.stdout[:4])[0]
             self.assertEqual(json.loads(proc.stdout[4:4+length])['version'],'2.0.0')
             unrelated=root/'document.pdf';unrelated.write_bytes(b'keep')

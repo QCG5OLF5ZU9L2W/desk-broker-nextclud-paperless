@@ -65,6 +65,8 @@ _Test credentials for a hosted instance: (fill in if you want to provide one)_
 
 ## Changes in 2.5.0
 
+- Add-on ID is now `send-to-paperless-ngx@paperless-send.local` (this listed AMO entry). The former ID `paperless-send@local` belonged to a separate, unlisted self-distributed entry. The optional native helper (not part of the XPI) allows both IDs during the transition.
+
 - Internationalisation via the standard `browser.i18n` API: `_locales/` for de, en (default_locale), fr, es, nl, pl. All UI strings moved from code to `messages.json`.
 - New file `i18n.js` (≈90 lines, readable): wraps `browser.i18n.getMessage` and localises static HTML via `data-i18n*` attributes using `textContent`/`setAttribute` only. Two messages contain `<strong>`/`<code>`; these are built with `createElement` + `textContent` (no `innerHTML`).
 - Manifest: `default_locale`, `__MSG_extensionDescription__`, `__MSG_browserActionTitle__`. Permissions, CSP, ID, remote hosts and data-collection declaration unchanged.

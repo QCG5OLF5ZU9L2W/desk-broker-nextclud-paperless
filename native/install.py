@@ -9,7 +9,8 @@ import shutil
 import sys
 
 HOST = 'paperless_send_api'
-EXTENSION = 'paperless-send@local'
+# Listed AMO add-on ID first; the former unlisted ID stays allowed for existing installs.
+EXTENSIONS = ['send-to-paperless-ngx@paperless-send.local', 'paperless-send@local']
 
 def main():
     parser = argparse.ArgumentParser(description='Optionalen Paperless-Dateihelfer für Firefox installieren.')
@@ -57,7 +58,7 @@ def main():
         launcher.write_text('#!/bin/sh\nexec ' + shlex.quote(python) + ' -u ' + shlex.quote(str(target)) + ' "$@"\n', encoding='utf-8')
         launcher.chmod(0o700)
     manifest.parent.mkdir(parents=True, exist_ok=True)
-    manifest.write_text(json.dumps({'name': HOST, 'description': 'Paperless Send optional PDF file helper', 'path': str(launcher), 'type':'stdio', 'allowed_extensions':[EXTENSION]}, indent=2), encoding='utf-8')
+    manifest.write_text(json.dumps({'name': HOST, 'description': 'Paperless Send optional PDF file helper', 'path': str(launcher), 'type':'stdio', 'allowed_extensions':EXTENSIONS}, indent=2), encoding='utf-8')
     if os.name == 'nt':
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, registry) as key:
             winreg.SetValueEx(key, '', 0, winreg.REG_SZ, str(manifest))
