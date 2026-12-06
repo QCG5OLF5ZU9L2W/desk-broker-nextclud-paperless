@@ -14,7 +14,7 @@ import sys
 from urllib.parse import unquote, urlsplit
 
 VERSION = '2.0.0'
-EXTENSION = 'paperless-send@local'
+EXTENSIONS = ('send-to-paperless-ngx@paperless-send.local', 'paperless-send@local')
 MAX_BYTES = 100 * 1024 * 1024
 CHUNK = 256 * 1024
 
@@ -172,7 +172,7 @@ def serve(inp, out):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) >= 3 and sys.argv[2] != EXTENSION:
+    if len(sys.argv) >= 3 and sys.argv[2] not in EXTENSIONS:
         sys.exit(1)
     if os.name == 'nt':
         import msvcrt

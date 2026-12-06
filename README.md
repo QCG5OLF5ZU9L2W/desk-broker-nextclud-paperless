@@ -144,6 +144,8 @@ Der optionale Dateihelfer basiert auf Python und Firefox Native Messaging. Der e
 
 Der aktuelle Entwicklungsstand ist Version 2.5.0. Die Oberfläche ist mehrsprachig (Deutsch, Englisch, Französisch, Spanisch, Niederländisch, Polnisch); Firefox wählt automatisch die Sprache des Browsers, andere Sprachen fallen auf Englisch zurück. Die Texte liegen in `extension/_locales/<sprache>/messages.json`.
 
+**Neue Add-on-ID ab 2.5.0:** `send-to-paperless-ngx@paperless-send.local` (öffentlicher AMO-Eintrag „send-to-paperless-ngx“). Firefox behandelt das als neue Erweiterung: Wer 2.4.x installiert hat, installiert 2.5.0 neu, richtet Paperless-Adresse und Profile erneut ein und entfernt danach die alte Version. Wer den optionalen Dateihelfer nutzt, führt dessen Installer (`native/install.py`) einmal erneut aus; der Helfer akzeptiert die neue und die alte ID.
+
 Version 2.4.12 wurde von Mozilla für die private Verteilung („Unlisted“) signiert. Version 2.5.0 ist für die öffentliche Listung auf addons.mozilla.org vorbereitet; Listungstexte, Datenschutzerklärung und Prüferhinweise liegen im Ordner `amo/`.
 
 Eine Signierung oder Freigabe durch Mozilla ist mit dem vorliegenden Paket noch nicht erfolgt. Für eine dauerhafte Installation in regulären Firefox-Versionen muss die XPI zunächst von Mozilla geprüft und signiert werden.
