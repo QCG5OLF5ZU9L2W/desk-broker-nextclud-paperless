@@ -11,9 +11,14 @@
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
+          "personallyIdentifyingInfo",
+          "healthInfo",
+          "financialAndPaymentInfo",
           "browsingActivity",
           "websiteContent",
-          "authenticationInfo"
+          "authenticationInfo",
+          "personalCommunications",
+          "websiteActivity"
         ]
       }
     },

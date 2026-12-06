@@ -36,6 +36,9 @@ No developer servers, no telemetry, no remote code, no `eval`.
 
 ## Data collection declaration
 
+Since 2.5.0 the declaration is identical to the previously listed 2.4.0 (eight categories), because uploaded PDFs may contain personal, financial, health or correspondence data. Summary of the original reasoning:
+
+
 `data_collection_permissions.required`: `browsingActivity` (PDF/download URLs),
 `websiteContent` (PDF bytes), `authenticationInfo` (API token / app password) –
 all transmitted only to the user’s own servers.
@@ -65,6 +68,8 @@ _Test credentials for a hosted instance: (fill in if you want to provide one)_
 
 ## Changes in 2.5.0
 
+- Successor of listed 2.4.0 on this entry. Stored `settings` are read unchanged.
+- Permission change vs. 2.4.0: `<all_urls>` and `tabs` are now required instead of `activeTab` plus optional `https://*/*` (reasons under Permissions). Existing users will see Firefox's permission prompt on update.
 - Add-on ID is now `send-to-paperless-ngx@paperless-send.local` (this listed AMO entry). The former ID `paperless-send@local` belonged to a separate, unlisted self-distributed entry. The optional native helper (not part of the XPI) allows both IDs during the transition.
 
 - Internationalisation via the standard `browser.i18n` API: `_locales/` for de, en (default_locale), fr, es, nl, pl. All UI strings moved from code to `messages.json`.
