@@ -1,4 +1,21 @@
-# Paperless Send 2.4.12 — unlisted signing and source review
+# Paperless Send 2.4.13 — listed submission (addons.mozilla.org)
+
+2.4.12 was signed by Mozilla on the **unlisted** channel. 2.4.13 is intended for the
+**listed** channel. Listing texts, privacy policy and reviewer notes are in `amo/`.
+
+## Change in 2.4.13
+
+- Fix: Paperless “Long Text” (`longtext`) custom fields aborted rendering of the whole
+  custom-field list in Firefox with `setting getter-only property "type"`, because
+  `custom-fields.js` assigned `type` to a `<textarea>`. Regression test covers all ten
+  Paperless field types with Firefox-like read-only `type` on `<textarea>`/`<select>`.
+- Manifest: `browser_specific_settings.gecko_android.strict_min_version` = 142.0
+  (resolves the linter warning about `data_collection_permissions`) and `homepage_url`.
+- Permissions, CSP, extension ID, remote hosts and data-collection declaration unchanged.
+
+---
+
+# Paperless Send 2.4.12 — unlisted signing and source review (signed)
 
 This release is intended for private self-distribution (the **unlisted** channel).
 It has not been submitted or approved by Mozilla in this build session.

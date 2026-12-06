@@ -1,0 +1,886 @@
+TAP version 13
+# Subtest: incoming PDF is adopted while the metadata API is still waiting
+ok 1 - incoming PDF is adopted while the metadata API is still waiting
+  ---
+  duration_ms: 37.50588
+  type: 'test'
+  ...
+# Subtest: incoming PDF load has a visible status before its bytes arrive
+ok 2 - incoming PDF load has a visible status before its bytes arrive
+  ---
+  duration_ms: 3.084366
+  type: 'test'
+  ...
+# Subtest: a missing transfer ticket produces a visible explanation
+ok 3 - a missing transfer ticket produces a visible explanation
+  ---
+  duration_ms: 2.314119
+  type: 'test'
+  ...
+# Subtest: source errors stay visible after metadata succeeds, with a retry action
+ok 4 - source errors stay visible after metadata succeeds, with a retry action
+  ---
+  duration_ms: 2.65996
+  type: 'test'
+  ...
+# Subtest: custom date fields render as date-only controls with working shortcuts
+ok 5 - custom date fields render as date-only controls with working shortcuts
+  ---
+  duration_ms: 4.655378
+  type: 'test'
+  ...
+# Subtest: PDF viewer starts the annotation-safe download watcher automatically
+ok 6 - PDF viewer starts the annotation-safe download watcher automatically
+  ---
+  duration_ms: 3.148417
+  type: 'test'
+  ...
+# Subtest: manually saved annotated file replaces the already selected original
+ok 7 - manually saved annotated file replaces the already selected original
+  ---
+  duration_ms: 5.542133
+  type: 'test'
+  ...
+# Subtest: the next completed Firefox PDF download is selected automatically
+ok 8 - the next completed Firefox PDF download is selected automatically
+  ---
+  duration_ms: 4.897682
+  type: 'test'
+  ...
+# Subtest: protected webmail HTML automatically switches to the new PDF download
+ok 9 - protected webmail HTML automatically switches to the new PDF download
+  ---
+  duration_ms: 4.477137
+  type: 'test'
+  ...
+# Subtest: Enter selects the exact or first matching tag and clears the search
+ok 10 - Enter selects the exact or first matching tag and clears the search
+  ---
+  duration_ms: 4.295206
+  type: 'test'
+  ...
+# Subtest: compact composer exposes a top quick action synchronized with the main action
+ok 11 - compact composer exposes a top quick action synchronized with the main action
+  ---
+  duration_ms: 2.399194
+  type: 'test'
+  ...
+# Subtest: composer registers and seals one batch around all started files
+ok 12 - composer registers and seals one batch around all started files
+  ---
+  duration_ms: 3.5622
+  type: 'test'
+  ...
+# Subtest: custom field search adds by Enter and removing a field clears its value
+ok 13 - custom field search adds by Enter and removing a field clears its value
+  ---
+  duration_ms: 2.759157
+  type: 'test'
+  ...
+# Subtest: correspondent and document type support search, Enter, and removable single selections
+ok 14 - correspondent and document type support search, Enter, and removable single selections
+  ---
+  duration_ms: 3.281587
+  type: 'test'
+  ...
+# Subtest: selected tags disappear from available options and return when their chip is removed
+ok 15 - selected tags disappear from available options and return when their chip is removed
+  ---
+  duration_ms: 5.493069
+  type: 'test'
+  ...
+# Subtest: profile changes show public sharing and restore completion; old profiles disable both
+ok 16 - profile changes show public sharing and restore completion; old profiles disable both
+  ---
+  duration_ms: 2.924894
+  type: 'test'
+  ...
+# Subtest: annotation alternatives are collapsed while automatic download monitoring continues
+ok 17 - annotation alternatives are collapsed while automatic download monitoring continues
+  ---
+  duration_ms: 2.263418
+  type: 'test'
+  ...
+# Subtest: title suggestions load and committed input is cached for the current server
+ok 18 - title suggestions load and committed input is cached for the current server
+  ---
+  duration_ms: 2.4119
+  type: 'test'
+  ...
+# Subtest: date and monetary input display normalized values after leaving the field
+ok 19 - date and monetary input display normalized values after leaving the field
+  ---
+  duration_ms: 2.936481
+  type: 'test'
+  ...
+# Subtest: title autocomplete marks the first match and Enter accepts it without an arrow key
+ok 20 - title autocomplete marks the first match and Enter accepts it without an arrow key
+  ---
+  duration_ms: 4.913418
+  type: 'test'
+  ...
+# Subtest: title autocomplete uses arrow selection, Escape, and mouse selection
+ok 21 - title autocomplete uses arrow selection, Escape, and mouse selection
+  ---
+  duration_ms: 2.468327
+  type: 'test'
+  ...
+# Subtest: calendar and fast date input stay synchronized and retain an optional time
+ok 22 - calendar and fast date input stay synchronized and retain an optional time
+  ---
+  duration_ms: 3.47387
+  type: 'test'
+  ...
+# Subtest: menubar public sharing stays synchronized with the checkbox, expiry and profiles
+ok 23 - menubar public sharing stays synchronized with the checkbox, expiry and profiles
+  ---
+  duration_ms: 2.90818
+  type: 'test'
+  ...
+# Subtest: early check does not block filling or sending and cannot restore a submitted file
+ok 24 - early check does not block filling or sending and cannot restore a submitted file
+  ---
+  duration_ms: 4.564903
+  type: 'test'
+  ...
+# Subtest: early check waits for unlock while leaving the selected file usable
+ok 25 - early check waits for unlock while leaving the selected file usable
+  ---
+  duration_ms: 4.287538
+  type: 'test'
+  ...
+# Subtest: Ctrl+S triggers send only in composer, ignores repeat and respects disabled button
+ok 26 - Ctrl+S triggers send only in composer, ignores repeat and respects disabled button
+  ---
+  duration_ms: 10.129035
+  type: 'test'
+  ...
+# Subtest: Tab zones skip all tag choices in both directions, including from a clicked tag
+ok 27 - Tab zones skip all tag choices in both directions, including from a clicked tag
+  ---
+  duration_ms: 3.693115
+  type: 'test'
+  ...
+# Subtest: shortcut recorder captures a combination and allows disabling it
+ok 28 - shortcut recorder captures a combination and allows disabling it
+  ---
+  duration_ms: 2.877947
+  type: 'test'
+  ...
+# Subtest: series mode sends only the first PDF, stays open, retains date, assignment and custom values
+ok 29 - series mode sends only the first PDF, stays open, retains date, assignment and custom values
+  ---
+  duration_ms: 9.632749
+  type: 'test'
+  ...
+# Subtest: failed series start retains the current PDF and its typed values
+ok 30 - failed series start retains the current PDF and its typed values
+  ---
+  duration_ms: 2.722119
+  type: 'test'
+  ...
+# Subtest: uniform search selects the visibly highlighted result via arrows and Enter
+ok 31 - uniform search selects the visibly highlighted result via arrows and Enter
+  ---
+  duration_ms: 2.947339
+  type: 'test'
+  ...
+# Subtest: assignment suggestions need an explicit click and preserve existing selected tags
+ok 32 - assignment suggestions need an explicit click and preserve existing selected tags
+  ---
+  duration_ms: 2.880978
+  type: 'test'
+  ...
+# Subtest: sending a displayed duplicate carries the decision without a second prompt
+ok 33 - sending a displayed duplicate carries the decision without a second prompt
+  ---
+  duration_ms: 3.425618
+  type: 'test'
+  ...
+# Subtest: composer directly selects public expiry, syncs the toolbar and can turn sharing off
+ok 34 - composer directly selects public expiry, syncs the toolbar and can turn sharing off
+  ---
+  duration_ms: 2.745702
+  type: 'test'
+  ...
+# Subtest: duplicate assignment stays editable and preserves manually selected tags
+ok 35 - duplicate assignment stays editable and preserves manually selected tags
+  ---
+  duration_ms: 5.352575
+  type: 'test'
+  ...
+# Subtest: a new series window inherits all last accepted classification values and remains editable
+ok 36 - a new series window inherits all last accepted classification values and remains editable
+  ---
+  duration_ms: 3.487731
+  type: 'test'
+  ...
+# Subtest: disabled inheritance does not fill a new window and clears classification for the next queued PDF
+ok 37 - disabled inheritance does not fill a new window and clears classification for the next queued PDF
+  ---
+  duration_ms: 2.836177
+  type: 'test'
+  ...
+# Subtest: explicit launch profile takes priority over the previous series assignment
+ok 38 - explicit launch profile takes priority over the previous series assignment
+  ---
+  duration_ms: 3.782015
+  type: 'test'
+  ...
+# Subtest: late metadata cannot overwrite manual work or restore across a changed login
+ok 39 - late metadata cannot overwrite manual work or restore across a changed login
+  ---
+  duration_ms: 5.05494
+  type: 'test'
+  ...
+# Subtest: removed catalog IDs are skipped with a visible explanation while valid values survive
+ok 40 - removed catalog IDs are skipped with a visible explanation while valid values survive
+  ---
+  duration_ms: 5.657952
+  type: 'test'
+  ...
+# Subtest: every Paperless custom field type renders; textarea/select type is read-only as in Firefox
+ok 41 - every Paperless custom field type renders; textarea/select type is read-only as in Firefox
+  ---
+  duration_ms: 3.072685
+  type: 'test'
+  ...
+# Subtest: custom date shortcuts use calendar dates without time or DST drift
+ok 42 - custom date shortcuts use calendar dates without time or DST drift
+  ---
+  duration_ms: 2.905994
+  type: 'test'
+  ...
+# Subtest: Paperless custom field types normalize to their API value shapes
+ok 43 - Paperless custom field types normalize to their API value shapes
+  ---
+  duration_ms: 2.047336
+  type: 'test'
+  ...
+# Subtest: API requests stay within the configured server and subpath
+ok 44 - API requests stay within the configured server and subpath
+  ---
+  duration_ms: 0.401856
+  type: 'test'
+  ...
+# Subtest: multipart upload repeats tag IDs and never sends cookies or follows redirects
+ok 45 - multipart upload repeats tag IDs and never sends cookies or follows redirects
+  ---
+  duration_ms: 3.702062
+  type: 'test'
+  ...
+# Subtest: all tag pages loaded, foreign pagination blocked before credential transmission
+ok 46 - all tag pages loaded, foreign pagination blocked before credential transmission
+  ---
+  duration_ms: 1.454906
+  type: 'test'
+  ...
+# Subtest: only matching SUCCESS with a document ID permits completion
+ok 47 - only matching SUCCESS with a document ID permits completion
+  ---
+  duration_ms: 0.393608
+  type: 'test'
+  ...
+# Subtest: PDF header validated; HTML and zero-byte files rejected
+ok 48 - PDF header validated; HTML and zero-byte files rejected
+  ---
+  duration_ms: 0.426517
+  type: 'test'
+  ...
+# Subtest: Windows, Linux, UNC paths preserve special characters
+ok 49 - Windows, Linux, UNC paths preserve special characters
+  ---
+  duration_ms: 0.235078
+  type: 'test'
+  ...
+# Subtest: session token is never persisted, locking clears it and new server invalidates it
+ok 50 - session token is never persisted, locking clears it and new server invalidates it
+  ---
+  duration_ms: 5.965142
+  type: 'test'
+  ...
+# Subtest: download watcher only accepts a completed PDF started after activation
+ok 51 - download watcher only accepts a completed PDF started after activation
+  ---
+  duration_ms: 2.126653
+  type: 'test'
+  ...
+# Subtest: download watcher rejects stale activation timestamps
+ok 52 - download watcher rejects stale activation timestamps
+  ---
+  duration_ms: 1.565371
+  type: 'test'
+  ...
+# Subtest: download watcher selects only the newly downloaded PDF matching the active document
+ok 53 - download watcher selects only the newly downloaded PDF matching the active document
+  ---
+  duration_ms: 2.117979
+  type: 'test'
+  ...
+# Subtest: HTML or authorization responses from protected viewers are marked for download capture
+ok 54 - HTML or authorization responses from protected viewers are marked for download capture
+  ---
+  duration_ms: 4.951237
+  type: 'test'
+  ...
+# Subtest: confirmed Paperless link is copied once after the complete send batch is sealed
+ok 55 - confirmed Paperless link is copied once after the complete send batch is sealed
+  ---
+  duration_ms: 31.097728
+  type: 'test'
+  ...
+# Subtest: manual copy returns only the trusted confirmed Paperless document URL
+ok 56 - manual copy returns only the trusted confirmed Paperless document URL
+  ---
+  duration_ms: 6.183825
+  type: 'test'
+  ...
+# Subtest: clipboard failure leaves the archived job intact and exposes a manual fallback
+ok 57 - clipboard failure leaves the archived job intact and exposes a manual fallback
+  ---
+  duration_ms: 5.260068
+  type: 'test'
+  ...
+# Subtest: original deleted only AFTER successful task AND document confirmation, history erased afterwards
+ok 58 - original deleted only AFTER successful task AND document confirmation, history erased afterwards
+  ---
+  duration_ms: 6.794957
+  type: 'test'
+  ...
+# Subtest: failure: original remains intact
+ok 59 - failure: original remains intact
+  ---
+  duration_ms: 5.180198
+  type: 'test'
+  ...
+# Subtest: pending: original remains intact
+ok 60 - pending: original remains intact
+  ---
+  duration_ms: 127.124832
+  type: 'test'
+  ...
+# Subtest: offline: original remains intact
+ok 61 - offline: original remains intact
+  ---
+  duration_ms: 5.111228
+  type: 'test'
+  ...
+# Subtest: http403: original remains intact
+ok 62 - http403: original remains intact
+  ---
+  duration_ms: 7.197876
+  type: 'test'
+  ...
+# Subtest: missing-doc: original remains intact
+ok 63 - missing-doc: original remains intact
+  ---
+  duration_ms: 125.26355
+  type: 'test'
+  ...
+# Subtest: wrong-doc: original remains intact
+ok 64 - wrong-doc: original remains intact
+  ---
+  duration_ms: 6.458214
+  type: 'test'
+  ...
+# Subtest: changed local download preserved even after confirmed archive
+ok 65 - changed local download preserved even after confirmed archive
+  ---
+  duration_ms: 4.446213
+  type: 'test'
+  ...
+# Subtest: manual status retry after a pending task does not upload a second copy
+ok 66 - manual status retry after a pending task does not upload a second copy
+  ---
+  duration_ms: 5.856493
+  type: 'test'
+  ...
+# Subtest: generic picker cannot delete and concurrent duplicate send is rejected
+ok 67 - generic picker cannot delete and concurrent duplicate send is rejected
+  ---
+  duration_ms: 4.473268
+  type: 'test'
+  ...
+# Subtest: stale target address blocks upload before sending any document
+ok 68 - stale target address blocks upload before sending any document
+  ---
+  duration_ms: 1.806059
+  type: 'test'
+  ...
+# Subtest: profiles store ID metadata without retaining document title or arbitrary secrets
+ok 69 - profiles store ID metadata without retaining document title or arbitrary secrets
+  ---
+  duration_ms: 1.444276
+  type: 'test'
+  ...
+# Subtest: browser-native fetch is invoked on the window/global receiver, not on the API instance
+ok 70 - browser-native fetch is invoked on the window/global receiver, not on the API instance
+  ---
+  duration_ms: 1.04898
+  type: 'test'
+  ...
+# Subtest: login errors identify the request without claiming a document was uploaded or leaking a token
+ok 71 - login errors identify the request without claiming a document was uploaded or leaking a token
+  ---
+  duration_ms: 0.439627
+  type: 'test'
+  ...
+# Subtest: uncertain upload errors retain the original and distinguish upload from login
+ok 72 - uncertain upload errors retain the original and distinguish upload from login
+  ---
+  duration_ms: 0.249775
+  type: 'test'
+  ...
+# Subtest: reverse-proxy pagination uses only the page number and keeps token on configured HTTPS host
+ok 73 - reverse-proxy pagination uses only the page number and keeps token on configured HTTPS host
+  ---
+  duration_ms: 1.239074
+  type: 'test'
+  ...
+# Subtest: pagination loops and malformed page numbers stop safely
+ok 74 - pagination loops and malformed page numbers stop safely
+  ---
+  duration_ms: 0.640139
+  type: 'test'
+  ...
+# Subtest: composer opens a compact extension window with no token in its URL
+ok 75 - composer opens a compact extension window with no token in its URL
+  ---
+  duration_ms: 1.586261
+  type: 'test'
+  ...
+# Subtest: UI cleanup does not interrupt the job; unread success remains visible on the badge
+ok 76 - UI cleanup does not interrupt the job; unread success remains visible on the badge
+  ---
+  duration_ms: 14.904852
+  type: 'test'
+  ...
+# Subtest: failed jobs show a warning badge and one notification; removing the job clears the badge
+ok 77 - failed jobs show a warning badge and one notification; removing the job clears the badge
+  ---
+  duration_ms: 4.998652
+  type: 'test'
+  ...
+# Subtest: document datetime is sent as created with timezone conversion; blank date is omitted
+ok 78 - document datetime is sent as created with timezone conversion; blank date is omitted
+  ---
+  duration_ms: 0.938208
+  type: 'test'
+  ...
+# Subtest: document date is not retained in reusable profiles
+ok 79 - document date is not retained in reusable profiles
+  ---
+  duration_ms: 1.132866
+  type: 'test'
+  ...
+# Subtest: toolbar composer passes the active mail PDF into its transfer ticket
+ok 80 - toolbar composer passes the active mail PDF into its transfer ticket
+  ---
+  duration_ms: 1.394948
+  type: 'test'
+  ...
+# Subtest: context menu keeps the clicked attachment link and selected profile
+ok 81 - context menu keeps the clicked attachment link and selected profile
+  ---
+  duration_ms: 1.987607
+  type: 'test'
+  ...
+# Subtest: internal PDF viewer address falls back to original tab; embedded PDF keeps its frame URL
+ok 82 - internal PDF viewer address falls back to original tab; embedded PDF keeps its frame URL
+  ---
+  duration_ms: 1.525155
+  type: 'test'
+  ...
+# Subtest: ordinary web pages do not become implicit PDF sources via toolbar
+ok 83 - ordinary web pages do not become implicit PDF sources via toolbar
+  ---
+  duration_ms: 1.205717
+  type: 'test'
+  ...
+# Subtest: invalid metadata does not consume the source before a corrected send
+ok 84 - invalid metadata does not consume the source before a corrected send
+  ---
+  duration_ms: 3.997783
+  type: 'test'
+  ...
+# Subtest: MD5 compatibility hashes match native reference for padding edges and binary files
+ok 85 - MD5 compatibility hashes match native reference for padding edges and binary files
+  ---
+  duration_ms: 2.250816
+  type: 'test'
+  ...
+# Subtest: API v10 success and duplicate failures are distinguished without treating a duplicate ID as imported
+ok 86 - API v10 success and duplicate failures are distinguished without treating a duplicate ID as imported
+  ---
+  duration_ms: 0.152909
+  type: 'test'
+  ...
+# Subtest: duplicate No sends nothing, preserves original and cancels the background job
+ok 87 - duplicate No sends nothing, preserves original and cancels the background job
+  ---
+  duration_ms: 5.389144
+  type: 'test'
+  ...
+# Subtest: duplicate Yes uploads unchanged bytes only once and deletes only after confirmed import
+ok 88 - duplicate Yes uploads unchanged bytes only once and deletes only after confirmed import
+  ---
+  duration_ms: 6.78265
+  type: 'test'
+  ...
+# Subtest: server duplicate rejection after Yes is reported as rejected, never as archived
+ok 89 - server duplicate rejection after Yes is reported as rejected, never as archived
+  ---
+  duration_ms: 6.494002
+  type: 'test'
+  ...
+# Subtest: identical files in one batch produce one upload and one background decision
+ok 90 - identical files in one batch produce one upload and one background decision
+  ---
+  duration_ms: 3.521293
+  type: 'test'
+  ...
+# Subtest: a failed duplicate check never uploads automatically and can be retried
+ok 91 - a failed duplicate check never uploads automatically and can be retried
+  ---
+  duration_ms: 6.463397
+  type: 'test'
+  ...
+# Subtest: v10 completion emits one final notification and a success badge until acknowledged
+ok 92 - v10 completion emits one final notification and a success badge until acknowledged
+  ---
+  duration_ms: 4.161392
+  type: 'test'
+  ...
+# Subtest: an unconfirmed checksum filter cannot falsely label all server documents as duplicates
+ok 93 - an unconfirmed checksum filter cannot falsely label all server documents as duplicates
+  ---
+  duration_ms: 0.997684
+  type: 'test'
+  ...
+# Subtest: all custom values are typed and serialized as one JSON multipart map
+ok 94 - all custom values are typed and serialized as one JSON multipart map
+  ---
+  duration_ms: 1.25452
+  type: 'test'
+  ...
+# Subtest: custom field values are validated before consuming the source and are excluded from profiles
+ok 95 - custom field values are validated before consuming the source and are excluded from profiles
+  ---
+  duration_ms: 15.958923
+  type: 'test'
+  ...
+# Subtest: Deck credentials stay in session and locks clear both secrets
+ok 96 - Deck credentials stay in session and locks clear both secrets
+  ---
+  duration_ms: 8.026
+  type: 'test'
+  ...
+# Subtest: Deck card contains the confirmed Paperless link and date, before original deletion
+ok 97 - Deck card contains the confirmed Paperless link and date, before original deletion
+  ---
+  duration_ms: 10.175002
+  type: 'test'
+  ...
+# Subtest: Deck is opt-in, and failed Paperless processing never creates a card
+ok 98 - Deck is opt-in, and failed Paperless processing never creates a card
+  ---
+  duration_ms: 12.150044
+  type: 'test'
+  ...
+# Subtest: duplicate No creates no Deck card; Yes retains the selected custom date
+ok 99 - duplicate No creates no Deck card; Yes retains the selected custom date
+  ---
+  duration_ms: 18.935652
+  type: 'test'
+  ...
+# Subtest: Deck failure keeps original and retry creates card without repeating Paperless upload
+ok 100 - Deck failure keeps original and retry creates card without repeating Paperless upload
+  ---
+  duration_ms: 6.356952
+  type: 'test'
+  ...
+# Subtest: Deck timeout after creation is recovered by matching existing card, without duplicate POST
+ok 101 - Deck timeout after creation is recovered by matching existing card, without duplicate POST
+  ---
+  duration_ms: 7.383736
+  type: 'test'
+  ...
+# Subtest: unconfirmed Deck POST cannot be blindly repeated without explicit approval
+ok 102 - unconfirmed Deck POST cannot be blindly repeated without explicit approval
+  ---
+  duration_ms: 11.684379
+  type: 'test'
+  ...
+# Subtest: Deck route rejects foreign hosts and traversal before reading the password or sending
+ok 103 - Deck route rejects foreign hosts and traversal before reading the password or sending
+  ---
+  duration_ms: 0.863324
+  type: 'test'
+  ...
+# Subtest: share link API sends chosen version and expiry and preserves a server subpath
+ok 104 - share link API sends chosen version and expiry and preserves a server subpath
+  ---
+  duration_ms: 1.233195
+  type: 'test'
+  ...
+# Subtest: public link is created once after archive confirmation and copied for the batch
+ok 105 - public link is created once after archive confirmation and copied for the batch
+  ---
+  duration_ms: 4.597994
+  type: 'test'
+  ...
+# Subtest: failed or uncertain public sharing preserves the original and never copies an internal fallback
+ok 106 - failed or uncertain public sharing preserves the original and never copies an internal fallback
+  ---
+  duration_ms: 13.037396
+  type: 'test'
+  ...
+# Subtest: approval Deck cards use the requested public share link
+ok 107 - approval Deck cards use the requested public share link
+  ---
+  duration_ms: 6.391005
+  type: 'test'
+  ...
+# Subtest: completed tagging removes all inbox tags but preserves other tags after processing
+ok 108 - completed tagging removes all inbox tags but preserves other tags after processing
+  ---
+  duration_ms: 6.935223
+  type: 'test'
+  ...
+# Subtest: inbox option disabled never changes document tags
+ok 109 - inbox option disabled never changes document tags
+  ---
+  duration_ms: 4.659116
+  type: 'test'
+  ...
+# Subtest: failed inbox cleanup can be retried without another upload and retains original until confirmed
+ok 110 - failed inbox cleanup can be retried without another upload and retains original until confirmed
+  ---
+  duration_ms: 7.377614
+  type: 'test'
+  ...
+# Subtest: inbox tags reapplied by a workflow are reported rather than marked complete
+ok 111 - inbox tags reapplied by a workflow are reported rather than marked complete
+  ---
+  duration_ms: 0.790093
+  type: 'test'
+  ...
+# Subtest: profiles persist optional sharing and inbox completion, but not document-specific values
+ok 112 - profiles persist optional sharing and inbox completion, but not document-specific values
+  ---
+  duration_ms: 1.811518
+  type: 'test'
+  ...
+# Subtest: title history is bounded, deduplicated, durable, and isolated per Paperless base
+ok 113 - title history is bounded, deduplicated, durable, and isolated per Paperless base
+  ---
+  duration_ms: 5.680764
+  type: 'test'
+  ...
+# Subtest: document dates accept compact German notation and reject invalid calendar dates
+ok 114 - document dates accept compact German notation and reject invalid calendar dates
+  ---
+  duration_ms: 2.023015
+  type: 'test'
+  ...
+# Subtest: monetary fast entry treats digit-only input as cents and is idempotent
+ok 115 - monetary fast entry treats digit-only input as cents and is idempotent
+  ---
+  duration_ms: 1.328351
+  type: 'test'
+  ...
+# Subtest: early duplicate check finds matches without uploading or consuming the PDF
+ok 116 - early duplicate check finds matches without uploading or consuming the PDF
+  ---
+  duration_ms: 12.366304
+  type: 'test'
+  ...
+# Subtest: sending checks the server again after a clear early result
+ok 117 - sending checks the server again after a clear early result
+  ---
+  duration_ms: 5.890249
+  type: 'test'
+  ...
+# Subtest: early check stays pending when locked and does not treat API failure as no duplicate
+ok 118 - early check stays pending when locked and does not treat API failure as no duplicate
+  ---
+  duration_ms: 3.050231
+  type: 'test'
+  ...
+# Subtest: early check discards an in-flight response after session locking
+ok 119 - early check discards an in-flight response after session locking
+  ---
+  duration_ms: 3.371059
+  type: 'test'
+  ...
+# Subtest: shortcut settings validate conflicts and survive general settings saves
+ok 120 - shortcut settings validate conflicts and survive general settings saves
+  ---
+  duration_ms: 2.777747
+  type: 'test'
+  ...
+# Subtest: shortcut matching ignores ordinary typing, AltGr and reserved editing keys
+ok 121 - shortcut matching ignores ordinary typing, AltGr and reserved editing keys
+  ---
+  duration_ms: 1.327358
+  type: 'test'
+  ...
+# Subtest: updating a profile preserves its ID without creating another profile
+ok 122 - updating a profile preserves its ID without creating another profile
+  ---
+  duration_ms: 1.863178
+  type: 'test'
+  ...
+# Subtest: assignment history ranks repeated choices and records only confirmed document uploads
+ok 123 - assignment history ranks repeated choices and records only confirmed document uploads
+  ---
+  duration_ms: 9.114149
+  type: 'test'
+  ...
+# Subtest: existing duplicate can be used and shared without upload or modifying original metadata
+ok 124 - existing duplicate can be used and shared without upload or modifying original metadata
+  ---
+  duration_ms: 6.369479
+  type: 'test'
+  ...
+# Subtest: uncertain existing-document share is not blindly posted again
+ok 125 - uncertain existing-document share is not blindly posted again
+  ---
+  duration_ms: 8.038252
+  type: 'test'
+  ...
+# Subtest: completed job can generate a public link later without another upload
+ok 126 - completed job can generate a public link later without another upload
+  ---
+  duration_ms: 5.87775
+  type: 'test'
+  ...
+# Subtest: failed manual job sharing keeps the archived result and blocks duplicate POST retries
+ok 127 - failed manual job sharing keeps the archived result and blocks duplicate POST retries
+  ---
+  duration_ms: 5.244992
+  type: 'test'
+  ...
+# Subtest: thumbnail is authenticated and read-only; locked and stale sessions return no image
+ok 128 - thumbnail is authenticated and read-only; locked and stale sessions return no image
+  ---
+  duration_ms: 5.675739
+  type: 'test'
+  ...
+# Subtest: thumbnail rejects login HTML and non-image payloads
+ok 129 - thumbnail rejects login HTML and non-image payloads
+  ---
+  duration_ms: 1.148174
+  type: 'test'
+  ...
+# Subtest: known duplicate consent is carried into the job; unseen matches still require a decision
+ok 130 - known duplicate consent is carried into the job; unseen matches still require a decision
+  ---
+  duration_ms: 16.712416
+  type: 'test'
+  ...
+# Subtest: thumbnail accepts API content negotiation before receiving the binary image
+ok 131 - thumbnail accepts API content negotiation before receiving the binary image
+  ---
+  duration_ms: 1.152537
+  type: 'test'
+  ...
+# Subtest: duplicate preview fetches the requested existing document without sending or sharing
+ok 132 - duplicate preview fetches the requested existing document without sending or sharing
+  ---
+  duration_ms: 3.256214
+  type: 'test'
+  ...
+# Subtest: duplicate assignment is read without modifying the document and rejected on wrong target
+ok 133 - duplicate assignment is read without modifying the document and rejected on wrong target
+  ---
+  duration_ms: 1.943963
+  type: 'test'
+  ...
+# Subtest: multipage preview reads only the matching original PDF with authentication
+ok 134 - multipage preview reads only the matching original PDF with authentication
+  ---
+  duration_ms: 4.311723
+  type: 'test'
+  ...
+# Subtest: multipage preview rejects non-PDF and oversized responses before rendering
+ok 135 - multipage preview rejects non-PDF and oversized responses before rendering
+  ---
+  duration_ms: 0.872571
+  type: 'test'
+  ...
+# Subtest: native preview page count is read-only, validated and discarded on session changes
+ok 136 - native preview page count is read-only, validated and discarded on session changes
+  ---
+  duration_ms: 2.822484
+  type: 'test'
+  ...
+# Subtest: series stores only the latest accepted classification as an isolated in-memory snapshot
+ok 137 - series stores only the latest accepted classification as an isolated in-memory snapshot
+  ---
+  duration_ms: 8.319977
+  type: 'test'
+  ...
+# Subtest: lock, a new login and a new Paperless target discard the previous series assignment
+ok 138 - lock, a new login and a new Paperless target discard the previous series assignment
+  ---
+  duration_ms: 16.589327
+  type: 'test'
+  ...
+# Subtest: popup displays completed import, original cleanup warning and document link until read
+ok 139 - popup displays completed import, original cleanup warning and document link until read
+  ---
+  duration_ms: 5.837092
+  type: 'test'
+  ...
+# Subtest: popup keeps duplicate decisions in the job and passes explicit Yes or No
+ok 140 - popup keeps duplicate decisions in the job and passes explicit Yes or No
+  ---
+  duration_ms: 2.321642
+  type: 'test'
+  ...
+# Subtest: popup exposes Paperless and Deck links and a separate Deck retry
+ok 141 - popup exposes Paperless and Deck links and a separate Deck retry
+  ---
+  duration_ms: 1.011749
+  type: 'test'
+  ...
+# Subtest: popup exposes public links separately from internal document links
+ok 142 - popup exposes public links separately from internal document links
+  ---
+  duration_ms: 1.870682
+  type: 'test'
+  ...
+# Subtest: popup creates and copies public links directly for all three durations
+ok 143 - popup creates and copies public links directly for all three durations
+  ---
+  duration_ms: 3.277523
+  type: 'test'
+  ...
+# Subtest: archived job automatically loads a passive PDF thumbnail
+ok 144 - archived job automatically loads a passive PDF thumbnail
+  ---
+  duration_ms: 6.047907
+  type: 'test'
+  ...
+# Subtest: thumbnail failure is visible while the archived job remains usable
+ok 145 - thumbnail failure is visible while the archived job remains usable
+  ---
+  duration_ms: 1.290938
+  type: 'test'
+  ...
+# Subtest: hover preview shares the loaded image, supports dismissal and never needs a click
+ok 146 - hover preview shares the loaded image, supports dismissal and never needs a click
+  ---
+  duration_ms: 1.919687
+  type: 'test'
+  ...
+1..146
+# tests 146
+# suites 0
+# pass 146
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1130.105265

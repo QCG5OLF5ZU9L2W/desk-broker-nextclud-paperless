@@ -142,9 +142,9 @@ Der optionale Dateihelfer basiert auf Python und Firefox Native Messaging. Der e
 
 ## Projektstand
 
-Der aktuelle Entwicklungsstand ist Version 2.4.12. Diese Version ergänzt insbesondere die bearbeitbare Übernahme der letzten Zuordnung im Serienmodus und verwendet weiterhin die native Firefox-PDF-Anzeige für mehrseitige Vorschauen.
+Der aktuelle Entwicklungsstand ist Version 2.4.13. Sie behebt einen Fehler, durch den benutzerdefinierte Felder vom Typ „Langtext“ die Feldliste in Firefox abbrechen ließen, und ist für die öffentliche Listung auf addons.mozilla.org vorbereitet.
 
-Die Erweiterung liegt derzeit als unsignierte XPI-Datei einschließlich vollständigem Quellpaket, Build-Skript, Tests, Prüferhinweisen und dokumentierten Testergebnissen vor. Sie ist für eine private Verteilung über Mozillas „Unlisted“-Verfahren vorbereitet.
+Version 2.4.12 wurde von Mozilla für die private Verteilung („Unlisted“) signiert. Version 2.4.13 ist für die öffentliche Listung auf addons.mozilla.org vorbereitet; Listungstexte, Datenschutzerklärung und Prüferhinweise liegen im Ordner `amo/`.
 
 Eine Signierung oder Freigabe durch Mozilla ist mit dem vorliegenden Paket noch nicht erfolgt. Für eine dauerhafte Installation in regulären Firefox-Versionen muss die XPI zunächst von Mozilla geprüft und signiert werden.
 

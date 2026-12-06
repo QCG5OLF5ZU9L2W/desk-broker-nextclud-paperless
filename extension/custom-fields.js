@@ -398,8 +398,10 @@
           for (const option of options)
             input.append(new Option(option.label, String(option.id)));
         } else {
-          input.type =
-            type === 'date' ? 'date' : type === 'url' ? 'url' : 'text';
+          // <textarea> (longtext) has a read-only "type"; setting it throws.
+          if (type !== 'longtext')
+            input.type =
+              type === 'date' ? 'date' : type === 'url' ? 'url' : 'text';
           if (type === 'date') {
             input.min = '0001-01-01';
             input.max = '9999-12-31';

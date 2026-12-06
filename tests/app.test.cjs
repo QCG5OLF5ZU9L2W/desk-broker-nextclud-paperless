@@ -41,7 +41,7 @@ async function ui({metadata,source,download,intent={url:'https://mail.test/attac
     copyJobLink:async id=>calls.push(['copy-link',id]),
     removeSource:async id=>calls.push(['release',id]),openPage:async()=>{}};
   const location=new URL('moz-extension://test/app.html?compact=1&intent=ticket');
-  const ctx={URL,document:{getElementById:id=>nodes.get(id),createElement:()=>new Element(),querySelector:()=>new Element(),querySelectorAll:()=>[],body:new Element(),documentElement:new Element()},
+  const ctx={URL,document:{getElementById:id=>nodes.get(id),createElement:tag=>{const e=new Element();if(tag==='textarea'||tag==='select'){e.tagName=tag.toUpperCase();Object.defineProperty(e,'type',{get:()=>tag==='select'?'select-one':'textarea',configurable:true});}return e;},querySelector:()=>new Element(),querySelectorAll:()=>[],body:new Element(),documentElement:new Element()},
     browser:{runtime:{getManifest:()=>JSON.parse(readFileSync(__dirname+'/../extension/manifest.json','utf8')),getBackgroundPage:async()=>({Paperless:P})},storage:{session:{get:async()=>({}),set:async value=>calls.push(['session-set',value])}}},
     location,history:{replaceState:(_,__,url)=>{location.href=new URL(url,location).href;}},
     matchMedia:()=>({matches:false,addEventListener(){}}),Option:class extends Element {constructor(text,value){super();this.textContent=text;this.value=value;}},
@@ -363,4 +363,13 @@ test('removed catalog IDs are skipped with a visible explanation while valid val
  const series=seriesFixture();series.assignment.tags.push(999);series.assignment.document_type=999;series.assignment.custom_fields[999]='removed';
  const h=await ui({series,metadata:Promise.resolve(seriesCatalog)});await h.startup;
  assert.equal(h.nodes.get('selected-tags').children.length,1);assert.equal(h.nodes.get('document_type').value,'');assert.equal(findField(h,10).value,'99 C 35/26');assert.match(h.nodes.get('notice').textContent,/teilweise übernommen/);
+});
+
+test('every Paperless custom field type renders; textarea/select type is read-only as in Firefox',async()=>{
+  const types=['string','url','date','boolean','integer','float','monetary','documentlink','select','longtext'];
+  const custom_fields=types.map((t,i)=>({id:100+i,name:'F '+t,data_type:t,extra_data:t==='select'?{select_options:[{id:'a1',label:'Eins'}]}:{}}));
+  const h=await ui({metadata:Promise.resolve({tags:[],correspondents:[],document_types:[],storage_paths:[],custom_fields,warnings:[]})});await h.startup;
+  assert.doesNotMatch(h.nodes.get('notice')?.textContent||'',/getter-only|read-only/);
+  for (let i=0;i<types.length;i++) assert.ok(findField(h,100+i),'field '+types[i]+' rendered');
+  assert.equal(findField(h,109).type,'textarea');
 });
