@@ -9,7 +9,7 @@ Paperless Send
 
 ## Add-on-URL (Slug)
 
-send-to-paperless-ngx (Add-on-ID `send-to-paperless-ngx@paperless-send.local`)
+paperless-send
 
 ## Zusammenfassung (max. 250 Zeichen)
 

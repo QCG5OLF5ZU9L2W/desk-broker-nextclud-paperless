@@ -7,7 +7,7 @@
   "homepage_url": "https://github.com/QCG5OLF5ZU9L2W/desk-broker-nextclud-paperless",
   "browser_specific_settings": {
     "gecko": {
-      "id": "send-to-paperless-ngx@paperless-send.local",
+      "id": "paperless-send@local",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

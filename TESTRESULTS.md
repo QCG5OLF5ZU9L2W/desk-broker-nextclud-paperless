@@ -1,9 +1,5 @@
 # Version 2.5.0 – Mehrsprachigkeit
 
-- Add-on-ID auf `send-to-paperless-ngx@paperless-send.local` umgestellt (gelisteter
-  AMO-Eintrag). Dateihelfer erlaubt neue und alte ID; 35 Python-Tests bestanden,
-  darunter Installer-Test mit beiden IDs und Start mit der neuen ID.
-
 - **146 Node-Tests bestanden**, 0 fehlgeschlagen (`validation/node-tests-2.5.0.txt`).
   Die Tests laufen mit einer Nachbildung von `browser.i18n`, die die echten
   `_locales/de/messages.json` liest. Gegenprobe: Liefert die Nachbildung keine Texte,

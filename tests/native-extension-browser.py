@@ -116,7 +116,7 @@ window.lockPreview = () => {state.unlocked=false;state.previewRevision++;preview
 const mime=Components.classes['@mozilla.org/mime;1'].getService(Components.interfaces.nsIMIMEService).getFromTypeAndExtension('application/pdf','pdf');
 mime.preferredAction=Components.interfaces.nsIHandlerInfo.handleInternally;mime.alwaysAskBeforeHandling=false;
 Components.classes['@mozilla.org/uriloader/handler-service;1'].getService(Components.interfaces.nsIHandlerService).store(mime);""")
-            url = evaluate("return WebExtensionPolicy.getByID('send-to-paperless-ngx@paperless-send.local').getURL('native-test.html');")
+            url = evaluate("return WebExtensionPolicy.getByID('paperless-send@local').getURL('native-test.html');")
             command('Marionette:SetContext', {'value': 'content'})
             command('WebDriver:Navigate', {'url': url})
             assert evaluate('return window.reads;') == 0
