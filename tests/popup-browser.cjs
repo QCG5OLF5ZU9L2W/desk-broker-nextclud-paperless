@@ -1,6 +1,7 @@
 // Optional real Firefox regression. Requires Playwright and its Firefox browser.
 // Run: node tests/popup-browser.cjs [extension-directory]
 // API responses are local fixtures; no Paperless server or credentials required.
+const { i18nInit } = require('./i18n-mock.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -12,11 +13,12 @@ const {firefox}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join
   try{
     const page=await browser.newPage({viewport:{width:410,height:590}});page.setDefaultTimeout(10000);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.addInitScript(i18nInit());
     await page.addInitScript(({png})=>{
       const blob=new Blob([Uint8Array.from(atob(png),c=>c.charCodeAt(0))],{type:'image/png'});
       window.thumbnailReads=0;
       window.testJobs=[{id:'j',name:'20260829-MEM4AZ7L-daily-payout-report-1.pdf',state:'success',documentId:12,documentURL:'https://archive.test/documents/12/details',message:'In Paperless archiviert.'}];
-      window.browser={runtime:{getBackgroundPage:async()=>({Paperless:{state:async()=>({config:{base:'https://archive.test/',theme:'light'},unlocked:true}),jobs:()=>window.testJobs,jobThumbnail:async()=>{window.thumbnailReads++;return blob;}}})}};
+      window.browser={i18n:window.__i18n,runtime:{getBackgroundPage:async()=>({Paperless:{state:async()=>({config:{base:'https://archive.test/',theme:'light'},unlocked:true}),jobs:()=>window.testJobs,jobThumbnail:async()=>{window.thumbnailReads++;return blob;}}})}};
     },{png:fs.readFileSync(path.join(root,'icons/paperless-send-96.png')).toString('base64')});
     await page.goto(pathToFileURL(path.join(root,'popup.html')).href);
     const tile=page.locator('.job-thumbnail'),zoom=page.locator('.thumbnail-zoom');

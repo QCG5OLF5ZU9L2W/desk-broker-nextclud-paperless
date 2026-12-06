@@ -1,0 +1,2010 @@
+{
+ "extensionDescription": {
+  "message": "Envía PDF con metadatos y campos personalizados de Paperless, crea opcionalmente tarjetas de Deck y elimina los originales locales tras la confirmación."
+ },
+ "browserActionTitle": {
+  "message": "Enviar a Paperless"
+ },
+ "ab_eingetragenem_datum_sonst_ab_heute": {
+  "message": "A partir de la fecha introducida; si no, a partir de hoy. Sin hora."
+ },
+ "abgebrochen": {
+  "message": "Cancelado"
+ },
+ "aktualisieren": {
+  "message": "↻ Actualizar"
+ },
+ "alle_auftraege": {
+  "message": "Todas las tareas"
+ },
+ "als_gelesen_markieren": {
+  "message": "Marcar como leído"
+ },
+ "als_neues_profil_speichern": {
+  "message": "Guardar como nuevo perfil"
+ },
+ "alternativ_den_dateihelfer_aktivieren_oder_die": {
+  "message": " Como alternativa, activa el asistente de archivos o selecciona el PDF guardado."
+ },
+ "an_paperless_senden": {
+  "message": "Enviar a Paperless …"
+ },
+ "an_paperless_senden_2": {
+  "message": "↥ Enviar a Paperless"
+ },
+ "an_paperless_senden_3": {
+  "message": "Enviar a Paperless"
+ },
+ "andere_datei_anmerkungen": {
+  "message": "Otro archivo / anotaciones …"
+ },
+ "anfrage_x_x": {
+  "message": "Solicitud: $P1$ $P2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "anmeldung_verworfen_weil_die_sitzung_oder": {
+  "message": "Inicio de sesión descartado porque la sesión o la dirección ha cambiado."
+ },
+ "annotierte_pdf_automatisch_uebernommen_zuordnung": {
+  "message": "PDF anotado añadido automáticamente. Revisa la asignación e inicia la tarea."
+ },
+ "api_anfrage_abgelehnt": {
+  "message": "Solicitud a la API rechazada."
+ },
+ "api_token": {
+  "message": "Token de API"
+ },
+ "api_token_aus_dieser_sitzung_entfernen": {
+  "message": "Quitar el token de API de esta sesión"
+ },
+ "api_token_einmal_eingeben_und_pdfs": {
+  "message": "Introduce el token de API una vez y envía PDF durante esta sesión de Firefox."
+ },
+ "api_token_ungueltig_oder_abgelaufen": {
+  "message": "Token de API no válido o caducado."
+ },
+ "app_passwort_fuer_diese_firefox_sitzung": {
+  "message": "Contraseña de aplicación para esta sesión de Firefox"
+ },
+ "archiviert": {
+  "message": "Archivado"
+ },
+ "archiviert_deck_karten_werden_angelegt": {
+  "message": "Archivado. Creando tarjetas de Deck …"
+ },
+ "archiviert_deck_offen": {
+  "message": "Archivado · Deck pendiente"
+ },
+ "archiviert_freigabe_offen": {
+  "message": "Archivado · enlace pendiente"
+ },
+ "archiviert_link_kopiert": {
+  "message": "Archivado · enlace copiado"
+ },
+ "archiviert_lokales_original_wird_geprueft_und": {
+  "message": "Archivado. Comprobando y eliminando el original local …"
+ },
+ "archiviert_oeffentlicher_link_wird_erzeugt": {
+  "message": "Archivado. Creando enlace público …"
+ },
+ "archiviert_original_erhalten": {
+  "message": "Archivado · original conservado"
+ },
+ "archiviert_posteingangs_tags_werden_entfernt": {
+  "message": "Archivado. Quitando etiquetas de bandeja de entrada …"
+ },
+ "archiviert_zuordnung_offen": {
+  "message": "Archivado · asignación pendiente"
+ },
+ "archiviertes_dokument_wird_bestaetigt": {
+  "message": "Confirmando el documento archivado …"
+ },
+ "archivierung_abgeschlossen": {
+  "message": "Archivado completado"
+ },
+ "archivierung_noch_nicht_bestaetigt": {
+  "message": "Archivado aún no confirmado"
+ },
+ "archivversion": {
+  "message": "Versión archivada"
+ },
+ "archivversion_suffix": {
+  "message": " · versión archivada"
+ },
+ "auf_pdf_download_warten": {
+  "message": "Esperar la descarga del PDF"
+ },
+ "auf_pdf_download_warten_anklicken": {
+  "message": "Haz clic en <strong>Esperar la descarga del PDF</strong>."
+ },
+ "auftraege": {
+  "message": "Tareas"
+ },
+ "auftraege_dieser_sitzung": {
+  "message": "Tareas de esta sesión"
+ },
+ "auftraege_x_offen": {
+  "message": "Tareas · $P1$ pendientes",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "auftrag_abgebrochen": {
+  "message": "Tarea cancelada"
+ },
+ "auftrag_an_paperless_senden": {
+  "message": "Enviar tarea a Paperless"
+ },
+ "auftrag_gestartet": {
+  "message": "Tarea iniciada."
+ },
+ "auftrag_gestartet_naechste_pdf_bereit": {
+  "message": "Tarea iniciada. Siguiente PDF listo."
+ },
+ "auftrag_gestartet_weitere_pdfs_hinzufuegen_zuord": {
+  "message": "Tarea iniciada. Añade más PDF; la asignación se mantiene."
+ },
+ "auftrag_laeuft": {
+  "message": "Tarea en curso"
+ },
+ "auftrag_starten": {
+  "message": "Iniciar tarea"
+ },
+ "aus": {
+  "message": "Desactivado"
+ },
+ "aus_ausgewaehlten_datumsfeldern_eine_karte_mit": {
+  "message": "Crear, a partir de los campos de fecha seleccionados, una tarjeta con fecha de vencimiento y enlace directo al documento archivado en Paperless."
+ },
+ "auswaehlen": {
+  "message": "Seleccionar"
+ },
+ "auswahl_entfernen": {
+  "message": "Quitar selección"
+ },
+ "auswahl_oder_sitzung_geaendert": {
+  "message": "La selección o la sesión ha cambiado."
+ },
+ "auswahl_oder_zieladresse_geaendert": {
+  "message": "La selección o la dirección de destino ha cambiado."
+ },
+ "automatisch_keine_vorgabe": {
+  "message": "Automático / sin valor"
+ },
+ "automatisches_kopieren_nicht_moeglich_link_kopie": {
+  "message": "No se puede copiar automáticamente. Usa «Copiar enlace»."
+ },
+ "basisadresse_inklusive_eines_eventuellen_unterpf": {
+  "message": "Dirección base, incluida una posible subruta, sin <code>/api/</code>. Una nueva dirección elimina los perfiles guardados y bloquea la sesión."
+ },
+ "bei_http_werden_api_token_und": {
+  "message": "Con HTTP, el token de API y el documento se transmiten sin cifrar."
+ },
+ "beim_senden_unter_dem_gewuenschten_datumsfeld": {
+  "message": "Al enviar, activa «Crear tarjeta de Deck …» debajo del campo de fecha deseado. La tarjeta solo se crea tras confirmar el archivado. En Deck, la fecha se guarda internamente a las 23:59 de tu zona horaria local."
+ },
+ "benutzerdefinierte_felder": {
+  "message": "Campos personalizados"
+ },
+ "benutzerdefinierte_felder_fuer_das_neue_ziel": {
+  "message": "Cargar los campos personalizados para el nuevo destino."
+ },
+ "benutzerdefinierte_felder_konnten_nicht_geladen_": {
+  "message": "No se pudieron cargar los campos personalizados. Actualiza."
+ },
+ "benutzerdefinierte_felder_konnten_nicht_geladen__2": {
+  "message": "No se pudieron cargar los campos personalizados. Revisa los permisos de lectura y actualiza. Los datos introducidos se conservan."
+ },
+ "benutzerdefinierte_felder_suchen": {
+  "message": "Buscar campos personalizados"
+ },
+ "benutzerdefiniertes_feld_x_ist_nicht_mehr": {
+  "message": "El campo personalizado $P1$ ya no está disponible. Actualiza los campos.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "benutzerdefiniertes_feld_x_ist_nicht_verfuegbar": {
+  "message": "El campo personalizado $P1$ no está disponible.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "benutzername": {
+  "message": "Nombre de usuario"
+ },
+ "berechtigung_aktiviert_jetzt_die_verbindung_zum": {
+  "message": "Permiso concedido. Ahora prueba la conexión con el asistente de archivos instalado."
+ },
+ "berechtigung_nicht_erteilt": {
+  "message": "Permiso no concedido."
+ },
+ "bereits_gespeicherte_pdf_auswaehlen": {
+  "message": "Seleccionar un PDF ya guardado"
+ },
+ "bereits_in_dieser_sitzung": {
+  "message": " · ya en esta sesión"
+ },
+ "bildabruf_fehlgeschlagen": {
+  "message": "Error al cargar la imagen."
+ },
+ "bitte_api_token_eingeben": {
+  "message": "Introduce el token de API."
+ },
+ "bitte_den_dateihelfer_zuerst_in_den": {
+  "message": "Activa primero el asistente de archivos en los ajustes."
+ },
+ "bitte_die_bestaetigte_archivierung_abwarten": {
+  "message": "Espera a que se confirme el archivado."
+ },
+ "bitte_die_laufende_linkerzeugung_abwarten": {
+  "message": "Espera a que termine de crearse el enlace."
+ },
+ "bitte_die_laufende_uebertragung_abwarten": {
+  "message": "Espera a que termine la transferencia en curso."
+ },
+ "bitte_die_sitzung_fuer_die_paperless": {
+  "message": "Desbloquea la sesión para la dirección de Paperless de esta tarea."
+ },
+ "bitte_die_sitzung_fuer_diese_paperless": {
+  "message": "Desbloquea la sesión para esta dirección de Paperless."
+ },
+ "bitte_dokument_ids_durch_komma_trennen": {
+  "message": "Separa los ID de documento con comas."
+ },
+ "bitte_ein_gueltiges_datum_ohne_uhrzeit": {
+  "message": "Introduce una fecha válida sin hora."
+ },
+ "bitte_ein_gueltiges_kalenderdatum_eingeben": {
+  "message": "Introduce una fecha de calendario válida."
+ },
+ "bitte_ein_gueltiges_nextcloud_app_passwort": {
+  "message": "Introduce una contraseña de aplicación de Nextcloud válida."
+ },
+ "bitte_eine_ganze_zahl_eingeben": {
+  "message": "Introduce un número entero."
+ },
+ "bitte_eine_gueltige_zahl_eingeben": {
+  "message": "Introduce un número válido."
+ },
+ "bitte_eine_pdf_zwischen_1_byte": {
+  "message": "Selecciona un PDF de entre 1 byte y 100 MiB."
+ },
+ "bitte_eine_verfuegbare_option_auswaehlen": {
+  "message": "Selecciona una opción disponible."
+ },
+ "bitte_eine_vollstaendige_webadresse_eingeben": {
+  "message": "Introduce una dirección web completa."
+ },
+ "bitte_eine_vorhandene_deck_liste_auswaehlen": {
+  "message": "Selecciona una lista de Deck existente."
+ },
+ "bitte_einen_betrag_eingeben_z_b": {
+  "message": "Introduce un importe, p. ej. 1489 para 14.89 o EUR14,89."
+ },
+ "bitte_einen_gueltigen_api_token_ohne": {
+  "message": "Introduce un token de API válido sin espacios."
+ },
+ "bitte_einen_gueltigen_nextcloud_benutzernamen_ei": {
+  "message": "Introduce un nombre de usuario de Nextcloud válido."
+ },
+ "bitte_ja_oder_nein_auswaehlen": {
+  "message": "Selecciona Sí o No."
+ },
+ "bitte_ja_oder_nein_waehlen": {
+  "message": "Elige Sí o No."
+ },
+ "bitte_laufende_auftraege_abwarten": {
+  "message": "Espera a que terminen las tareas en curso."
+ },
+ "bitte_nextcloud_in_den_einstellungen_verbinden": {
+  "message": "Conecta Nextcloud en los ajustes y guarda un tablero de Deck con una lista."
+ },
+ "bitte_sitzung_entsperren": {
+  "message": "Desbloquea la sesión."
+ },
+ "bitte_zuerst_den_api_token_fuer": {
+  "message": "Introduce primero el token de API para esta sesión."
+ },
+ "bitte_zuerst_die_paperless_adresse_speichern": {
+  "message": "Guarda primero la dirección de Paperless."
+ },
+ "bitte_zuerst_die_sitzung_entsperren": {
+  "message": "Desbloquea primero la sesión."
+ },
+ "board": {
+  "message": "Tablero"
+ },
+ "board_auswaehlen": {
+  "message": "Seleccionar tablero"
+ },
+ "danach_kannst_du_dieses_fenster_schliessen": {
+  "message": "Después puedes cerrar esta ventana. Las tareas están en el icono de la extensión. Mantén Firefox abierto."
+ },
+ "darstellung": {
+  "message": "Apariencia"
+ },
+ "das_archivierte_dokument_konnte_nicht_bestaetigt": {
+  "message": "No se pudo confirmar el documento archivado."
+ },
+ "das_datum_liegt_ausserhalb_des_unterstuetzten": {
+  "message": "La fecha está fuera del rango admitido."
+ },
+ "das_profil_existiert_nicht_mehr": {
+  "message": "El perfil ya no existe."
+ },
+ "datei_nicht_mehr_verfuegbar_oder_bereits": {
+  "message": "El archivo ya no está disponible o ya se está procesando."
+ },
+ "datei_wird_auf_dubletten_geprueft": {
+  "message": "Buscando duplicados del archivo …"
+ },
+ "dateiauswahl_nicht_mehr_verfuegbar": {
+  "message": "La selección de archivo ya no está disponible."
+ },
+ "dateiauswahl_original_bleibt_erhalten": {
+  "message": "Selector de archivos · se conserva el original"
+ },
+ "dateien_auswaehlen": {
+  "message": "Seleccionar archivos"
+ },
+ "dateihelfer_aktivieren": {
+  "message": "Activar asistente de archivos"
+ },
+ "dateihelfer_antwortet_nicht": {
+  "message": "El asistente de archivos no responde."
+ },
+ "dateihelfer_installieren_und_aktivieren_um_lokal": {
+  "message": "Instala y activa el asistente de archivos para eliminar los originales locales tras la importación."
+ },
+ "dateihelfer_ist_optional_api_uploads_funktionier": {
+  "message": "El asistente de archivos es opcional. Los envíos por API también funcionan sin él."
+ },
+ "dateihelfer_loeschen_verfuegbar": {
+  "message": "Asistente de archivos · eliminación disponible"
+ },
+ "dateihelfer_meldet_einen_fehler": {
+  "message": "El asistente de archivos informa de un error."
+ },
+ "dateihelfer_verbunden_version_x": {
+  "message": "Asistente de archivos conectado · versión $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dateihelfer_x_den_optionalen_helfer_aus": {
+  "message": "Asistente de archivos: $P1$. Instala el asistente opcional desde el paquete y reinicia Firefox. Los envíos por API no lo necesitan.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dateiname_uebernehmen": {
+  "message": "Usar el nombre del archivo"
+ },
+ "datum_im_kalender_auswaehlen": {
+  "message": "Elegir fecha en el calendario"
+ },
+ "deaktiviert": {
+  "message": "Desactivado"
+ },
+ "deck": {
+  "message": "Deck: "
+ },
+ "deck_anfrage_fehlgeschlagen_http_x_anmeldung": {
+  "message": "Error en la solicitud a Deck (HTTP $P1$). Revisa el inicio de sesión, los permisos de Deck y la dirección del servidor.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "deck_erneut_pruefen": {
+  "message": "Volver a comprobar Deck"
+ },
+ "deck_hat_datum_und_dokumentlink_noch": {
+  "message": "Deck aún no ha confirmado la fecha ni el enlace al documento. Revisa la tarjeta."
+ },
+ "deck_hat_keine_karten_id_bestaetigt": {
+  "message": "Deck no ha confirmado ningún ID de tarjeta."
+ },
+ "deck_karte_mit_diesem_faelligkeitsdatum_anlegen": {
+  "message": "Crear tarjeta de Deck con esta fecha de vencimiento"
+ },
+ "deck_karten_werden_angelegt": {
+  "message": "Creando tarjetas de Deck"
+ },
+ "deck_liefert_keine_board_liste": {
+  "message": "Deck no devuelve ninguna lista de tableros."
+ },
+ "deck_liefert_keine_listen": {
+  "message": "Deck no devuelve ninguna lista."
+ },
+ "deck_lieferte_keine_gueltige_json_antwort": {
+  "message": "Deck no devolvió una respuesta JSON válida."
+ },
+ "deck_ziel_gespeichert_gewuenschte_datumsfelder_b": {
+  "message": "Destino de Deck guardado. Activa los campos de fecha deseados al enviar."
+ },
+ "deck_ziel_speichern": {
+  "message": "Guardar destino de Deck"
+ },
+ "deck_ziel_x_x_gewuenschte_datumsfelder": {
+  "message": "Destino de Deck: $P1$ → $P2$. Activa uno a uno los campos de fecha deseados.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "der_geschuetzte_viewer_liefert_beim_direkten": {
+  "message": "El visor protegido devuelve la página del correo web en lugar del PDF al acceder directamente."
+ },
+ "der_geschuetzte_viewer_liefert_beim_direkten_2": {
+  "message": "El visor protegido devuelve una página web en lugar del PDF al acceder directamente."
+ },
+ "der_paperless_link_kann_nicht_kopiert": {
+  "message": "No se puede copiar el enlace de Paperless."
+ },
+ "der_pdf_download_konnte_nicht_uebernommen": {
+  "message": "No se pudo añadir la descarga del PDF."
+ },
+ "der_token_wird_nur_fuer_die": {
+  "message": "El token solo se guarda en memoria durante la sesión actual de Firefox. Tras un reinicio completo, la sesión vuelve a estar bloqueada."
+ },
+ "der_viewer_zeigt_die_pdf_an": {
+  "message": "El visor muestra el PDF, pero al acceder directamente devuelve la página del correo web. Por eso, Paperless Send espera automáticamente exactamente la siguiente descarga de PDF que se inicie."
+ },
+ "die_auswahl_gilt_fuer_alle_oben": {
+  "message": "La selección se aplica a todos los PDF añadidos arriba."
+ },
+ "die_bereits_angelegte_deck_karte_ist": {
+  "message": "La tarjeta de Deck ya creada no se encuentra. Revísalo en Deck."
+ },
+ "die_bereits_ausgewaehlte_original_pdf_wird": {
+  "message": "Se enviará el PDF original ya seleccionado."
+ },
+ "die_datei_ist_fuer_den_paperless": {
+  "message": "El archivo es demasiado grande para el servidor de Paperless."
+ },
+ "die_dateiuebergabe_fehlt_oder_ist_abgelaufen": {
+  "message": "Falta la entrega del archivo o ha caducado. Vuelve a añadir el PDF con clic derecho."
+ },
+ "die_download_datei_wurde_veraendert_und": {
+  "message": "El archivo descargado se ha modificado y no se eliminará."
+ },
+ "die_download_ueberwachung_konnte_nicht_sicher": {
+  "message": "No se pudo iniciar de forma segura la supervisión de descargas. Inténtalo de nuevo."
+ },
+ "die_download_ueberwachung_laeuft_automatisch": {
+  "message": "La supervisión de descargas se ejecuta automáticamente."
+ },
+ "die_ganze_zahl_liegt_ausserhalb_des": {
+  "message": "El número entero está fuera del rango admitido."
+ },
+ "die_geladene_datei_ist_keine_pdf": {
+  "message": "El archivo cargado no es un PDF. Para enlaces protegidos, guarda el PDF y selecciónalo."
+ },
+ "die_gewaehlte_deck_liste_existiert_nicht": {
+  "message": "La lista de Deck seleccionada ya no existe."
+ },
+ "die_kartenanlage_wurde_nicht_eindeutig_bestaetig": {
+  "message": "La creación de la tarjeta no se confirmó claramente. Revísalo primero en Deck; no se creará automáticamente una segunda tarjeta."
+ },
+ "die_letzte_kartenanlage_ist_unklar_bitte": {
+  "message": "La última creación de tarjeta no está clara. Revísalo primero en Deck. Si sigue sin encontrarse una tarjeta adecuada, ¿crearla de nuevo? Podría crearse una segunda tarjeta."
+ },
+ "die_letzten_50_eingegebenen_dokumenttitel_werden": {
+  "message": "Los últimos 50 títulos introducidos se guardan localmente en Firefox, por separado para cada dirección de Paperless. El título se recuerda al salir del campo de título o al enviar. Las sugerencias siguen disponibles tras reiniciar Firefox."
+ },
+ "die_lokale_datei_wurde_waehrend_des": {
+  "message": "El archivo local se modificó mientras se leía."
+ },
+ "die_paperless_adresse_hat_sich_geaendert": {
+  "message": "La dirección de Paperless ha cambiado."
+ },
+ "die_pdf_wurde_noch_nicht_an": {
+  "message": " El PDF aún no se ha enviado a Paperless."
+ },
+ "die_sitzung_wurde_geaendert_bitte_erneut": {
+  "message": "La sesión ha cambiado. Vuelve a desbloquearla."
+ },
+ "die_sitzung_wurde_geaendert_zuordnung_nicht": {
+  "message": "La sesión ha cambiado. Asignación no aplicada."
+ },
+ "die_urspruengliche_download_datei_ist_nicht": {
+  "message": "El archivo descargado original ya no está disponible de forma inequívoca."
+ },
+ "die_vorhandene_deck_karte_wurde_geaendert": {
+  "message": "La tarjeta de Deck existente se ha modificado. Revísala en Deck; no se sobrescribirá."
+ },
+ "die_zieladresse_hat_sich_geaendert_bitte": {
+  "message": "La dirección de destino ha cambiado. Vuelve a asignar."
+ },
+ "die_zieladresse_hat_sich_geaendert_zuordnung": {
+  "message": "La dirección de destino ha cambiado. Revisa de nuevo la asignación."
+ },
+ "die_zieladresse_wurde_geaendert": {
+  "message": "La dirección de destino se ha modificado."
+ },
+ "die_zieladresse_wurde_geaendert_bitte_neu": {
+  "message": "La dirección de destino se ha modificado. Vuelve a asignar."
+ },
+ "die_zieladresse_wurde_geaendert_bitte_zuordnung": {
+  "message": "La dirección de destino se ha modificado. Revisa la asignación."
+ },
+ "die_zuletzt_ueber_den_pdf_viewer": {
+  "message": "El archivo guardado más recientemente desde el visor de PDF suele estar arriba. Contiene las anotaciones exportadas."
+ },
+ "diese_dublettenentscheidung_ist_nicht_mehr_offen": {
+  "message": "Esta decisión sobre el duplicado ya no está pendiente."
+ },
+ "diese_lokale_uhrzeit_existiert_wegen_der": {
+  "message": "Esta hora local no existe debido al cambio de horario."
+ },
+ "diese_pdf_senden_weiter": {
+  "message": "↥ Enviar este PDF · siguiente"
+ },
+ "diese_url_laesst_sich_nicht_direkt": {
+  "message": "Esta URL no se puede cargar directamente. Guarda el PDF y añádelo con el selector de archivos."
+ },
+ "dieser_feldtyp_wird_noch_nicht_unterstuetzt": {
+  "message": "Este tipo de campo aún no es compatible."
+ },
+ "dieses_board_hat_noch_keine_liste": {
+  "message": "Este tablero aún no tiene ninguna lista. Crea una lista en Deck."
+ },
+ "dieses_dokument_wurde_nicht_als_identische": {
+  "message": "Este documento no se confirmó como duplicado idéntico."
+ },
+ "dieses_kuerzel_ist_fuer_grundlegende_browser": {
+  "message": "Este atajo está reservado para funciones básicas del navegador o de texto."
+ },
+ "dieses_profil_aktualisieren": {
+  "message": "Actualizar este perfil: "
+ },
+ "direkt_mit_deiner_paperless_instanz_verbunden": {
+  "message": "Conectado directamente a tu instancia de Paperless"
+ },
+ "dokument_ids_beispiel": {
+  "message": "ID de documento, p. ej. 12, 34"
+ },
+ "dokument_in_paperless_oeffnen": {
+  "message": "Abrir documento en Paperless"
+ },
+ "dokument_konnte_nicht_bestaetigt_werden": {
+  "message": "No se pudo confirmar el documento."
+ },
+ "dokument_senden": {
+  "message": "+ Enviar documento"
+ },
+ "dokument_tags_konnten_nicht_sicher_gelesen": {
+  "message": "No se pudieron leer de forma fiable las etiquetas del documento."
+ },
+ "dokument_x": {
+  "message": "Documento $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dokumentdatum": {
+  "message": "Fecha del documento"
+ },
+ "dokumentdatum_im_kalender": {
+  "message": "Fecha del documento en el calendario"
+ },
+ "dokumentdatum_ungueltige_uhrzeit": {
+  "message": "Fecha del documento: hora no válida."
+ },
+ "dokumentdatum_z_b_220826_oder_22": {
+  "message": "Fecha del documento: introduce p. ej. 220826 o 22.08.2026."
+ },
+ "dokumente": {
+  "message": "Documentos"
+ },
+ "dokumente_senden": {
+  "message": "Enviar documentos"
+ },
+ "dokumentenverwaltung": {
+  "message": "Gestión documental"
+ },
+ "dokumenttitel": {
+  "message": "Título del documento"
+ },
+ "dokumenttyp": {
+  "message": "Tipo de documento"
+ },
+ "dokumenttyp_suchen": {
+  "message": "Buscar tipo de documento …"
+ },
+ "download_nicht_mehr_vorhanden": {
+  "message": "La descarga ya no existe."
+ },
+ "download_ueberwachung_neu_starten": {
+  "message": "Reiniciar la supervisión de descargas"
+ },
+ "du_findest_bzw_erzeugst_den_token": {
+  "message": "Encontrarás o crearás el token en tu perfil de usuario de Paperless. No se guarda con los ajustes."
+ },
+ "dublettenentscheidung_erforderlich": {
+  "message": "Se requiere una decisión sobre el duplicado"
+ },
+ "dublettenimport_vom_server_abgelehnt": {
+  "message": "Importación del duplicado rechazada por el servidor"
+ },
+ "dublettenpruefung": {
+  "message": "Comprobación de duplicados"
+ },
+ "dublettenpruefung_der_server_hat_den_pruefsummen": {
+  "message": "Comprobación de duplicados: el servidor no ha confirmado el filtro de suma de comprobación."
+ },
+ "dublettenpruefung_fehlgeschlagen": {
+  "message": "Error en la comprobación de duplicados"
+ },
+ "dublettenpruefung_laeuft": {
+  "message": "Comprobando duplicados …"
+ },
+ "dublettenpruefung_nach_dem_entsperren": {
+  "message": "Comprobación de duplicados tras desbloquear"
+ },
+ "dublettenpruefung_nicht_moeglich": {
+  "message": "Comprobación de duplicados no posible"
+ },
+ "dublettenpruefung_offen": {
+  "message": "Comprobación de duplicados pendiente"
+ },
+ "dublettenpruefung_unerwartete_api_antwort": {
+  "message": "Comprobación de duplicados: respuesta inesperada de la API."
+ },
+ "dublettenpruefung_ungueltige_dokument_id": {
+  "message": "Comprobación de duplicados: ID de documento no válido."
+ },
+ "dublettenpruefung_verworfen_auswahl_oder_sitzung": {
+  "message": "Comprobación de duplicados descartada: la selección o la sesión ha cambiado."
+ },
+ "dunkel": {
+  "message": "Oscuro"
+ },
+ "duplikat_abgelehnt": {
+  "message": "Duplicado rechazado"
+ },
+ "ein_dokument_bereit": {
+  "message": "1 documento listo"
+ },
+ "eine_vollstaendige_paperless_url_ohne_zugangsdat": {
+  "message": "Introduce una URL de Paperless completa sin credenciales, parámetros de búsqueda ni fragmento."
+ },
+ "eine_zuordnung_der_doublette_ist_nicht": {
+  "message": "Ya no hay disponible una asignación del duplicado."
+ },
+ "einstellungen": {
+  "message": "Ajustes"
+ },
+ "einstellungen_gespeichert": {
+  "message": "Ajustes guardados."
+ },
+ "einstellungen_speichern": {
+  "message": "Guardar ajustes"
+ },
+ "eintrag_entfernen": {
+  "message": "Quitar entrada"
+ },
+ "entfernen": {
+  "message": "Quitar"
+ },
+ "entfernt_nach_der_verarbeitung_alle_als": {
+  "message": "Tras el procesamiento, quita todas las etiquetas marcadas como bandeja de entrada, incluidas las añadidas automáticamente al importar."
+ },
+ "entscheidung_erforderlich": {
+  "message": "Decisión requerida"
+ },
+ "ergebnis_unklar": {
+  "message": "Resultado incierto"
+ },
+ "ermoeglicht_das_lesen_und_loeschen_ausgewaehlter": {
+  "message": "Permite leer y eliminar PDF locales seleccionados en Windows, Debian y Ubuntu."
+ },
+ "erneut_pruefen": {
+  "message": "Volver a comprobar"
+ },
+ "erstellt_den_tag_direkt_in_deiner": {
+  "message": "Crea la etiqueta directamente en tu instancia de Paperless."
+ },
+ "erzeugt_einen_oeffentlichen_link_fuer_die": {
+  "message": "Crea un enlace público para el duplicado confirmado y omite el envío de este PDF. Los metadatos introducidos no se aplican al documento existente; el archivo local se conserva."
+ },
+ "es_wurde_nichts_hochgeladen_original_bleibt": {
+  "message": " No se ha enviado nada. Se conserva el original."
+ },
+ "farbe": {
+  "message": "Color"
+ },
+ "fehlgeschlagen": {
+  "message": "Error"
+ },
+ "felder_aus_paperless_datumswerte_ohne_uhrzeit": {
+  "message": "Campos de Paperless · fechas sin hora"
+ },
+ "felder_suchen_und_hinzufuegen": {
+  "message": "Buscar y añadir campos …"
+ },
+ "fertig_zugeordnet": {
+  "message": "Asignación completa"
+ },
+ "fertig_zugeordnet_keine_posteingangs_tags_gesetz": {
+  "message": " Asignación completa; sin etiquetas de bandeja de entrada."
+ },
+ "fertig_zugeordnet_posteingangs_tags_entfernen": {
+  "message": "Asignación completa – quitar etiquetas de bandeja de entrada"
+ },
+ "firefox_anmerkungen_uebernehmen": {
+  "message": "¿Incluir las anotaciones de Firefox?"
+ },
+ "firefox_berechtigung_aktiviert_helfer_mit_verbin": {
+  "message": "Permiso de Firefox concedido. Comprueba el asistente con «Probar conexión»."
+ },
+ "firefox_download_loeschen_verfuegbar": {
+  "message": "Descarga de Firefox · eliminación disponible"
+ },
+ "firefox_downloads": {
+  "message": "Descargas de Firefox"
+ },
+ "firefox_downloads_anzeigen": {
+  "message": "Mostrar descargas de Firefox"
+ },
+ "firefox_erlaubt_hier_keinen_dateizugriff_datei": {
+  "message": "Firefox no permite acceder a archivos aquí. Selecciona el archivo o usa el asistente de archivos."
+ },
+ "firefox_haelt_text_zeichnungen_und_markierungen": {
+  "message": "Firefox mantiene al principio el texto, los dibujos y los resaltados solo en el editor de PDF. Paperless Send espera automáticamente la versión descargada desde él."
+ },
+ "firefox_haelt_text_zeichnungen_und_markierungen_2": {
+  "message": "Firefox mantiene al principio el texto, los dibujos y los resaltados solo en el editor de PDF. La dirección web sigue conteniendo el original sin editar."
+ },
+ "firefox_konnte_die_api_anfrage_nicht": {
+  "message": "Firefox no pudo realizar la solicitud a la API. Revisa la red, el certificado TLS, los permisos de la extensión o una redirección del servidor."
+ },
+ "freigabe_nicht_bestaetigt_bitte_share_links": {
+  "message": "Enlace compartido no confirmado. Revisa los enlaces compartidos en Paperless; no hay reintento automático."
+ },
+ "freigabeantwort_unklar_vor_erneutem_anlegen_die": {
+  "message": "Respuesta del enlace compartido incierta. Revisa los enlaces compartidos en Paperless antes de crear otro."
+ },
+ "freigabelink_erzeugen_und_weiter": {
+  "message": "Crear enlace compartido y continuar"
+ },
+ "freigabelink_wird_erzeugt": {
+  "message": "Creando enlace compartido"
+ },
+ "fruehere_freigabe_ist_unklar_bitte_share": {
+  "message": "Un enlace compartido anterior no está claro. Revisa los enlaces compartidos en Paperless."
+ },
+ "fuer_diese_datei_ist_kein_sicherer": {
+  "message": "No hay acceso seguro de eliminación para este archivo."
+ },
+ "fuer_diesen_auftrag_ist_noch_kein": {
+  "message": "Aún no hay ningún enlace de Paperless disponible para esta tarea."
+ },
+ "fuer_jeden_ausgewaehlten_deck_auftrag_muss": {
+  "message": "Cada tarea de Deck seleccionada debe tener un campo de fecha rellenado."
+ },
+ "fuer_lokale_dateien_den_dateihelfer_oder": {
+  "message": "Para archivos locales, usa el asistente de archivos o la lista de descargas de Firefox. Un selector de archivos normal no proporciona una ruta eliminable."
+ },
+ "geloeschte_firefox_downloads_auch_aus_der": {
+  "message": "Quitar también de la lista de descargas las descargas de Firefox eliminadas"
+ },
+ "geschuetzten_webmail_viewer_erkannt": {
+  "message": "Visor de correo web protegido detectado"
+ },
+ "geschuetzter_pdf_viewer_erkannt_die_download": {
+  "message": "Visor de PDF protegido detectado. La supervisión de descargas se ha iniciado automáticamente."
+ },
+ "gespeicherte_profile": {
+  "message": "Perfiles guardados"
+ },
+ "gueltigkeit": {
+  "message": "Validez"
+ },
+ "gueltigkeit_des_oeffentlichen_links": {
+  "message": "Validez del enlace público"
+ },
+ "hell": {
+  "message": "Claro"
+ },
+ "helles_oder_dunkles_design_umschalten": {
+  "message": "Cambiar entre tema claro y oscuro"
+ },
+ "heruntergeladene_pdf_automatisch_ausgewaehlt_die": {
+  "message": "PDF descargado seleccionado automáticamente. Se incluirán las anotaciones de Firefox guardadas en él."
+ },
+ "hintergrundseite_nicht_verfuegbar_erweiterung_ne": {
+  "message": "Página en segundo plano no disponible. Recarga la extensión."
+ },
+ "hinzufuegen": {
+  "message": "Añadir"
+ },
+ "hoechstens_128_zeichen_erlaubt": {
+  "message": "Se permiten como máximo 128 caracteres."
+ },
+ "hoechstens_20000_zeichen_erlaubt": {
+  "message": "Se permiten como máximo 20000 caracteres."
+ },
+ "http_im_vertrauenswuerdigen_netz_erlauben": {
+  "message": "Permitir HTTP en una red de confianza"
+ },
+ "https_basisadresse_einschliesslich_eines_eventue": {
+  "message": "Dirección base HTTPS, incluida una posible subruta. Deck debe estar activado y debe existir un tablero editable con una lista."
+ },
+ "https_verwenden_oder_http_im_vertrauenswuerdigen": {
+  "message": "Usa HTTPS o activa explícitamente HTTP en una red de confianza."
+ },
+ "identische_datei_gefunden_trotzdem_als_weiteres": {
+  "message": "Se encontró un archivo idéntico. ¿Añadirlo de todos modos como otro documento?"
+ },
+ "identische_pdf_bereits_vorhanden": {
+  "message": "Ya existe un PDF idéntico"
+ },
+ "im_firefox_pdf_viewer_einmal_download": {
+  "message": "Haz clic una vez en «Descargar» en el visor de PDF de Firefox. El PDF anotado se seleccionará automáticamente."
+ },
+ "im_pdf_viewer_einmal_download_anklicken": {
+  "message": "Haz clic una vez en <strong>Descargar</strong> en el visor de PDF. El PDF final se añadirá automáticamente."
+ },
+ "im_webmail_viewer_einmal_download_anklicken": {
+  "message": "Haz clic una vez en «Descargar» en el visor del correo web. El PDF se seleccionará automáticamente."
+ },
+ "in_nextcloud_unter_persoenliche_einstellungen_si": {
+  "message": "Créala en Nextcloud en Configuración personal → Seguridad. La contraseña de aplicación solo se guarda en el almacenamiento de sesión."
+ },
+ "in_paperless_archiviert": {
+  "message": "Archivado en Paperless."
+ },
+ "in_paperless_archiviert_2": {
+  "message": "Archivado en Paperless. "
+ },
+ "in_paperless_archiviert_deck_x_x": {
+  "message": "Archivado en Paperless. Deck: $P1$/$P2$ tarjetas confirmadas. $P3$ Se conserva el original.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "in_paperless_archiviert_freigabe_offen_ausgewaeh": {
+  "message": "Archivado en Paperless. Enlace compartido pendiente; las tarjetas de Deck seleccionadas aún no se han creado. Se conserva el original."
+ },
+ "in_paperless_archiviert_zuordnung_noch_offen": {
+  "message": "Archivado en Paperless. Asignación aún pendiente; los pasos siguientes esperan. Se conserva el original."
+ },
+ "in_paperless_oeffnen": {
+  "message": "Abrir en Paperless"
+ },
+ "in_verarbeitung": {
+  "message": "Procesando"
+ },
+ "individuelle_zuordnung": {
+  "message": "Asignación individual"
+ },
+ "innerhalb_von_zwei_minuten_wurde_kein": {
+  "message": "No se encontró ninguna descarga de PDF nueva en dos minutos. Vuelve a empezar o selecciona el PDF guardado."
+ },
+ "ja": {
+  "message": "Sí"
+ },
+ "ja_sendet_die_unveraenderte_pdf_paperless": {
+  "message": "Sí envía el PDF sin cambios. Paperless debe permitir duplicados."
+ },
+ "ja_sendet_die_unveraenderte_pdf_paperless_2": {
+  "message": "Sí envía el PDF sin cambios. Paperless debe permitir archivos idénticos; la extensión no puede anular un bloqueo del servidor."
+ },
+ "ja_trotzdem_uebernehmen": {
+  "message": "Sí, añadir de todos modos"
+ },
+ "jetzt_bearbeiten": {
+  "message": "Editar ahora"
+ },
+ "kalender_oeffnen": {
+  "message": "Abrir calendario"
+ },
+ "kartenanlage_erneut_zulassen": {
+  "message": "Permitir de nuevo la creación de la tarjeta"
+ },
+ "kein_dokumenttyp": {
+  "message": "Sin tipo de documento"
+ },
+ "kein_gueltiges_vorschaubild": {
+  "message": "No hay una imagen de vista previa válida."
+ },
+ "kein_oeffentlicher_link": {
+  "message": "Sin enlace público"
+ },
+ "keine_bearbeitbaren_deck_boards_gefunden_deck": {
+  "message": "No se encontraron tableros de Deck editables. Activa Deck y crea un tablero con una lista."
+ },
+ "keine_benutzerdefinierten_felder_in_paperless_vo": {
+  "message": "No hay campos personalizados en Paperless."
+ },
+ "keine_berechtigung_fuer_diese_aktion": {
+  "message": "Sin permiso para esta acción."
+ },
+ "keine_datei_uebernommen_bitte_erneut_auswaehlen": {
+  "message": "No se añadió ningún archivo. Vuelve a seleccionarlo."
+ },
+ "keine_identische_pdf_gefunden": {
+  "message": "No se encontró ningún PDF idéntico"
+ },
+ "keine_passenden_downloads_gefunden": {
+  "message": "No se encontraron descargas coincidentes."
+ },
+ "keine_passenden_eintraege": {
+  "message": "No hay entradas coincidentes."
+ },
+ "keine_passenden_felder": {
+  "message": "No hay campos coincidentes."
+ },
+ "keine_passenden_tags": {
+  "message": "No hay etiquetas coincidentes."
+ },
+ "keine_tags": {
+  "message": "sin etiquetas"
+ },
+ "keine_vorgabe": {
+  "message": "Sin valor"
+ },
+ "korrespondent": {
+  "message": "Interlocutor"
+ },
+ "korrespondent_suchen": {
+  "message": "Buscar interlocutor …"
+ },
+ "kuerzel_gelten_nur_im_versandfenster_solange": {
+  "message": "Los atajos solo funcionan en la ventana de envío mientras no haya ningún diálogo abierto. Haz clic en un campo y pulsa la combinación deseada; «Desactivado» desactiva la acción. Ctrl+S inicia el envío, no guarda un borrador."
+ },
+ "leeren": {
+  "message": "Vaciar"
+ },
+ "letzte_zuordnung_teilweise_uebernommen_nicht_meh": {
+  "message": "Última asignación aplicada parcialmente. Ya no disponible: "
+ },
+ "letzte_zuordnung_uebernehmen": {
+  "message": "Reutilizar la última asignación"
+ },
+ "letzte_zuordnung_uebernommen": {
+  "message": " · última asignación reutilizada"
+ },
+ "link_erstellt_automatisches_kopieren_nicht_moegl": {
+  "message": "Enlace creado. No se puede copiar automáticamente; copia el enlace público manualmente."
+ },
+ "link_kopieren": {
+  "message": "Copiar enlace"
+ },
+ "link_wird_erzeugt": {
+  "message": "Creando enlace …"
+ },
+ "liste": {
+  "message": "Lista"
+ },
+ "liste_auswaehlen": {
+  "message": "Seleccionar lista"
+ },
+ "listen_werden_geladen": {
+  "message": "Cargando listas …"
+ },
+ "loescht_die_ausgewaehlten_originale_endgueltig_s": {
+  "message": "Elimina definitivamente los originales seleccionados en cuanto Paperless confirme el archivado. Si hay errores, se conservan."
+ },
+ "lokale_originaldateien_loeschen": {
+  "message": "Eliminar archivos originales locales"
+ },
+ "lokale_pdf_nicht_lesbar_datei_auswaehlen": {
+  "message": "PDF local no legible. Selecciona el archivo o usa el asistente de archivos."
+ },
+ "lokale_pdf_original_bleibt_erhalten": {
+  "message": "PDF local · se conserva el original"
+ },
+ "lokales_original_beibehalten": {
+  "message": " Original local conservado."
+ },
+ "lokales_original_geloescht": {
+  "message": " Original local eliminado."
+ },
+ "mausrad_seitenzahl_in_der_pdf_anzeige": {
+  "message": "Rueda del ratón / ← → · número de página en el visor de PDF"
+ },
+ "mit_dateihelfer_auswaehlen": {
+  "message": "Seleccionar con el asistente de archivos"
+ },
+ "n1_tag": {
+  "message": "1 día"
+ },
+ "n30_tage": {
+  "message": "30 días"
+ },
+ "n7_tage": {
+  "message": "7 días"
+ },
+ "n_dokumente_bereit": {
+  "message": "$P1$ documentos listos",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tage": {
+  "message": "$P1$ días",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tage_title": {
+  "message": "$P1$ días",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tags": {
+  "message": "$P1$ etiquetas",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "nach_bestaetigten_uploads_werden_korrespondent_t": {
+  "message": "Tras envíos confirmados, el interlocutor, las etiquetas y el tipo de documento se recuerdan localmente por cada dirección de Paperless. Las sugerencias solo se aplican al hacer clic."
+ },
+ "nach_dem_archivieren": {
+  "message": "Después de archivar"
+ },
+ "name": {
+  "message": "Nombre"
+ },
+ "nav_dokumente": {
+  "message": "DOCUMENTOS"
+ },
+ "nav_verwaltung": {
+  "message": "ADMINISTRACIÓN"
+ },
+ "nein": {
+  "message": "No"
+ },
+ "nein_nicht_uebernehmen": {
+  "message": "No, no añadir"
+ },
+ "neu": {
+  "message": "+ Nueva"
+ },
+ "nextcloud_adresse": {
+  "message": "Dirección de Nextcloud"
+ },
+ "nextcloud_anmeldung_wurde_verworfen_weil_die": {
+  "message": "Inicio de sesión en Nextcloud descartado porque la sesión ha cambiado."
+ },
+ "nextcloud_app_passwort_aus_der_sitzung": {
+  "message": "Contraseña de aplicación de Nextcloud quitada de la sesión."
+ },
+ "nextcloud_deck_wiedervorlage": {
+  "message": "Nextcloud Deck · seguimiento"
+ },
+ "nextcloud_in_den_einstellungen_verbinden_und": {
+  "message": "Conecta Nextcloud en los ajustes y guarda un tablero de Deck con una lista"
+ },
+ "nextcloud_nicht_erreichbar_oder_anfrage_unterbro": {
+  "message": "Nextcloud no accesible o solicitud interrumpida."
+ },
+ "nextcloud_sitzung_gesperrt_in_den_einstellungen": {
+  "message": "Sesión de Nextcloud bloqueada. Desbloquéala en los ajustes."
+ },
+ "nextcloud_sitzung_gesperrt_zum_anlegen_von": {
+  "message": "Sesión de Nextcloud bloqueada. Conéctate en los ajustes para crear tarjetas de Deck."
+ },
+ "nextcloud_sperren": {
+  "message": "Bloquear Nextcloud"
+ },
+ "nextcloud_verbunden_board_und_liste_auswaehlen": {
+  "message": "Nextcloud conectado. Selecciona tablero y lista y guarda el destino de Deck."
+ },
+ "nicht_uebernommen_lokales_original_bleibt_erhalt": {
+  "message": "No añadido. Se conserva el original local."
+ },
+ "noch_kein_deck_ziel_gespeichert": {
+  "message": "Aún no hay ningún destino de Deck guardado."
+ },
+ "noch_kein_oeffentlicher_link_verfuegbar": {
+  "message": "Aún no hay ningún enlace público disponible."
+ },
+ "noch_keine_auftraege_rechtsklick_auf_eine": {
+  "message": "Aún no hay tareas. Clic derecho en un PDF o en un enlace a PDF → Enviar a Paperless."
+ },
+ "noch_keine_bestaetigte_archivierung_original_ble": {
+  "message": "Archivado aún no confirmado. Se conserva el original. Vuelve a comprobar el estado más tarde."
+ },
+ "noch_keine_datei_ausgewaehlt": {
+  "message": "Ningún archivo seleccionado"
+ },
+ "noch_keine_paperless_adresse_eingerichtet": {
+  "message": "Aún no hay ninguna dirección de Paperless configurada"
+ },
+ "noch_keine_profile_gespeichert_auf_der": {
+  "message": "Aún no hay perfiles guardados. En la página de envío, selecciona etiquetas y otros datos y guárdalos como perfil."
+ },
+ "noch_keine_uebertragungen_in_dieser_sitzung": {
+  "message": "Aún no hay transferencias en esta sesión."
+ },
+ "nur_ausgefuellte_felder_werden_uebertragen_die": {
+  "message": "Solo se envían los campos rellenados. Los valores se aplican a todos los PDF seleccionados y no se guardan en los perfiles."
+ },
+ "nur_im_sitzungsspeicher_mit_sperren_jederzeit": {
+  "message": "Solo en el almacenamiento de sesión. Quítalo en cualquier momento con «Bloquear»."
+ },
+ "nur_nach_bestaetigter_verarbeitung_fuer_lokale": {
+  "message": "Solo tras un procesamiento confirmado. Para archivos locales, usa el asistente de archivos o la lista de descargas de Firefox."
+ },
+ "oder_dateien_auf_deinem_rechner_auswaehlen": {
+  "message": "o selecciona archivos de tu ordenador"
+ },
+ "oeffentlich": {
+  "message": " · público"
+ },
+ "oeffentlich_2": {
+  "message": "Público: "
+ },
+ "oeffentliche_freigabe": {
+  "message": "Enlace público"
+ },
+ "oeffentliche_freigabe_nicht_bestaetigt_bitte_die": {
+  "message": "Enlace público no confirmado. Revisa los enlaces compartidos del documento en Paperless. "
+ },
+ "oeffentlichen_link_erzeugen": {
+  "message": "Crear enlace público"
+ },
+ "oeffentlichen_link_fuer_x_erzeugen_und": {
+  "message": "Crear y copiar enlace público para $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "oeffentlichen_link_kopieren": {
+  "message": "Copiar enlace público"
+ },
+ "oeffentlichen_link_nach_dem_archivieren_erzeugen": {
+  "message": "Crear un enlace público después de archivar"
+ },
+ "oeffentlichen_link_umschalten": {
+  "message": "Activar/desactivar enlace público"
+ },
+ "oeffentlichen_link_x_erzeugen_und_kopieren": {
+  "message": "Crear y copiar enlace público ($P1$). Accesible sin iniciar sesión.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "oeffentlicher_freigabelink_erstellt": {
+  "message": " Enlace público creado."
+ },
+ "oeffentlicher_link": {
+  "message": "Enlace público:"
+ },
+ "oeffentlicher_link_2": {
+  "message": "Enlace público: "
+ },
+ "oeffentlicher_link_aus": {
+  "message": "Enlace público: desactivado"
+ },
+ "oeffentlicher_link_automatisch_kopiert_mit_strg": {
+  "message": "Enlace público copiado automáticamente · pégalo con Ctrl+V."
+ },
+ "oeffentlicher_link_kopiert": {
+  "message": "Enlace público copiado."
+ },
+ "oeffentlicher_link_x_x": {
+  "message": "Enlace público: $P1$$P2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "oeffentliches_dokument_oeffnen": {
+  "message": "Abrir documento público"
+ },
+ "ohne_anmeldung_zugaenglich_link_wird_nach": {
+  "message": "Accesible sin iniciar sesión · el enlace se copia después de archivar."
+ },
+ "ohne_dezimaltrennzeichen_centbetrag_z_b_1489": {
+  "message": "Sin separador decimal: importe en céntimos, p. ej. 1489 → 14.89. Moneda opcional, p. ej. EUR1489."
+ },
+ "ohne_haken_wird_die_originaldatei_freigegeben": {
+  "message": "Sin marcar, se comparte el archivo original."
+ },
+ "optional": {
+  "message": "opcional"
+ },
+ "optional_nextcloud_deck_in_den_einstellungen": {
+  "message": "Opcional: conecta Nextcloud Deck en los ajustes para convertir los campos de fecha en tarjetas."
+ },
+ "optionaler_dateihelfer": {
+  "message": "Asistente de archivos opcional"
+ },
+ "original_bleibt_erhalten": {
+  "message": " Se conserva el original."
+ },
+ "original_bleibt_erhalten_x": {
+  "message": " Se conserva el original: $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "original_wird_geloescht": {
+  "message": "Eliminando el original"
+ },
+ "paperless_adresse": {
+  "message": "Dirección de Paperless"
+ },
+ "paperless_hat_die_angaben_abgelehnt_tags": {
+  "message": "Paperless ha rechazado los datos. Revisa las etiquetas y los metadatos."
+ },
+ "paperless_hat_die_identische_datei_abgelehnt": {
+  "message": "Paperless ha rechazado el archivo idéntico. Un nuevo envío no puede forzar este bloqueo del servidor. Se conserva el original."
+ },
+ "paperless_lieferte_einen_api_link_ausserhalb": {
+  "message": "Paperless devolvió un enlace de API fuera de la dirección configurada."
+ },
+ "paperless_lieferte_keine_gueltige_naechste_seite": {
+  "message": "Paperless no devolvió un número de página siguiente válido."
+ },
+ "paperless_lieferte_keine_json_antwort_basis": {
+  "message": "Paperless no devolvió una respuesta JSON. Revisa la URL base."
+ },
+ "paperless_link_automatisch_kopiert_mit_strg": {
+  "message": "Enlace de Paperless copiado automáticamente · pégalo con Ctrl+V."
+ },
+ "paperless_link_kopiert_jetzt_in_der": {
+  "message": "Enlace de Paperless copiado: pégalo ahora en tu contabilidad con Ctrl+V."
+ },
+ "paperless_send_archivierung_abgeschlossen": {
+  "message": "Paperless Send · archivado completado"
+ },
+ "paperless_send_auftraege": {
+  "message": "Paperless Send · tareas"
+ },
+ "paperless_send_auftrag_benoetigt_aufmerksamkeit": {
+  "message": "Paperless Send · una tarea requiere atención"
+ },
+ "paperless_send_x_laufende_auftraege": {
+  "message": "Paperless Send · $P1$ tareas en curso",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "paperless_token_und_nextcloud_app_passwort": {
+  "message": "Token de Paperless y contraseña de aplicación de Nextcloud quitados de la sesión."
+ },
+ "paperless_verarbeitet_die_pdf": {
+  "message": "Paperless está procesando el PDF …"
+ },
+ "paperless_verbinden_und_das_verhalten_festlegen": {
+  "message": "Conectar Paperless y definir el comportamiento."
+ },
+ "paperless_verbindung": {
+  "message": "Conexión con Paperless"
+ },
+ "pdf_aus_dem_geschuetzten_viewer_automatisch": {
+  "message": "PDF del visor protegido seleccionado automáticamente. Se enviará exactamente este archivo descargado."
+ },
+ "pdf_aus_dem_webmail_viewer_automatisch": {
+  "message": "PDF del visor de correo web añadido automáticamente. Revisa la asignación e inicia la tarea."
+ },
+ "pdf_bereits_ausgewaehlt_bei_anmerkungen_im": {
+  "message": "PDF ya seleccionado · para anotaciones, haz clic en «Descargar» en el visor."
+ },
+ "pdf_bis_100_mib_je_datei": {
+  "message": "PDF · hasta 100 MiB por archivo"
+ },
+ "pdf_download_fehlgeschlagen_http_x": {
+  "message": "Error al descargar el PDF (HTTP $P1$).",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "pdf_erkannt_jetzt_im_webmail_viewer": {
+  "message": "PDF detectado. Ahora haz clic una vez en «Descargar» en el visor de correo web; la selección es automática."
+ },
+ "pdf_erneut_uebernehmen": {
+  "message": "Volver a añadir el PDF"
+ },
+ "pdf_im_firefox_viewer_erkannt_original": {
+  "message": "PDF detectado en el visor de Firefox. Se selecciona el original; la supervisión de descargas funciona en paralelo."
+ },
+ "pdf_ist_groesser_als_100_mib": {
+  "message": "El PDF supera los 100 MiB."
+ },
+ "pdf_link": {
+  "message": "Enlace al PDF"
+ },
+ "pdf_link_nicht_abrufbar_bei_geschuetzten": {
+  "message": "No se puede acceder al enlace del PDF. Para PDF protegidos, guarda el archivo y selecciónalo."
+ },
+ "pdf_nicht_verfuegbar": {
+  "message": "PDF no disponible."
+ },
+ "pdf_ueber_einen_link_hinzufuegen": {
+  "message": "Añadir PDF mediante un enlace"
+ },
+ "pdf_uebernommen_zuordnung_pruefen_und_auftrag": {
+  "message": "PDF añadido. Revisa la asignación e inicia la tarea."
+ },
+ "pdf_vorschau_auf_100_mib_begrenzt": {
+  "message": "Vista previa del PDF limitada a 100 MiB."
+ },
+ "pdf_vorschau_konnte_nicht_angezeigt_werden": {
+  "message": "No se pudo mostrar la vista previa del PDF."
+ },
+ "pdf_vorschau_nicht_verfuegbar": {
+  "message": "Vista previa del PDF no disponible: "
+ },
+ "pdf_vorschau_vergroessern": {
+  "message": "Ampliar vista previa del PDF: "
+ },
+ "pdf_vorschau_x": {
+  "message": "Vista previa del PDF: $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "pdf_wird_geladen": {
+  "message": "Cargando PDF …"
+ },
+ "pdf_wird_uebernommen": {
+  "message": "Añadiendo PDF …"
+ },
+ "pdf_wird_uebertragen": {
+  "message": "Enviando PDF …"
+ },
+ "pdfs_aus_den_letzten_100_abgeschlossenen": {
+  "message": "PDF de las últimas 100 descargas completadas."
+ },
+ "pdfs_hier_ablegen": {
+  "message": "Suelta los PDF aquí"
+ },
+ "pdfs_hinzufuegen": {
+  "message": "+ Añadir PDF"
+ },
+ "pdfs_uebernehmen_zuordnen_und_in_paperless": {
+  "message": "Añade PDF, asígnalos y archívalos en Paperless."
+ },
+ "plus_1_monat": {
+  "message": "+1 mes"
+ },
+ "plus_4_wochen": {
+  "message": "+4 semanas"
+ },
+ "plus_6_wochen": {
+  "message": "+6 semanas"
+ },
+ "posteingangs_tags_beibehalten": {
+  "message": "Mantener etiquetas de bandeja de entrada"
+ },
+ "posteingangs_tags_entfernen": {
+  "message": "Quitar etiquetas de bandeja de entrada"
+ },
+ "posteingangs_tags_erneut_entfernen": {
+  "message": "Volver a quitar etiquetas de bandeja de entrada"
+ },
+ "posteingangs_tags_konnten_nicht_bestaetigt_entfe": {
+  "message": "No se pudo confirmar la eliminación de las etiquetas de bandeja de entrada. "
+ },
+ "posteingangs_tags_sind_weiterhin_gesetzt_bitte": {
+  "message": "Las etiquetas de bandeja de entrada siguen asignadas. Revisa los flujos de trabajo de Paperless."
+ },
+ "posteingangs_tags_werden_entfernt": {
+  "message": "Quitando etiquetas de bandeja de entrada"
+ },
+ "profil": {
+  "message": "Perfil"
+ },
+ "profil_aktualisieren": {
+  "message": "Actualizar perfil"
+ },
+ "profil_gespeichert": {
+  "message": "Perfil guardado."
+ },
+ "profil_speichern": {
+  "message": "Guardar perfil"
+ },
+ "profil_titel_datum_tagsuche_korrespondent_dokume": {
+  "message": "Perfil → título → fecha → búsqueda de etiquetas → interlocutor → tipo de documento → ruta de almacenamiento → campos personalizados → enviar. Mayús+Tab retrocede. Se omiten resultados, chips y botones adicionales. Con la opción desactivada, todos los controles vuelven a ser accesibles con Tab."
+ },
+ "profilname": {
+  "message": "Nombre del perfil"
+ },
+ "profilnamen_eingeben": {
+  "message": "Introduce un nombre de perfil."
+ },
+ "pruefung_fehlgeschlagen": {
+  "message": "Error en la comprobación"
+ },
+ "pruefung_wiederholen": {
+  "message": "Repetir comprobación"
+ },
+ "schliessen": {
+  "message": "Cerrar"
+ },
+ "seite_1_pdf_wird_beim_verweilen": {
+  "message": "Página 1 · el PDF se carga al pasar el ratón …"
+ },
+ "seite_x_von_x_mausrad": {
+  "message": "Página $P1$ de $P2$ · rueda del ratón / ← →",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "senden": {
+  "message": "Enviar"
+ },
+ "serienmodus_pdfs_einzeln_bearbeiten": {
+  "message": "Modo serie · editar los PDF uno a uno"
+ },
+ "sitzung_entsperren": {
+  "message": "Desbloquear sesión"
+ },
+ "sitzung_entsperren_um_felder_aus_paperless": {
+  "message": "Desbloquea la sesión para cargar los campos de Paperless."
+ },
+ "sitzung_entsperren_um_tags_aus_paperless": {
+  "message": "Desbloquea la sesión para cargar las etiquetas de Paperless."
+ },
+ "sitzung_gesperrt": {
+  "message": "Sesión bloqueada."
+ },
+ "sitzung_gesperrt_2": {
+  "message": "Sesión bloqueada"
+ },
+ "sitzung_gesperrt_bitte_den_api_token": {
+  "message": "Sesión bloqueada. Vuelve a introducir el token de API."
+ },
+ "sitzung_hat_sich_geaendert": {
+  "message": "La sesión ha cambiado."
+ },
+ "sitzung_hat_sich_geaendert_oder_ein": {
+  "message": "La sesión ha cambiado o hay una tarea en curso. Vuelve a guardar."
+ },
+ "sitzung_sperren": {
+  "message": "Bloquear sesión"
+ },
+ "sitzung_verbunden": {
+  "message": "Sesión conectada"
+ },
+ "sitzung_verbunden_token_nur_im_speicher": {
+  "message": "Sesión conectada · token solo en memoria"
+ },
+ "sitzung_vor_dem_senden_entsperren": {
+  "message": " · desbloquea la sesión antes de enviar"
+ },
+ "speicherpfad": {
+  "message": "Ruta de almacenamiento"
+ },
+ "sperren": {
+  "message": "Bloquear"
+ },
+ "standardbelegung": {
+  "message": "Atajos predeterminados"
+ },
+ "status_dublettenentscheidungen_und_ergebnisse_di": {
+  "message": "Estado, decisiones sobre duplicados y resultados de esta sesión de Firefox."
+ },
+ "status_erneut_pruefen": {
+  "message": "Volver a comprobar el estado"
+ },
+ "status_offen": {
+  "message": "Estado pendiente"
+ },
+ "status_pruefen": {
+  "message": "Comprobar estado"
+ },
+ "strg_oder_alt_optional_umschalt_plus": {
+  "message": "Usa Ctrl o Alt, opcionalmente Mayús, más una letra, un dígito o Intro."
+ },
+ "tab_springt_direkt_zwischen_eingabebereichen": {
+  "message": "Tab salta directamente entre las áreas de entrada"
+ },
+ "tag": {
+  "message": "Etiqueta "
+ },
+ "tag_anlegen": {
+  "message": "Crear etiqueta"
+ },
+ "tag_in_paperless_anlegen": {
+  "message": "Crear etiqueta en Paperless"
+ },
+ "tag_name_fehlt": {
+  "message": "Falta el nombre de la etiqueta."
+ },
+ "tag_x": {
+  "message": "Etiqueta $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "tags_2": {
+  "message": "Etiquetas"
+ },
+ "tags_auswaehlen": {
+  "message": "Elegir etiquetas …"
+ },
+ "tags_dokumenttyp_korrespondent_speicherpfad_datu": {
+  "message": "Reutilizar etiquetas, tipo de documento, interlocutor, ruta de almacenamiento, fecha y valores de campos del último PDF enviado. Todo sigue siendo editable. Solo para esta sesión desbloqueada."
+ },
+ "tags_dokumenttyp_korrespondent_speicherpfad_und_": {
+  "message": "Aplicar etiquetas, tipo de documento, interlocutor, ruta de almacenamiento y campos personalizados"
+ },
+ "tags_geladen_einige_weitere_auswahllisten_sind": {
+  "message": "Etiquetas cargadas. Algunas otras listas de selección no están disponibles: "
+ },
+ "tags_konnten_nicht_sicher_gelesen_werden": {
+  "message": "No se pudieron leer las etiquetas de forma fiable."
+ },
+ "tags_suchen": {
+  "message": "Buscar etiquetas …"
+ },
+ "tags_und_weitere_angaben_aus_paperless": {
+  "message": "Actualizar etiquetas y otros datos desde Paperless"
+ },
+ "tagsuche_fokussieren": {
+  "message": "Ir a la búsqueda de etiquetas"
+ },
+ "tastatur_einstellungen_speichern": {
+  "message": "Guardar ajustes de teclado"
+ },
+ "tastenkuerzel_doppelt_vergeben": {
+  "message": "Atajo asignado dos veces: "
+ },
+ "tastenkuerzel_und_tab_bereiche": {
+  "message": "Atajos de teclado y áreas de tabulación"
+ },
+ "tastenkuerzel_und_tab_bereiche_gespeichert": {
+  "message": "Atajos de teclado y áreas de tabulación guardados."
+ },
+ "titelverlauf_dieser_paperless_instanz_geloescht": {
+  "message": "Historial de títulos de esta instancia de Paperless eliminado."
+ },
+ "titelverlauf_dieser_paperless_instanz_loeschen": {
+  "message": "Eliminar el historial de títulos de esta instancia de Paperless"
+ },
+ "titelvorschlaege": {
+  "message": "Sugerencias de título"
+ },
+ "token_fuer_diese_sitzung_eingeben": {
+  "message": "Introducir token para esta sesión"
+ },
+ "trotz_doublette_senden": {
+  "message": "↥ Enviar pese al duplicado"
+ },
+ "trotz_doublette_senden_2": {
+  "message": "Enviar pese al duplicado"
+ },
+ "trotz_doublette_senden_weiter": {
+  "message": "↥ Enviar pese al duplicado · siguiente"
+ },
+ "tt_mm_jjjj": {
+  "message": "DD.MM.AAAA"
+ },
+ "ttmmjj_oder_tt_mm_jjjj_zweistellige": {
+  "message": "DDMMAA, DD.MM.AAAA o AAAA-MM-DD; los años de dos cifras significan 20xx. Hora opcional: 22.08.2026 14:30."
+ },
+ "uebertragung_gestartet_firefox_bis_zum_abschluss": {
+  "message": "Transferencia iniciada. Mantén Firefox abierto hasta que termine."
+ },
+ "uebertragungen": {
+  "message": "Transferencias"
+ },
+ "unbearbeitetes_original_verwenden": {
+  "message": "Usar el original sin editar"
+ },
+ "unbearbeitetes_original_wird_uebernommen": {
+  "message": "Añadiendo el original sin editar …"
+ },
+ "unbefristet": {
+  "message": "Sin caducidad"
+ },
+ "unbefristet_lc": {
+  "message": "sin caducidad"
+ },
+ "unbekannter_zeitraum": {
+  "message": "Período desconocido."
+ },
+ "unerwartetes_listenformat_der_api": {
+  "message": "Formato de lista inesperado de la API."
+ },
+ "ungueltige_benutzerdefinierte_felder": {
+  "message": "Campos personalizados no válidos."
+ },
+ "ungueltige_bestaetigung": {
+  "message": "Confirmación no válida."
+ },
+ "ungueltige_custom_field_id": {
+  "message": "ID de campo personalizado no válido."
+ },
+ "ungueltige_dateipruefsumme": {
+  "message": "Suma de comprobación del archivo no válida."
+ },
+ "ungueltige_deck_id": {
+  "message": "ID de Deck no válido."
+ },
+ "ungueltige_dokument_id": {
+  "message": "ID de documento no válido."
+ },
+ "ungueltige_dokumentzuordnung": {
+  "message": "Asignación de documento no válida."
+ },
+ "ungueltige_dublettenentscheidung": {
+  "message": "Decisión sobre el duplicado no válida."
+ },
+ "ungueltige_feld_id": {
+  "message": "ID de campo no válido."
+ },
+ "ungueltige_freigabeoptionen": {
+  "message": "Opciones de enlace compartido no válidas."
+ },
+ "ungueltige_seitennavigation_der_api": {
+  "message": "Navegación de páginas de la API no válida."
+ },
+ "ungueltiger_deck_api_pfad": {
+  "message": "Ruta de API de Deck no válida."
+ },
+ "ungueltiger_paperless_link": {
+  "message": "Enlace de Paperless no válido."
+ },
+ "ungueltiger_wert_fuer_benutzerdefiniertes_feld_x": {
+  "message": "Valor no válido para el campo personalizado $P1$.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "ungueltiges_dokumentdatum_bitte_datum_und_uhrzei": {
+  "message": "Fecha del documento no válida. Revisa la fecha y la hora."
+ },
+ "unvollstaendige_antwort_vom_dateihelfer": {
+  "message": "Respuesta incompleta del asistente de archivos."
+ },
+ "upload_ergebnis_unklar": {
+  "message": "Resultado del envío incierto"
+ },
+ "upload_ergebnis_unklar_vor_erneutem_senden": {
+  "message": " Resultado del envío incierto: revísalo en Paperless antes de volver a enviar. Se conserva el original."
+ },
+ "upload_moeglicherweise_angenommen_aber_keine_gue": {
+  "message": "Envío posiblemente aceptado, pero sin un ID de tarea válido. Revísalo en Paperless; se conserva el original."
+ },
+ "verarbeitung_durch_paperless_abgebrochen_origina": {
+  "message": "Procesamiento cancelado por Paperless. Se conserva el original."
+ },
+ "verarbeitung_fehlgeschlagen": {
+  "message": "Error en el procesamiento"
+ },
+ "verarbeitung_in_paperless_fehlgeschlagen_origina": {
+  "message": "Error en el procesamiento en Paperless. Se conserva el original."
+ },
+ "verbinden_und_boards_laden": {
+  "message": "Conectar y cargar tableros"
+ },
+ "verbinden_und_tags_laden": {
+  "message": "Conectar y cargar etiquetas"
+ },
+ "verbindung_aktiv": {
+  "message": "Conexión activa"
+ },
+ "verbindung_beendet": {
+  "message": "Conexión cerrada"
+ },
+ "verbindung_testen": {
+  "message": "Probar conexión"
+ },
+ "verbunden": {
+  "message": "Conectado"
+ },
+ "verbunden_api_token_bleibt_nur_fuer": {
+  "message": "Conectado. El token de API solo está disponible durante esta sesión de Firefox."
+ },
+ "versanddialog_konnte_nicht_vollstaendig_geladen_": {
+  "message": "El diálogo de envío no se pudo cargar por completo. Ciérralo y vuelve a abrirlo desde la extensión."
+ },
+ "versandfenster_konnte_nicht_geoeffnet_werden_bit": {
+  "message": "No se pudo abrir la ventana de envío. Usa el icono de la extensión."
+ },
+ "versandgruppe_ist_nicht_mehr_verfuegbar_bitte": {
+  "message": "El lote de envío ya no está disponible. Vuelve a empezar."
+ },
+ "versandgruppe_nicht_mehr_verfuegbar": {
+  "message": "El lote de envío ya no está disponible."
+ },
+ "vor_erneutem_senden_in_paperless_pruefen": {
+  "message": " Revísalo en Paperless antes de volver a enviar."
+ },
+ "vorhandenen_link_nutzen": {
+  "message": "Usar el enlace existente"
+ },
+ "vorhandenes_dokument_genutzt_kein_upload_lokale": {
+  "message": "Documento existente utilizado. Sin envío; archivo local conservado."
+ },
+ "vorhandenes_dokument_link_kopiert": {
+  "message": "Documento existente · enlace copiado: "
+ },
+ "vorhandenes_dokument_link_zum_kopieren": {
+  "message": "Documento existente · enlace para copiar: "
+ },
+ "vorhandenes_dokument_nutzen": {
+  "message": "Usar el documento existente"
+ },
+ "vorschau_erst_mit_verbundener_paperless_sitzung": {
+  "message": "Vista previa disponible solo con una sesión de Paperless conectada."
+ },
+ "vorschau_nicht_verfuegbar": {
+  "message": "Vista previa no disponible."
+ },
+ "vorschau_wird_geladen": {
+  "message": "Cargando vista previa …"
+ },
+ "warte_auf_pdf_download": {
+  "message": "Esperando la descarga del PDF …"
+ },
+ "warte_auf_pdf_download_anmerkungen_werden": {
+  "message": "Esperando la descarga del PDF · las anotaciones se incluyen automáticamente."
+ },
+ "wartet": {
+  "message": "En espera"
+ },
+ "wartet_n": {
+  "message": "En espera · $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "web_pdf_kein_lokales_original": {
+  "message": "PDF web · sin original local"
+ },
+ "weitere_seiten_nicht_verfuegbar_erneut_darueberf": {
+  "message": "Más páginas no disponibles · vuelve a pasar el ratón"
+ },
+ "weitere_seiten_pdf_anzeige_in_firefox": {
+  "message": "Más páginas: activa la visualización de PDF en Firefox."
+ },
+ "weitere_seiten_pdfs_in_firefox_mit": {
+  "message": "Más páginas: muestra los PDF en Firefox con «Abrir en Firefox»."
+ },
+ "wie_das_betriebssystem": {
+  "message": "Como el sistema operativo"
+ },
+ "wird_bestaetigt": {
+  "message": "Confirmando"
+ },
+ "wird_gesendet": {
+  "message": "Enviando"
+ },
+ "x_deck_karte_n_mit_dokumentlink": {
+  "message": " $P1$ tarjeta(s) de Deck con enlace al documento creada(s).",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_fuer_die_deck_karte_ein": {
+  "message": "$P1$: introduce una fecha para la tarjeta de Deck.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_gespeichertes_ziel_x_x": {
+  "message": "$P1$ · destino guardado: $P2$ → $P3$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "x_keine_leseberechtigung_oder_nicht_verfuegbar": {
+  "message": "$P1$: sin permiso de lectura o no disponible.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_laufend_x_archiviert_x_mit": {
+  "message": "$P1$ en curso · $P2$ archivados · $P3$ con aviso",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "x_pdf_s_in_der_warteschlange": {
+  "message": "$P1$ PDF en cola · $P2$ tarea(s) iniciada(s)",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "x_weitere_pdf_s_in_der": {
+  "message": "$P1$ PDF más en cola",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_x_uebernehmen": {
+  "message": "Aplicar $P1$ · $P2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "x_x_x_dokument_in_paperless": {
+  "message": "$P1$: $P2$\n\n$P3$\n\n[Abrir documento en Paperless]($P4$)",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   },
+   "p4": {
+    "content": "$4"
+   }
+  }
+ },
+ "z_b_rechnungen": {
+  "message": "p. ej. Facturas"
+ },
+ "zeitueberschreitung_beim_api_aufruf": {
+  "message": "Tiempo de espera agotado en la llamada a la API."
+ },
+ "ziel": {
+  "message": "Destino: "
+ },
+ "zu_viele_api_seiten": {
+  "message": "Demasiadas páginas de la API."
+ },
+ "zuerst_den_dateihelfer_aktivieren": {
+  "message": "Activa primero el asistente de archivos."
+ },
+ "zuerst_den_helfer_aus_dem_mitgelieferten": {
+  "message": "Instala primero el asistente desde el paquete incluido. Después activa aquí el permiso de Firefox."
+ },
+ "zuerst_die_adresse_deiner_paperless_instanz": {
+  "message": "Guarda primero la dirección de tu instancia de Paperless."
+ },
+ "zuerst_mit_nextcloud_verbinden_und_ein": {
+  "message": "Conéctate primero a Nextcloud y selecciona un tablero."
+ },
+ "zuerst_verbinden": {
+  "message": "Conéctate primero"
+ },
+ "zum_erzeugen_zuerst_die_sitzung_in": {
+  "message": "Para crearlo, desbloquea primero la sesión en los ajustes."
+ },
+ "zum_loeschen_die_datei_ueber_den": {
+  "message": "Para eliminar, selecciona el archivo mediante el asistente de archivos o la lista de descargas de Firefox."
+ },
+ "zuordnung": {
+  "message": "Asignación"
+ },
+ "zuordnung_als_profil_speichern": {
+  "message": "Guardar asignación como perfil"
+ },
+ "zuordnung_aus_x_uebernommen_du_kannst": {
+  "message": "Asignación de «$P1$» aplicada. Puedes completarla y modificarla.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "zuordnung_speichern": {
+  "message": "Guardar asignación"
+ },
+ "zuordnung_uebernehmen": {
+  "message": "Aplicar asignación"
+ },
+ "zuordnungsverlauf_dieser_instanz_loeschen": {
+  "message": "Eliminar el historial de asignaciones de esta instancia"
+ },
+ "zuordnungsverlauf_geloescht": {
+  "message": "Historial de asignaciones eliminado."
+ },
+ "zuordnungsvorschlaege": {
+  "message": "Sugerencias de asignación"
+ },
+ "zurueck_zur_naechsten_pdf": {
+  "message": "Volver al siguiente PDF"
+ },
+ "zwischenablage_nicht_verfuegbar": {
+  "message": "Portapapeles no disponible."
+ }
+}

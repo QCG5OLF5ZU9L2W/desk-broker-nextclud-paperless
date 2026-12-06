@@ -1,3 +1,4 @@
+const {i18n} = require('./i18n-mock.cjs');
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
@@ -27,8 +28,8 @@ async function popup(jobs,extra={}){
     retryDeck:async(id,allow=false)=>decisions.push([id,allow]),
     decideDuplicate:async(id,accept)=>{decisions.push([id,accept]);jobs.find(j=>j.id===id).state=accept?'uploading':'cancelled';}};
   const tiles=()=>{const walk=n=>[n,...n.children.flatMap(walk)];return walk(nodes.get('popup-jobs')).filter(n=>n.className==='job-thumbnail');};
-  const ctx={URL:{createObjectURL:()=> 'blob:thumbnail',revokeObjectURL(){}},browser:{runtime:{getBackgroundPage:async()=>({Paperless:P})}},document:{querySelectorAll:tiles,querySelector:()=>tiles().find(n=>!n.dataset.zoomDismissed),getElementById:id=>nodes.get(id),createElement:t=>new Element(t),documentElement:new Element()},matchMedia:()=>({matches:false}),setInterval:()=>1,setTimeout,clearTimeout,window:{addEventListener(name,fn){windowEvents[name]=fn;},close(){},confirm:()=>true}};
-  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname+'/../extension/pdf-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname+'/../extension/duplicate-preview.js','utf8'),ctx);await vm.runInContext(code,ctx);return {nodes,decisions,copies,windowEvents};
+  const ctx={URL:{createObjectURL:()=> 'blob:thumbnail',revokeObjectURL(){}},browser:{i18n:i18n(),runtime:{getBackgroundPage:async()=>({Paperless:P})}},document:{querySelectorAll:tiles,querySelector:()=>tiles().find(n=>!n.dataset.zoomDismissed),getElementById:id=>nodes.get(id),createElement:t=>new Element(t),documentElement:new Element()},matchMedia:()=>({matches:false}),setInterval:()=>1,setTimeout,clearTimeout,window:{addEventListener(name,fn){windowEvents[name]=fn;},close(){},confirm:()=>true}};
+  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname+'/../extension/i18n.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname+'/../extension/pdf-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname+'/../extension/duplicate-preview.js','utf8'),ctx);await vm.runInContext(code,ctx);return {nodes,decisions,copies,windowEvents};
 }
 test('popup displays completed import, original cleanup warning and document link until read',async()=>{
   const h=await popup([{id:'j',name:'Rechnung.pdf',state:'success',busy:false,unread:true,cleanupWarning:true,message:'In Paperless archiviert. Original bleibt erhalten.',documentURL:'https://archive.test/documents/12/details'}]);

@@ -1,3 +1,19 @@
+# Version 2.5.0 – Mehrsprachigkeit
+
+- **146 Node-Tests bestanden**, 0 fehlgeschlagen (`validation/node-tests-2.5.0.txt`).
+  Die Tests laufen mit einer Nachbildung von `browser.i18n`, die die echten
+  `_locales/de/messages.json` liest. Gegenprobe: Liefert die Nachbildung keine Texte,
+  schlagen 43 Tests fehl – die Prüfungen greifen also auf die übersetzten Texte.
+- **Neuer Browsertest `tests/i18n-browser.cjs`: bestanden für de, en, es, fr, nl, pl**
+  (Chromium, `validation/i18n-browser-2.5.0.txt`). Versandseite mit allen zehn
+  Feldtypen, Einstellungen und Popup: keine rohen Schlüssel, keine deutschen Restwörter
+  in anderen Sprachen, `<html lang>` korrekt, keine JavaScript-Fehler. Screenshots
+  en/pl visuell geprüft.
+- 596 Texte je Sprache; Schlüsselgleichheit, Platzhalter, Randleerzeichen und
+  `<strong>`/`<code>` automatisch gegen Deutsch abgeglichen.
+- Die Firefox-Browsertests (`*-browser.cjs`) wurden um die i18n-Nachbildung ergänzt,
+  in dieser Umgebung aber nicht ausgeführt (kein Firefox verfügbar).
+
 # Version 2.4.13 – Langtext-Felder, AMO-Listung
 
 - **146 Node-Tests bestanden**, 0 fehlgeschlagen (`validation/node-tests-2.4.13.txt`).

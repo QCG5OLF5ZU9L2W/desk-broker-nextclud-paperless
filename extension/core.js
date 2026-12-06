@@ -11,7 +11,7 @@
       u.hash
     ) {
       throw new Error(
-        'Eine vollständige Paperless-URL ohne Zugangsdaten, Suchparameter oder Fragment eingeben.'
+        tr('eine_vollstaendige_paperless_url_ohne_zugangsdat')
       );
     }
     if (
@@ -20,7 +20,7 @@
       !['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)
     ) {
       throw new Error(
-        'HTTPS verwenden oder HTTP im vertrauenswürdigen Netz ausdrücklich aktivieren.'
+        tr('https_verwenden_oder_http_im_vertrauenswuerdigen')
       );
     }
     u.pathname = u.pathname.replace(/\/+$/, '') + '/';
@@ -37,7 +37,7 @@
       u.hash
     ) {
       throw new Error(
-        'Paperless lieferte einen API-Link außerhalb der konfigurierten Adresse.'
+        tr('paperless_lieferte_einen_api_link_ausserhalb')
       );
     }
     return u.href;
@@ -101,7 +101,7 @@
         !Number.isFinite(date.getTime())
       )
         throw new Error(
-          'Ungültiges Dokumentdatum. Bitte Datum und Uhrzeit prüfen.'
+          tr('ungueltiges_dokumentdatum_bitte_datum_und_uhrzei')
         );
       out.created = date.toISOString();
     }
@@ -121,7 +121,7 @@
       )
     ) {
       throw new Error(
-        'Upload möglicherweise angenommen, aber keine gültige Task-ID erhalten. In Paperless prüfen; Original bleibt erhalten.'
+        tr('upload_moeglicherweise_angenommen_aber_keine_gue')
       );
     }
     return id;
@@ -243,13 +243,13 @@
   }
   async function checkPDF(blob) {
     if (!blob.size || blob.size > MAX_BYTES)
-      throw new Error('Bitte eine PDF zwischen 1 Byte und 100 MiB auswählen.');
+      throw new Error(tr('bitte_eine_pdf_zwischen_1_byte'));
     const header = new TextDecoder().decode(
       await blob.slice(0, 1024).arrayBuffer()
     );
     if (!header.includes('%PDF-'))
       throw new Error(
-        'Die geladene Datei ist keine PDF. Bei geschützten Links die PDF speichern und auswählen.'
+        tr('die_geladene_datei_ist_keine_pdf')
       );
   }
   class API {
@@ -264,7 +264,7 @@
       const token = await this.tokenProvider();
       if (!token)
         throw new Error(
-          'Sitzung gesperrt. Bitte den API-Token erneut eingeben.'
+          tr('sitzung_gesperrt_bitte_den_api_token')
         );
       const url = apiURL(this.base, relative),
         method = options.method || 'GET';
@@ -287,31 +287,31 @@
         // Do not include the raw exception: invalid-header errors may contain
         // header values. Report only a fixed classification and the API URL.
         const reason = ['TimeoutError', 'AbortError'].includes(err?.name)
-          ? 'Zeitüberschreitung beim API-Aufruf.'
-          : 'Firefox konnte die API-Anfrage nicht ausführen. Netzwerk, TLS-Zertifikat, Erweiterungsberechtigungen oder eine Serverweiterleitung prüfen.';
+          ? tr('zeitueberschreitung_beim_api_aufruf')
+          : tr('firefox_konnte_die_api_anfrage_nicht');
         const upload =
           new URL(url).pathname.endsWith('/documents/post_document/') &&
           method === 'POST';
         throw new Error(
-          `${reason} Anfrage: ${method} ${url}.${upload ? ' Upload-Ergebnis unklar: vor erneutem Senden in Paperless prüfen. Original bleibt erhalten.' : ''}`
+          `${reason} ${tr('anfrage_x_x', method, url)}.${upload ? tr('upload_ergebnis_unklar_vor_erneutem_senden') : ''}`
         );
       }
       if (!response.ok) {
         const reasons = {
-          401: 'API-Token ungültig oder abgelaufen.',
-          403: 'Keine Berechtigung für diese Aktion.',
-          400: 'Paperless hat die Angaben abgelehnt. Tags und Metadaten prüfen.',
-          413: 'Die Datei ist für den Paperless-Server zu groß.'
+          401: tr('api_token_ungueltig_oder_abgelaufen'),
+          403: tr('keine_berechtigung_fuer_diese_aktion'),
+          400: tr('paperless_hat_die_angaben_abgelehnt_tags'),
+          413: tr('die_datei_ist_fuer_den_paperless')
         };
         throw new Error(
-          `${reasons[response.status] || 'API-Anfrage abgelehnt.'} (HTTP ${response.status}; ${method} ${url})`
+          `${reasons[response.status] || tr('api_anfrage_abgelehnt')} (HTTP ${response.status}; ${method} ${url})`
         );
       }
       if (options.pdf) {
         const length = Number(response.headers.get('Content-Length'));
         if (length > MAX_BYTES) {
           await response.body?.cancel();
-          throw new Error('PDF-Vorschau auf 100 MiB begrenzt.');
+          throw new Error(tr('pdf_vorschau_auf_100_mib_begrenzt'));
         }
         const reader = response.body?.getReader();
         let blob;
@@ -325,7 +325,7 @@
               size += value.byteLength;
               if (size > MAX_BYTES) {
                 await reader.cancel();
-                throw new Error('PDF-Vorschau auf 100 MiB begrenzt.');
+                throw new Error(tr('pdf_vorschau_auf_100_mib_begrenzt'));
               }
               chunks.push(value);
             }
@@ -344,14 +344,14 @@
           !blob.size ||
           blob.size > 8 * 1024 * 1024
         )
-          throw new Error('Kein gültiges Vorschaubild.');
+          throw new Error(tr('kein_gueltiges_vorschaubild'));
         return blob;
       }
       try {
         return await response.json();
       } catch (_) {
         throw new Error(
-          'Paperless lieferte keine JSON-Antwort. Basis-URL prüfen.'
+          tr('paperless_lieferte_keine_json_antwort_basis')
         );
       }
     }
@@ -359,7 +359,7 @@
       let page = 1,
         all = [];
       while (true) {
-        if (page > 1000) throw new Error('Zu viele API-Seiten.');
+        if (page > 1000) throw new Error(tr('zu_viele_api_seiten'));
         // Reverse proxies may cause absolute next links to advertise an internal
         // host, port or HTTP scheme. Never send credentials to those links.
         // Rebuild every request from our configured base and fixed endpoint.
@@ -370,7 +370,7 @@
         const data = await this.request(url);
         if (Array.isArray(data)) return all.concat(data);
         if (!Array.isArray(data.results))
-          throw new Error('Unerwartetes Listenformat der API.');
+          throw new Error(tr('unerwartetes_listenformat_der_api'));
         all.push(...data.results);
         if (!data.next) break;
         let nextPage;
@@ -380,11 +380,11 @@
           nextPage = Number(value);
         } catch (_) {
           throw new Error(
-            'Paperless lieferte keine gültige nächste Seitennummer.'
+            tr('paperless_lieferte_keine_gueltige_naechste_seite')
           );
         }
         if (!Number.isSafeInteger(nextPage) || nextPage !== page + 1)
-          throw new Error('Ungültige Seitennavigation der API.');
+          throw new Error(tr('ungueltige_seitennavigation_der_api'));
         page = nextPage;
       }
       return all;
@@ -394,20 +394,20 @@
       const lists = await Promise.all(
         [hashes.sha256, hashes.md5].map(async (hash) => {
           if (!/^(?:[a-f0-9]{32}|[a-f0-9]{64})$/.test(hash))
-            throw new Error('Ungültige Dateiprüfsumme.');
+            throw new Error(tr('ungueltige_dateipruefsumme'));
           const data = await this.request(
             `documents/?checksum__iexact=${hash}&page_size=10&ordering=id`
           );
           const rows = Array.isArray(data) ? data : data?.results;
           if (!Array.isArray(rows))
-            throw new Error('Dublettenprüfung: unerwartete API-Antwort.');
+            throw new Error(tr('dublettenpruefung_unerwartete_api_antwort'));
           return rows;
         })
       );
       for (const row of lists.flat()) {
         const id = Number(row.id);
         if (!Number.isSafeInteger(id) || id <= 0)
-          throw new Error('Dublettenprüfung: ungültige Dokument-ID.');
+          throw new Error(tr('dublettenpruefung_ungueltige_dokument_id'));
         if (found.has(id)) continue;
         // Verify the filter result. Never call an arbitrary returned URL or
         // mistake a server ignoring the filter for a positive checksum match.
@@ -418,11 +418,11 @@
           )
         )
           throw new Error(
-            'Dublettenprüfung: Der Server hat den Prüfsummenfilter nicht bestätigt.'
+            tr('dublettenpruefung_der_server_hat_den_pruefsummen')
           );
         found.set(id, {
           id,
-          title: String(row.title || `Dokument ${id}`).slice(0, 200),
+          title: String(row.title || tr('dokument_x', id)).slice(0, 200),
           url: new URL(`documents/${id}/details`, this.base).href
         });
       }
@@ -430,7 +430,7 @@
     }
     async removeInboxTags(documentId) {
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       const definitions = await this.list('tags');
       const inbox = new Set(
         definitions
@@ -444,7 +444,7 @@
         !Array.isArray(doc.tags) ||
         !doc.tags.every((id) => Number.isSafeInteger(id) && id > 0)
       )
-        throw new Error('Dokument-Tags konnten nicht sicher gelesen werden.');
+        throw new Error(tr('dokument_tags_konnten_nicht_sicher_gelesen'));
       const tags = doc.tags.filter((id) => !inbox.has(id));
       if (tags.length === doc.tags.length) return;
       await this.request(path, {
@@ -459,18 +459,18 @@
         confirmed.tags.some((id) => inbox.has(id))
       )
         throw new Error(
-          'Posteingangs-Tags sind weiterhin gesetzt. Bitte Paperless-Workflows prüfen.'
+          tr('posteingangs_tags_sind_weiterhin_gesetzt_bitte')
         );
     }
     async createShareLink(documentId, options) {
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       if (
         !options ||
         ![0, 1, 7, 30].includes(options.days) ||
         typeof options.archive !== 'boolean'
       )
-        throw new Error('Ungültige Freigabeoptionen.');
+        throw new Error(tr('ungueltige_freigabeoptionen'));
       const expiration = options.days
         ? new Date(Date.now() + options.days * 86400000).toISOString()
         : null;
@@ -485,7 +485,7 @@
       });
       if (typeof link?.slug !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(link.slug))
         throw new Error(
-          'Freigabeantwort unklar. Vor erneutem Anlegen die Share Links in Paperless prüfen.'
+          tr('freigabeantwort_unklar_vor_erneutem_anlegen_die')
         );
       return {
         url: new URL('share/' + link.slug, this.base).href,

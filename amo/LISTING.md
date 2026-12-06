@@ -1,4 +1,4 @@
-# AMO-Listing – Paperless Send 2.4.13
+# AMO-Listing – Paperless Send 2.5.0
 
 Felder im Developer Hub (Kanal „On this site“ / Listed). Standardsprache des
 Eintrags: Deutsch.
@@ -36,6 +36,9 @@ Paperless Send überträgt PDF-Dokumente direkt aus Firefox an **deine eigene Pa
 • Öffentliche Paperless-Freigabelinks (7 Tage, 30 Tage, unbefristet)
 • Nextcloud-Deck-Karte mit Fälligkeitsdatum aus einem Datumsfeld
 • Löschen lokaler Originale nach bestätigter Archivierung (erfordert einen separat installierten Hilfsprozess, siehe Projektseite)
+
+<b>Sprachen</b>
+Deutsch, Englisch, Französisch, Spanisch, Niederländisch und Polnisch – automatisch passend zur Browsersprache.
 
 <b>Datenschutz</b>
 Die Erweiterung sendet Daten ausschließlich an die von dir eingetragenen Server (Paperless-ngx und optional Nextcloud). Es gibt keine Telemetrie, keine Werbung und keine Server des Entwicklers. API-Token und Nextcloud-App-Passwort werden nur im Sitzungsspeicher gehalten und beim Sperren oder Beenden von Firefox verworfen.
@@ -77,3 +80,37 @@ Inhalt aus `amo/PRIVACY.md` in das Feld „Privacy Policy“ kopieren.
 5. Kontextmenü „An Paperless senden …“
 
 Auf Screenshots keine echten Server-Adressen, Tokens oder Dokumentinhalte zeigen.
+
+## English listing (add as translation “English (US)” in the Developer Hub)
+
+**Summary:** Unofficial uploader for Paperless-ngx: send PDFs from web pages, webmail or your disk to your own Paperless instance with tags, correspondent, document type and custom fields – optionally with a Nextcloud Deck card.
+
+**Description:**
+
+Paperless Send uploads PDF documents from Firefox directly to **your own Paperless-ngx instance** – with all metadata set before the upload.
+
+**Note:** This is an independent project, not an official Paperless-ngx add-on. You need your own reachable Paperless-ngx installation and an API token.
+
+<b>Add documents</b>
+• Context menu, toolbar button, drag and drop or file picker
+• PDFs from webmail and portals, also after a download
+• Annotated versions from Firefox’s PDF viewer
+
+<b>Metadata before upload</b>
+• Title, date, tags, correspondent, document type, storage path
+• All Paperless-ngx custom field types: text, long text, URL, date, yes/no, integer, number, monetary, select, document link
+• Saved profiles and series mode for many PDFs
+• Duplicate check by checksum
+
+<b>Optional</b>
+• Public Paperless share links (7 days, 30 days, no expiry)
+• Nextcloud Deck card with due date from a date field
+• Delete local originals after confirmed archiving (requires a separately installed helper, see project page)
+
+<b>Languages</b>
+English, German, French, Spanish, Dutch and Polish – chosen automatically from the browser language.
+
+<b>Privacy</b>
+Data is only sent to the servers you configure (Paperless-ngx and optionally Nextcloud). No telemetry, no ads, no developer servers. API token and Nextcloud app password are kept in session storage only and are discarded on lock or when Firefox closes.
+
+Source code, installation guide and issues: https://github.com/QCG5OLF5ZU9L2W/desk-broker-nextclud-paperless

@@ -142,9 +142,9 @@ Der optionale Dateihelfer basiert auf Python und Firefox Native Messaging. Der e
 
 ## Projektstand
 
-Der aktuelle Entwicklungsstand ist Version 2.4.13. Sie behebt einen Fehler, durch den benutzerdefinierte Felder vom Typ „Langtext“ die Feldliste in Firefox abbrechen ließen, und ist für die öffentliche Listung auf addons.mozilla.org vorbereitet.
+Der aktuelle Entwicklungsstand ist Version 2.5.0. Die Oberfläche ist mehrsprachig (Deutsch, Englisch, Französisch, Spanisch, Niederländisch, Polnisch); Firefox wählt automatisch die Sprache des Browsers, andere Sprachen fallen auf Englisch zurück. Die Texte liegen in `extension/_locales/<sprache>/messages.json`.
 
-Version 2.4.12 wurde von Mozilla für die private Verteilung („Unlisted“) signiert. Version 2.4.13 ist für die öffentliche Listung auf addons.mozilla.org vorbereitet; Listungstexte, Datenschutzerklärung und Prüferhinweise liegen im Ordner `amo/`.
+Version 2.4.12 wurde von Mozilla für die private Verteilung („Unlisted“) signiert. Version 2.5.0 ist für die öffentliche Listung auf addons.mozilla.org vorbereitet; Listungstexte, Datenschutzerklärung und Prüferhinweise liegen im Ordner `amo/`.
 
 Eine Signierung oder Freigabe durch Mozilla ist mit dem vorliegenden Paket noch nicht erfolgt. Für eine dauerhafte Installation in regulären Firefox-Versionen muss die XPI zunächst von Mozilla geprüft und signiert werden.
 

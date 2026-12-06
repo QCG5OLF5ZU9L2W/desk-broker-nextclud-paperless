@@ -1,0 +1,2010 @@
+{
+ "extensionDescription": {
+  "message": "Verstuur pdf’s met Paperless-metadata en aangepaste velden, maak optioneel Deck-kaarten aan en verwijder lokale originelen na bevestiging."
+ },
+ "browserActionTitle": {
+  "message": "Naar Paperless versturen"
+ },
+ "ab_eingetragenem_datum_sonst_ab_heute": {
+  "message": "Vanaf de ingevoerde datum, anders vanaf vandaag. Zonder tijd."
+ },
+ "abgebrochen": {
+  "message": "Geannuleerd"
+ },
+ "aktualisieren": {
+  "message": "↻ Vernieuwen"
+ },
+ "alle_auftraege": {
+  "message": "Alle taken"
+ },
+ "als_gelesen_markieren": {
+  "message": "Markeren als gelezen"
+ },
+ "als_neues_profil_speichern": {
+  "message": "Opslaan als nieuw profiel"
+ },
+ "alternativ_den_dateihelfer_aktivieren_oder_die": {
+  "message": " Activeer anders de bestandshelper of selecteer de opgeslagen pdf."
+ },
+ "an_paperless_senden": {
+  "message": "Naar Paperless versturen …"
+ },
+ "an_paperless_senden_2": {
+  "message": "↥ Naar Paperless versturen"
+ },
+ "an_paperless_senden_3": {
+  "message": "Naar Paperless versturen"
+ },
+ "andere_datei_anmerkungen": {
+  "message": "Ander bestand / aantekeningen …"
+ },
+ "anfrage_x_x": {
+  "message": "Verzoek: $P1$ $P2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "anmeldung_verworfen_weil_die_sitzung_oder": {
+  "message": "Aanmelding verworpen omdat de sessie of het adres is gewijzigd."
+ },
+ "annotierte_pdf_automatisch_uebernommen_zuordnung": {
+  "message": "Pdf met aantekeningen automatisch toegevoegd. Controleer de toewijzing en start de taak."
+ },
+ "api_anfrage_abgelehnt": {
+  "message": "API-verzoek geweigerd."
+ },
+ "api_token": {
+  "message": "API-token"
+ },
+ "api_token_aus_dieser_sitzung_entfernen": {
+  "message": "API-token uit deze sessie verwijderen"
+ },
+ "api_token_einmal_eingeben_und_pdfs": {
+  "message": "Voer het API-token één keer in en verstuur pdf’s tijdens deze Firefox-sessie."
+ },
+ "api_token_ungueltig_oder_abgelaufen": {
+  "message": "API-token ongeldig of verlopen."
+ },
+ "app_passwort_fuer_diese_firefox_sitzung": {
+  "message": "App-wachtwoord voor deze Firefox-sessie"
+ },
+ "archiviert": {
+  "message": "Gearchiveerd"
+ },
+ "archiviert_deck_karten_werden_angelegt": {
+  "message": "Gearchiveerd. Deck-kaarten worden aangemaakt …"
+ },
+ "archiviert_deck_offen": {
+  "message": "Gearchiveerd · Deck open"
+ },
+ "archiviert_freigabe_offen": {
+  "message": "Gearchiveerd · delen open"
+ },
+ "archiviert_link_kopiert": {
+  "message": "Gearchiveerd · link gekopieerd"
+ },
+ "archiviert_lokales_original_wird_geprueft_und": {
+  "message": "Gearchiveerd. Lokaal origineel wordt gecontroleerd en verwijderd …"
+ },
+ "archiviert_oeffentlicher_link_wird_erzeugt": {
+  "message": "Gearchiveerd. Openbare link wordt aangemaakt …"
+ },
+ "archiviert_original_erhalten": {
+  "message": "Gearchiveerd · origineel behouden"
+ },
+ "archiviert_posteingangs_tags_werden_entfernt": {
+  "message": "Gearchiveerd. Inboxlabels worden verwijderd …"
+ },
+ "archiviert_zuordnung_offen": {
+  "message": "Gearchiveerd · toewijzing open"
+ },
+ "archiviertes_dokument_wird_bestaetigt": {
+  "message": "Gearchiveerd document wordt bevestigd …"
+ },
+ "archivierung_abgeschlossen": {
+  "message": "Archivering voltooid"
+ },
+ "archivierung_noch_nicht_bestaetigt": {
+  "message": "Archivering nog niet bevestigd"
+ },
+ "archivversion": {
+  "message": "Archiefversie"
+ },
+ "archivversion_suffix": {
+  "message": " · archiefversie"
+ },
+ "auf_pdf_download_warten": {
+  "message": "Wachten op pdf-download"
+ },
+ "auf_pdf_download_warten_anklicken": {
+  "message": "Klik op <strong>Wachten op pdf-download</strong>."
+ },
+ "auftraege": {
+  "message": "Taken"
+ },
+ "auftraege_dieser_sitzung": {
+  "message": "Taken in deze sessie"
+ },
+ "auftraege_x_offen": {
+  "message": "Taken · $P1$ open",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "auftrag_abgebrochen": {
+  "message": "Taak geannuleerd"
+ },
+ "auftrag_an_paperless_senden": {
+  "message": "Taak naar Paperless versturen"
+ },
+ "auftrag_gestartet": {
+  "message": "Taak gestart."
+ },
+ "auftrag_gestartet_naechste_pdf_bereit": {
+  "message": "Taak gestart. Volgende pdf klaar."
+ },
+ "auftrag_gestartet_weitere_pdfs_hinzufuegen_zuord": {
+  "message": "Taak gestart. Voeg meer pdf’s toe; de toewijzing blijft behouden."
+ },
+ "auftrag_laeuft": {
+  "message": "Taak loopt"
+ },
+ "auftrag_starten": {
+  "message": "Taak starten"
+ },
+ "aus": {
+  "message": "Uit"
+ },
+ "aus_ausgewaehlten_datumsfeldern_eine_karte_mit": {
+  "message": "Maak op basis van geselecteerde datumvelden een kaart met vervaldatum en directe link naar het gearchiveerde Paperless-document."
+ },
+ "auswaehlen": {
+  "message": "Selecteren"
+ },
+ "auswahl_entfernen": {
+  "message": "Selectie verwijderen"
+ },
+ "auswahl_oder_sitzung_geaendert": {
+  "message": "Selectie of sessie gewijzigd."
+ },
+ "auswahl_oder_zieladresse_geaendert": {
+  "message": "Selectie of doeladres gewijzigd."
+ },
+ "automatisch_keine_vorgabe": {
+  "message": "Automatisch / geen standaard"
+ },
+ "automatisches_kopieren_nicht_moeglich_link_kopie": {
+  "message": "Automatisch kopiëren niet mogelijk. Gebruik ‘Link kopiëren’."
+ },
+ "basisadresse_inklusive_eines_eventuellen_unterpf": {
+  "message": "Basisadres inclusief eventueel subpad, zonder <code>/api/</code>. Een nieuw adres verwijdert opgeslagen profielen en vergrendelt de sessie."
+ },
+ "bei_http_werden_api_token_und": {
+  "message": "Bij HTTP worden API-token en document onversleuteld verzonden."
+ },
+ "beim_senden_unter_dem_gewuenschten_datumsfeld": {
+  "message": "Activeer bij het versturen ‘Deck-kaart … aanmaken’ onder het gewenste datumveld. De kaart wordt pas aangemaakt na bevestigde archivering. In Deck wordt de datum intern opgeslagen als 23:59 in je lokale tijdzone."
+ },
+ "benutzerdefinierte_felder": {
+  "message": "Aangepaste velden"
+ },
+ "benutzerdefinierte_felder_fuer_das_neue_ziel": {
+  "message": "Aangepaste velden voor het nieuwe doel laden."
+ },
+ "benutzerdefinierte_felder_konnten_nicht_geladen_": {
+  "message": "Aangepaste velden konden niet worden geladen. Vernieuw de pagina."
+ },
+ "benutzerdefinierte_felder_konnten_nicht_geladen__2": {
+  "message": "Aangepaste velden konden niet worden geladen. Controleer de leesrechten en vernieuw. Bestaande invoer blijft behouden."
+ },
+ "benutzerdefinierte_felder_suchen": {
+  "message": "Aangepaste velden zoeken"
+ },
+ "benutzerdefiniertes_feld_x_ist_nicht_mehr": {
+  "message": "Aangepast veld $P1$ is niet meer beschikbaar. Vernieuw de velden.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "benutzerdefiniertes_feld_x_ist_nicht_verfuegbar": {
+  "message": "Aangepast veld $P1$ is niet beschikbaar.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "benutzername": {
+  "message": "Gebruikersnaam"
+ },
+ "berechtigung_aktiviert_jetzt_die_verbindung_zum": {
+  "message": "Toestemming verleend. Test nu de verbinding met de geïnstalleerde bestandshelper."
+ },
+ "berechtigung_nicht_erteilt": {
+  "message": "Toestemming niet verleend."
+ },
+ "bereits_gespeicherte_pdf_auswaehlen": {
+  "message": "Al opgeslagen pdf selecteren"
+ },
+ "bereits_in_dieser_sitzung": {
+  "message": " · al in deze sessie"
+ },
+ "bildabruf_fehlgeschlagen": {
+  "message": "Afbeelding ophalen mislukt."
+ },
+ "bitte_api_token_eingeben": {
+  "message": "Voer het API-token in."
+ },
+ "bitte_den_dateihelfer_zuerst_in_den": {
+  "message": "Activeer eerst de bestandshelper in de instellingen."
+ },
+ "bitte_die_bestaetigte_archivierung_abwarten": {
+  "message": "Wacht op de bevestiging van de archivering."
+ },
+ "bitte_die_laufende_linkerzeugung_abwarten": {
+  "message": "Wacht tot de link is aangemaakt."
+ },
+ "bitte_die_laufende_uebertragung_abwarten": {
+  "message": "Wacht tot de huidige overdracht klaar is."
+ },
+ "bitte_die_sitzung_fuer_die_paperless": {
+  "message": "Ontgrendel de sessie voor het Paperless-adres van deze taak."
+ },
+ "bitte_die_sitzung_fuer_diese_paperless": {
+  "message": "Ontgrendel de sessie voor dit Paperless-adres."
+ },
+ "bitte_dokument_ids_durch_komma_trennen": {
+  "message": "Scheid document-ID’s met komma’s."
+ },
+ "bitte_ein_gueltiges_datum_ohne_uhrzeit": {
+  "message": "Voer een geldige datum zonder tijd in."
+ },
+ "bitte_ein_gueltiges_kalenderdatum_eingeben": {
+  "message": "Voer een geldige kalenderdatum in."
+ },
+ "bitte_ein_gueltiges_nextcloud_app_passwort": {
+  "message": "Voer een geldig Nextcloud-app-wachtwoord in."
+ },
+ "bitte_eine_ganze_zahl_eingeben": {
+  "message": "Voer een geheel getal in."
+ },
+ "bitte_eine_gueltige_zahl_eingeben": {
+  "message": "Voer een geldig getal in."
+ },
+ "bitte_eine_pdf_zwischen_1_byte": {
+  "message": "Selecteer een pdf tussen 1 byte en 100 MiB."
+ },
+ "bitte_eine_verfuegbare_option_auswaehlen": {
+  "message": "Selecteer een beschikbare optie."
+ },
+ "bitte_eine_vollstaendige_webadresse_eingeben": {
+  "message": "Voer een volledig webadres in."
+ },
+ "bitte_eine_vorhandene_deck_liste_auswaehlen": {
+  "message": "Selecteer een bestaande Deck-lijst."
+ },
+ "bitte_einen_betrag_eingeben_z_b": {
+  "message": "Voer een bedrag in, bijv. 1489 voor 14.89 of EUR14,89."
+ },
+ "bitte_einen_gueltigen_api_token_ohne": {
+  "message": "Voer een geldig API-token zonder spaties in."
+ },
+ "bitte_einen_gueltigen_nextcloud_benutzernamen_ei": {
+  "message": "Voer een geldige Nextcloud-gebruikersnaam in."
+ },
+ "bitte_ja_oder_nein_auswaehlen": {
+  "message": "Selecteer Ja of Nee."
+ },
+ "bitte_ja_oder_nein_waehlen": {
+  "message": "Kies Ja of Nee."
+ },
+ "bitte_laufende_auftraege_abwarten": {
+  "message": "Wacht tot de lopende taken klaar zijn."
+ },
+ "bitte_nextcloud_in_den_einstellungen_verbinden": {
+  "message": "Verbind Nextcloud in de instellingen en sla een Deck-bord met lijst op."
+ },
+ "bitte_sitzung_entsperren": {
+  "message": "Ontgrendel de sessie."
+ },
+ "bitte_zuerst_den_api_token_fuer": {
+  "message": "Voer eerst het API-token voor deze sessie in."
+ },
+ "bitte_zuerst_die_paperless_adresse_speichern": {
+  "message": "Sla eerst het Paperless-adres op."
+ },
+ "bitte_zuerst_die_sitzung_entsperren": {
+  "message": "Ontgrendel eerst de sessie."
+ },
+ "board": {
+  "message": "Bord"
+ },
+ "board_auswaehlen": {
+  "message": "Bord selecteren"
+ },
+ "danach_kannst_du_dieses_fenster_schliessen": {
+  "message": "Daarna kun je dit venster sluiten. Taken vind je via het extensiepictogram. Laat Firefox geopend."
+ },
+ "darstellung": {
+  "message": "Weergave"
+ },
+ "das_archivierte_dokument_konnte_nicht_bestaetigt": {
+  "message": "Het gearchiveerde document kon niet worden bevestigd."
+ },
+ "das_datum_liegt_ausserhalb_des_unterstuetzten": {
+  "message": "De datum ligt buiten het ondersteunde bereik."
+ },
+ "das_profil_existiert_nicht_mehr": {
+  "message": "Het profiel bestaat niet meer."
+ },
+ "datei_nicht_mehr_verfuegbar_oder_bereits": {
+  "message": "Bestand niet meer beschikbaar of wordt al verwerkt."
+ },
+ "datei_wird_auf_dubletten_geprueft": {
+  "message": "Bestand wordt op duplicaten gecontroleerd …"
+ },
+ "dateiauswahl_nicht_mehr_verfuegbar": {
+  "message": "Bestandsselectie niet meer beschikbaar."
+ },
+ "dateiauswahl_original_bleibt_erhalten": {
+  "message": "Bestandskiezer · origineel blijft behouden"
+ },
+ "dateien_auswaehlen": {
+  "message": "Bestanden selecteren"
+ },
+ "dateihelfer_aktivieren": {
+  "message": "Bestandshelper activeren"
+ },
+ "dateihelfer_antwortet_nicht": {
+  "message": "Bestandshelper reageert niet."
+ },
+ "dateihelfer_installieren_und_aktivieren_um_lokal": {
+  "message": "Installeer en activeer de bestandshelper om lokale originelen na de import te verwijderen."
+ },
+ "dateihelfer_ist_optional_api_uploads_funktionier": {
+  "message": "De bestandshelper is optioneel. API-uploads werken ook zonder."
+ },
+ "dateihelfer_loeschen_verfuegbar": {
+  "message": "Bestandshelper · verwijderen mogelijk"
+ },
+ "dateihelfer_meldet_einen_fehler": {
+  "message": "Bestandshelper meldt een fout."
+ },
+ "dateihelfer_verbunden_version_x": {
+  "message": "Bestandshelper verbonden · versie $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dateihelfer_x_den_optionalen_helfer_aus": {
+  "message": "Bestandshelper: $P1$. Installeer de optionele helper uit het pakket en start Firefox opnieuw. API-uploads hebben deze helper niet nodig.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dateiname_uebernehmen": {
+  "message": "Bestandsnaam gebruiken"
+ },
+ "datum_im_kalender_auswaehlen": {
+  "message": "Datum in kalender kiezen"
+ },
+ "deaktiviert": {
+  "message": "Uitgeschakeld"
+ },
+ "deck": {
+  "message": "Deck: "
+ },
+ "deck_anfrage_fehlgeschlagen_http_x_anmeldung": {
+  "message": "Deck-verzoek mislukt (HTTP $P1$). Controleer aanmelding, Deck-rechten en serveradres.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "deck_erneut_pruefen": {
+  "message": "Deck opnieuw controleren"
+ },
+ "deck_hat_datum_und_dokumentlink_noch": {
+  "message": "Deck heeft datum en documentlink nog niet bevestigd. Controleer de kaart."
+ },
+ "deck_hat_keine_karten_id_bestaetigt": {
+  "message": "Deck heeft geen kaart-ID bevestigd."
+ },
+ "deck_karte_mit_diesem_faelligkeitsdatum_anlegen": {
+  "message": "Deck-kaart met deze vervaldatum aanmaken"
+ },
+ "deck_karten_werden_angelegt": {
+  "message": "Deck-kaarten worden aangemaakt"
+ },
+ "deck_liefert_keine_board_liste": {
+  "message": "Deck geeft geen lijst met borden terug."
+ },
+ "deck_liefert_keine_listen": {
+  "message": "Deck geeft geen lijsten terug."
+ },
+ "deck_lieferte_keine_gueltige_json_antwort": {
+  "message": "Deck gaf geen geldig JSON-antwoord."
+ },
+ "deck_ziel_gespeichert_gewuenschte_datumsfelder_b": {
+  "message": "Deck-doel opgeslagen. Activeer de gewenste datumvelden bij het versturen."
+ },
+ "deck_ziel_speichern": {
+  "message": "Deck-doel opslaan"
+ },
+ "deck_ziel_x_x_gewuenschte_datumsfelder": {
+  "message": "Deck-doel: $P1$ → $P2$. Activeer de gewenste datumvelden afzonderlijk.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "der_geschuetzte_viewer_liefert_beim_direkten": {
+  "message": "De beveiligde viewer geeft bij direct ophalen de webmailpagina in plaats van de pdf terug."
+ },
+ "der_geschuetzte_viewer_liefert_beim_direkten_2": {
+  "message": "De beveiligde viewer geeft bij direct ophalen een webpagina in plaats van de pdf terug."
+ },
+ "der_paperless_link_kann_nicht_kopiert": {
+  "message": "De Paperless-link kan niet worden gekopieerd."
+ },
+ "der_pdf_download_konnte_nicht_uebernommen": {
+  "message": "De pdf-download kon niet worden toegevoegd."
+ },
+ "der_token_wird_nur_fuer_die": {
+  "message": "Het token wordt alleen voor de huidige Firefox-sessie in het geheugen bewaard. Na een volledige herstart is de sessie weer vergrendeld."
+ },
+ "der_viewer_zeigt_die_pdf_an": {
+  "message": "De viewer toont de pdf, maar geeft bij direct ophalen de webmailpagina terug. Paperless Send wacht daarom automatisch op precies de volgende nieuw gestarte pdf-download."
+ },
+ "die_auswahl_gilt_fuer_alle_oben": {
+  "message": "De selectie geldt voor alle hierboven toegevoegde pdf’s."
+ },
+ "die_bereits_angelegte_deck_karte_ist": {
+  "message": "De al aangemaakte Deck-kaart is niet meer te vinden. Controleer dit in Deck."
+ },
+ "die_bereits_ausgewaehlte_original_pdf_wird": {
+  "message": "De al geselecteerde originele pdf wordt verzonden."
+ },
+ "die_datei_ist_fuer_den_paperless": {
+  "message": "Het bestand is te groot voor de Paperless-server."
+ },
+ "die_dateiuebergabe_fehlt_oder_ist_abgelaufen": {
+  "message": "De bestandsoverdracht ontbreekt of is verlopen. Voeg de pdf opnieuw toe via de rechtermuisknop."
+ },
+ "die_download_datei_wurde_veraendert_und": {
+  "message": "Het gedownloade bestand is gewijzigd en wordt niet verwijderd."
+ },
+ "die_download_ueberwachung_konnte_nicht_sicher": {
+  "message": "Downloadbewaking kon niet veilig worden gestart. Probeer het opnieuw."
+ },
+ "die_download_ueberwachung_laeuft_automatisch": {
+  "message": "Downloadbewaking loopt automatisch."
+ },
+ "die_ganze_zahl_liegt_ausserhalb_des": {
+  "message": "Het gehele getal ligt buiten het ondersteunde bereik."
+ },
+ "die_geladene_datei_ist_keine_pdf": {
+  "message": "Het geladen bestand is geen pdf. Sla bij beveiligde links de pdf op en selecteer die."
+ },
+ "die_gewaehlte_deck_liste_existiert_nicht": {
+  "message": "De gekozen Deck-lijst bestaat niet meer."
+ },
+ "die_kartenanlage_wurde_nicht_eindeutig_bestaetig": {
+  "message": "Het aanmaken van de kaart is niet eenduidig bevestigd. Controleer eerst in Deck; er wordt niet automatisch een tweede kaart aangemaakt."
+ },
+ "die_letzte_kartenanlage_ist_unklar_bitte": {
+  "message": "Het laatste aanmaken van een kaart is onduidelijk. Controleer eerst in Deck. Als er nog steeds geen passende kaart wordt gevonden, opnieuw aanmaken? Er kan een tweede kaart ontstaan."
+ },
+ "die_letzten_50_eingegebenen_dokumenttitel_werden": {
+  "message": "De laatste 50 ingevoerde documenttitels worden lokaal in Firefox opgeslagen, apart per Paperless-adres. De titel wordt onthouden bij het verlaten van het titelveld of bij het versturen. De suggesties blijven ook na een herstart van Firefox beschikbaar."
+ },
+ "die_lokale_datei_wurde_waehrend_des": {
+  "message": "Het lokale bestand is tijdens het lezen gewijzigd."
+ },
+ "die_paperless_adresse_hat_sich_geaendert": {
+  "message": "Het Paperless-adres is gewijzigd."
+ },
+ "die_pdf_wurde_noch_nicht_an": {
+  "message": " De pdf is nog niet naar Paperless verzonden."
+ },
+ "die_sitzung_wurde_geaendert_bitte_erneut": {
+  "message": "De sessie is gewijzigd. Ontgrendel opnieuw."
+ },
+ "die_sitzung_wurde_geaendert_zuordnung_nicht": {
+  "message": "De sessie is gewijzigd. Toewijzing niet toegepast."
+ },
+ "die_urspruengliche_download_datei_ist_nicht": {
+  "message": "Het oorspronkelijke gedownloade bestand is niet meer eenduidig beschikbaar."
+ },
+ "die_vorhandene_deck_karte_wurde_geaendert": {
+  "message": "De bestaande Deck-kaart is gewijzigd. Controleer dit in Deck; ze wordt niet overschreven."
+ },
+ "die_zieladresse_hat_sich_geaendert_bitte": {
+  "message": "Het doeladres is gewijzigd. Wijs opnieuw toe."
+ },
+ "die_zieladresse_hat_sich_geaendert_zuordnung": {
+  "message": "Het doeladres is gewijzigd. Controleer de toewijzing opnieuw."
+ },
+ "die_zieladresse_wurde_geaendert": {
+  "message": "Het doeladres is gewijzigd."
+ },
+ "die_zieladresse_wurde_geaendert_bitte_neu": {
+  "message": "Het doeladres is gewijzigd. Wijs opnieuw toe."
+ },
+ "die_zieladresse_wurde_geaendert_bitte_zuordnung": {
+  "message": "Het doeladres is gewijzigd. Controleer de toewijzing."
+ },
+ "die_zuletzt_ueber_den_pdf_viewer": {
+  "message": "Het laatst via de pdf-viewer opgeslagen bestand staat meestal bovenaan. Het bevat de geëxporteerde aantekeningen."
+ },
+ "diese_dublettenentscheidung_ist_nicht_mehr_offen": {
+  "message": "Deze beslissing over het duplicaat staat niet meer open."
+ },
+ "diese_lokale_uhrzeit_existiert_wegen_der": {
+  "message": "Deze lokale tijd bestaat niet vanwege de overgang naar zomer- of wintertijd."
+ },
+ "diese_pdf_senden_weiter": {
+  "message": "↥ Deze pdf versturen · volgende"
+ },
+ "diese_url_laesst_sich_nicht_direkt": {
+  "message": "Deze URL kan niet direct worden geladen. Sla de pdf op en voeg hem toe via de bestandskiezer."
+ },
+ "dieser_feldtyp_wird_noch_nicht_unterstuetzt": {
+  "message": "Dit veldtype wordt nog niet ondersteund."
+ },
+ "dieses_board_hat_noch_keine_liste": {
+  "message": "Dit bord heeft nog geen lijst. Maak een lijst aan in Deck."
+ },
+ "dieses_dokument_wurde_nicht_als_identische": {
+  "message": "Dit document is niet bevestigd als identiek duplicaat."
+ },
+ "dieses_kuerzel_ist_fuer_grundlegende_browser": {
+  "message": "Deze sneltoets is gereserveerd voor basisfuncties van de browser of tekstinvoer."
+ },
+ "dieses_profil_aktualisieren": {
+  "message": "Dit profiel bijwerken: "
+ },
+ "direkt_mit_deiner_paperless_instanz_verbunden": {
+  "message": "Rechtstreeks verbonden met je Paperless-instantie"
+ },
+ "dokument_ids_beispiel": {
+  "message": "Document-ID’s, bijv. 12, 34"
+ },
+ "dokument_in_paperless_oeffnen": {
+  "message": "Document openen in Paperless"
+ },
+ "dokument_konnte_nicht_bestaetigt_werden": {
+  "message": "Document kon niet worden bevestigd."
+ },
+ "dokument_senden": {
+  "message": "+ Document versturen"
+ },
+ "dokument_tags_konnten_nicht_sicher_gelesen": {
+  "message": "Documentlabels konden niet betrouwbaar worden gelezen."
+ },
+ "dokument_x": {
+  "message": "Document $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "dokumentdatum": {
+  "message": "Documentdatum"
+ },
+ "dokumentdatum_im_kalender": {
+  "message": "Documentdatum in kalender"
+ },
+ "dokumentdatum_ungueltige_uhrzeit": {
+  "message": "Documentdatum: ongeldige tijd."
+ },
+ "dokumentdatum_z_b_220826_oder_22": {
+  "message": "Documentdatum: voer bijv. 220826 of 22.08.2026 in."
+ },
+ "dokumente": {
+  "message": "Documenten"
+ },
+ "dokumente_senden": {
+  "message": "Documenten versturen"
+ },
+ "dokumentenverwaltung": {
+  "message": "Documentbeheer"
+ },
+ "dokumenttitel": {
+  "message": "Documenttitel"
+ },
+ "dokumenttyp": {
+  "message": "Documenttype"
+ },
+ "dokumenttyp_suchen": {
+  "message": "Documenttype zoeken …"
+ },
+ "download_nicht_mehr_vorhanden": {
+  "message": "Download bestaat niet meer."
+ },
+ "download_ueberwachung_neu_starten": {
+  "message": "Downloadbewaking opnieuw starten"
+ },
+ "du_findest_bzw_erzeugst_den_token": {
+  "message": "Je vindt of maakt het token in je Paperless-gebruikersprofiel. Het wordt niet met de instellingen opgeslagen."
+ },
+ "dublettenentscheidung_erforderlich": {
+  "message": "Beslissing over duplicaat vereist"
+ },
+ "dublettenimport_vom_server_abgelehnt": {
+  "message": "Import van duplicaat door server geweigerd"
+ },
+ "dublettenpruefung": {
+  "message": "Duplicaatcontrole"
+ },
+ "dublettenpruefung_der_server_hat_den_pruefsummen": {
+  "message": "Duplicaatcontrole: de server heeft het checksumfilter niet bevestigd."
+ },
+ "dublettenpruefung_fehlgeschlagen": {
+  "message": "Duplicaatcontrole mislukt"
+ },
+ "dublettenpruefung_laeuft": {
+  "message": "Duplicaatcontrole bezig …"
+ },
+ "dublettenpruefung_nach_dem_entsperren": {
+  "message": "Duplicaatcontrole na ontgrendelen"
+ },
+ "dublettenpruefung_nicht_moeglich": {
+  "message": "Duplicaatcontrole niet mogelijk"
+ },
+ "dublettenpruefung_offen": {
+  "message": "Duplicaatcontrole open"
+ },
+ "dublettenpruefung_unerwartete_api_antwort": {
+  "message": "Duplicaatcontrole: onverwacht API-antwoord."
+ },
+ "dublettenpruefung_ungueltige_dokument_id": {
+  "message": "Duplicaatcontrole: ongeldig document-ID."
+ },
+ "dublettenpruefung_verworfen_auswahl_oder_sitzung": {
+  "message": "Duplicaatcontrole verworpen: selectie of sessie gewijzigd."
+ },
+ "dunkel": {
+  "message": "Donker"
+ },
+ "duplikat_abgelehnt": {
+  "message": "Duplicaat geweigerd"
+ },
+ "ein_dokument_bereit": {
+  "message": "1 document klaar"
+ },
+ "eine_vollstaendige_paperless_url_ohne_zugangsdat": {
+  "message": "Voer een volledige Paperless-URL in zonder inloggegevens, zoekparameters of fragment."
+ },
+ "eine_zuordnung_der_doublette_ist_nicht": {
+  "message": "Een toewijzing van het duplicaat is niet meer beschikbaar."
+ },
+ "einstellungen": {
+  "message": "Instellingen"
+ },
+ "einstellungen_gespeichert": {
+  "message": "Instellingen opgeslagen."
+ },
+ "einstellungen_speichern": {
+  "message": "Instellingen opslaan"
+ },
+ "eintrag_entfernen": {
+  "message": "Item verwijderen"
+ },
+ "entfernen": {
+  "message": "Verwijderen"
+ },
+ "entfernt_nach_der_verarbeitung_alle_als": {
+  "message": "Verwijdert na de verwerking alle als inbox gemarkeerde labels, ook die automatisch bij de import zijn toegevoegd."
+ },
+ "entscheidung_erforderlich": {
+  "message": "Beslissing vereist"
+ },
+ "ergebnis_unklar": {
+  "message": "Resultaat onduidelijk"
+ },
+ "ermoeglicht_das_lesen_und_loeschen_ausgewaehlter": {
+  "message": "Maakt het lezen en verwijderen van geselecteerde lokale pdf’s mogelijk onder Windows, Debian en Ubuntu."
+ },
+ "erneut_pruefen": {
+  "message": "Opnieuw controleren"
+ },
+ "erstellt_den_tag_direkt_in_deiner": {
+  "message": "Maakt het label direct aan in je Paperless-instantie."
+ },
+ "erzeugt_einen_oeffentlichen_link_fuer_die": {
+  "message": "Maakt een openbare link voor het bevestigde duplicaat en slaat de upload van deze pdf over. De ingevoerde metadata worden niet op het bestaande document toegepast; het lokale bestand blijft behouden."
+ },
+ "es_wurde_nichts_hochgeladen_original_bleibt": {
+  "message": " Er is niets geüpload. Origineel blijft behouden."
+ },
+ "farbe": {
+  "message": "Kleur"
+ },
+ "fehlgeschlagen": {
+  "message": "Mislukt"
+ },
+ "felder_aus_paperless_datumswerte_ohne_uhrzeit": {
+  "message": "Velden uit Paperless · datums zonder tijd"
+ },
+ "felder_suchen_und_hinzufuegen": {
+  "message": "Velden zoeken en toevoegen …"
+ },
+ "fertig_zugeordnet": {
+  "message": "Volledig toegewezen"
+ },
+ "fertig_zugeordnet_keine_posteingangs_tags_gesetz": {
+  "message": " Volledig toegewezen; geen inboxlabels ingesteld."
+ },
+ "fertig_zugeordnet_posteingangs_tags_entfernen": {
+  "message": "Volledig toegewezen – inboxlabels verwijderen"
+ },
+ "firefox_anmerkungen_uebernehmen": {
+  "message": "Firefox-aantekeningen overnemen?"
+ },
+ "firefox_berechtigung_aktiviert_helfer_mit_verbin": {
+  "message": "Firefox-toestemming verleend. Controleer de helper met ‘Verbinding testen’."
+ },
+ "firefox_download_loeschen_verfuegbar": {
+  "message": "Firefox-download · verwijderen mogelijk"
+ },
+ "firefox_downloads": {
+  "message": "Firefox-downloads"
+ },
+ "firefox_downloads_anzeigen": {
+  "message": "Firefox-downloads tonen"
+ },
+ "firefox_erlaubt_hier_keinen_dateizugriff_datei": {
+  "message": "Firefox staat hier geen bestandstoegang toe. Selecteer het bestand of gebruik de bestandshelper."
+ },
+ "firefox_haelt_text_zeichnungen_und_markierungen": {
+  "message": "Firefox bewaart tekst, tekeningen en markeringen eerst alleen in de pdf-editor. Paperless Send wacht automatisch op de daaruit gedownloade versie."
+ },
+ "firefox_haelt_text_zeichnungen_und_markierungen_2": {
+  "message": "Firefox bewaart tekst, tekeningen en markeringen eerst alleen in de pdf-editor. Het webadres bevat nog steeds het onbewerkte origineel."
+ },
+ "firefox_konnte_die_api_anfrage_nicht": {
+  "message": "Firefox kon het API-verzoek niet uitvoeren. Controleer netwerk, TLS-certificaat, extensierechten of een serveromleiding."
+ },
+ "freigabe_nicht_bestaetigt_bitte_share_links": {
+  "message": "Delen niet bevestigd. Controleer de deellinks in Paperless; geen automatische nieuwe poging."
+ },
+ "freigabeantwort_unklar_vor_erneutem_anlegen_die": {
+  "message": "Antwoord op delen onduidelijk. Controleer de deellinks in Paperless voordat je opnieuw een link aanmaakt."
+ },
+ "freigabelink_erzeugen_und_weiter": {
+  "message": "Deellink aanmaken en doorgaan"
+ },
+ "freigabelink_wird_erzeugt": {
+  "message": "Deellink wordt aangemaakt"
+ },
+ "fruehere_freigabe_ist_unklar_bitte_share": {
+  "message": "Een eerdere deling is onduidelijk. Controleer de deellinks in Paperless."
+ },
+ "fuer_diese_datei_ist_kein_sicherer": {
+  "message": "Voor dit bestand is geen veilige verwijdertoegang beschikbaar."
+ },
+ "fuer_diesen_auftrag_ist_noch_kein": {
+  "message": "Voor deze taak is nog geen Paperless-link beschikbaar."
+ },
+ "fuer_jeden_ausgewaehlten_deck_auftrag_muss": {
+  "message": "Voor elke geselecteerde Deck-taak moet een datumveld zijn ingevuld."
+ },
+ "fuer_lokale_dateien_den_dateihelfer_oder": {
+  "message": "Gebruik voor lokale bestanden de bestandshelper of de Firefox-downloadlijst. Een gewone bestandskiezer levert geen verwijderbaar bestandspad."
+ },
+ "geloeschte_firefox_downloads_auch_aus_der": {
+  "message": "Verwijderde Firefox-downloads ook uit de downloadlijst verwijderen"
+ },
+ "geschuetzten_webmail_viewer_erkannt": {
+  "message": "Beveiligde webmailviewer gedetecteerd"
+ },
+ "geschuetzter_pdf_viewer_erkannt_die_download": {
+  "message": "Beveiligde pdf-viewer gedetecteerd. Downloadbewaking is automatisch gestart."
+ },
+ "gespeicherte_profile": {
+  "message": "Opgeslagen profielen"
+ },
+ "gueltigkeit": {
+  "message": "Geldigheid"
+ },
+ "gueltigkeit_des_oeffentlichen_links": {
+  "message": "Geldigheid van de openbare link"
+ },
+ "hell": {
+  "message": "Licht"
+ },
+ "helles_oder_dunkles_design_umschalten": {
+  "message": "Wisselen tussen licht en donker thema"
+ },
+ "heruntergeladene_pdf_automatisch_ausgewaehlt_die": {
+  "message": "Gedownloade pdf automatisch geselecteerd. De daarin opgeslagen Firefox-aantekeningen worden meegestuurd."
+ },
+ "hintergrundseite_nicht_verfuegbar_erweiterung_ne": {
+  "message": "Achtergrondpagina niet beschikbaar. Laad de extensie opnieuw."
+ },
+ "hinzufuegen": {
+  "message": "Toevoegen"
+ },
+ "hoechstens_128_zeichen_erlaubt": {
+  "message": "Maximaal 128 tekens toegestaan."
+ },
+ "hoechstens_20000_zeichen_erlaubt": {
+  "message": "Maximaal 20000 tekens toegestaan."
+ },
+ "http_im_vertrauenswuerdigen_netz_erlauben": {
+  "message": "HTTP toestaan in een vertrouwd netwerk"
+ },
+ "https_basisadresse_einschliesslich_eines_eventue": {
+  "message": "HTTPS-basisadres inclusief eventueel subpad. Deck moet geactiveerd zijn en er moet een bewerkbaar bord met lijst bestaan."
+ },
+ "https_verwenden_oder_http_im_vertrauenswuerdigen": {
+  "message": "Gebruik HTTPS of schakel HTTP expliciet in voor een vertrouwd netwerk."
+ },
+ "identische_datei_gefunden_trotzdem_als_weiteres": {
+  "message": "Identiek bestand gevonden. Toch als extra document toevoegen?"
+ },
+ "identische_pdf_bereits_vorhanden": {
+  "message": "Identieke pdf bestaat al"
+ },
+ "im_firefox_pdf_viewer_einmal_download": {
+  "message": "Klik één keer op ‘Downloaden’ in de pdf-viewer van Firefox. De pdf met aantekeningen wordt automatisch geselecteerd."
+ },
+ "im_pdf_viewer_einmal_download_anklicken": {
+  "message": "Klik één keer op <strong>Downloaden</strong> in de pdf-viewer. De definitieve pdf wordt automatisch toegevoegd."
+ },
+ "im_webmail_viewer_einmal_download_anklicken": {
+  "message": "Klik één keer op ‘Downloaden’ in de webmailviewer. De pdf wordt automatisch geselecteerd."
+ },
+ "in_nextcloud_unter_persoenliche_einstellungen_si": {
+  "message": "Maak het aan in Nextcloud onder Persoonlijke instellingen → Beveiliging. Het app-wachtwoord wordt alleen in de sessieopslag bewaard."
+ },
+ "in_paperless_archiviert": {
+  "message": "Gearchiveerd in Paperless."
+ },
+ "in_paperless_archiviert_2": {
+  "message": "Gearchiveerd in Paperless. "
+ },
+ "in_paperless_archiviert_deck_x_x": {
+  "message": "Gearchiveerd in Paperless. Deck: $P1$/$P2$ kaarten bevestigd. $P3$ Origineel blijft behouden.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "in_paperless_archiviert_freigabe_offen_ausgewaeh": {
+  "message": "Gearchiveerd in Paperless. Delen open; geselecteerde Deck-kaarten zijn nog niet aangemaakt. Origineel blijft behouden."
+ },
+ "in_paperless_archiviert_zuordnung_noch_offen": {
+  "message": "Gearchiveerd in Paperless. Toewijzing nog open; verdere stappen wachten. Origineel blijft behouden."
+ },
+ "in_paperless_oeffnen": {
+  "message": "Openen in Paperless"
+ },
+ "in_verarbeitung": {
+  "message": "Wordt verwerkt"
+ },
+ "individuelle_zuordnung": {
+  "message": "Individuele toewijzing"
+ },
+ "innerhalb_von_zwei_minuten_wurde_kein": {
+  "message": "Binnen twee minuten is geen nieuwe pdf-download gevonden. Start opnieuw of selecteer de opgeslagen pdf."
+ },
+ "ja": {
+  "message": "Ja"
+ },
+ "ja_sendet_die_unveraenderte_pdf_paperless": {
+  "message": "Ja verstuurt de ongewijzigde pdf. Paperless moet duplicaten toestaan."
+ },
+ "ja_sendet_die_unveraenderte_pdf_paperless_2": {
+  "message": "Ja verstuurt de ongewijzigde pdf. Paperless moet identieke bestanden toestaan; de extensie kan een blokkade op de server niet omzeilen."
+ },
+ "ja_trotzdem_uebernehmen": {
+  "message": "Ja, toch toevoegen"
+ },
+ "jetzt_bearbeiten": {
+  "message": "Nu bewerken"
+ },
+ "kalender_oeffnen": {
+  "message": "Kalender openen"
+ },
+ "kartenanlage_erneut_zulassen": {
+  "message": "Aanmaken van kaart opnieuw toestaan"
+ },
+ "kein_dokumenttyp": {
+  "message": "Geen documenttype"
+ },
+ "kein_gueltiges_vorschaubild": {
+  "message": "Geen geldige voorbeeldafbeelding."
+ },
+ "kein_oeffentlicher_link": {
+  "message": "Geen openbare link"
+ },
+ "keine_bearbeitbaren_deck_boards_gefunden_deck": {
+  "message": "Geen bewerkbare Deck-borden gevonden. Activeer Deck en maak een bord met lijst aan."
+ },
+ "keine_benutzerdefinierten_felder_in_paperless_vo": {
+  "message": "Geen aangepaste velden in Paperless."
+ },
+ "keine_berechtigung_fuer_diese_aktion": {
+  "message": "Geen toestemming voor deze actie."
+ },
+ "keine_datei_uebernommen_bitte_erneut_auswaehlen": {
+  "message": "Geen bestand toegevoegd. Selecteer opnieuw."
+ },
+ "keine_identische_pdf_gefunden": {
+  "message": "Geen identieke pdf gevonden"
+ },
+ "keine_passenden_downloads_gefunden": {
+  "message": "Geen passende downloads gevonden."
+ },
+ "keine_passenden_eintraege": {
+  "message": "Geen passende items."
+ },
+ "keine_passenden_felder": {
+  "message": "Geen passende velden."
+ },
+ "keine_passenden_tags": {
+  "message": "Geen passende labels."
+ },
+ "keine_tags": {
+  "message": "geen labels"
+ },
+ "keine_vorgabe": {
+  "message": "Geen standaard"
+ },
+ "korrespondent": {
+  "message": "Correspondent"
+ },
+ "korrespondent_suchen": {
+  "message": "Correspondent zoeken …"
+ },
+ "kuerzel_gelten_nur_im_versandfenster_solange": {
+  "message": "Sneltoetsen werken alleen in het verzendvenster zolang er geen dialoog open is. Klik op een veld en druk op de gewenste toetscombinatie; ‘Uit’ schakelt de actie uit. Ctrl+S start de upload, het slaat geen concept op."
+ },
+ "leeren": {
+  "message": "Wissen"
+ },
+ "letzte_zuordnung_teilweise_uebernommen_nicht_meh": {
+  "message": "Laatste toewijzing gedeeltelijk overgenomen. Niet meer beschikbaar: "
+ },
+ "letzte_zuordnung_uebernehmen": {
+  "message": "Laatste toewijzing overnemen"
+ },
+ "letzte_zuordnung_uebernommen": {
+  "message": " · laatste toewijzing overgenomen"
+ },
+ "link_erstellt_automatisches_kopieren_nicht_moegl": {
+  "message": "Link aangemaakt. Automatisch kopiëren niet mogelijk; kopieer de openbare link handmatig."
+ },
+ "link_kopieren": {
+  "message": "Link kopiëren"
+ },
+ "link_wird_erzeugt": {
+  "message": "Link wordt aangemaakt …"
+ },
+ "liste": {
+  "message": "Lijst"
+ },
+ "liste_auswaehlen": {
+  "message": "Lijst selecteren"
+ },
+ "listen_werden_geladen": {
+  "message": "Lijsten worden geladen …"
+ },
+ "loescht_die_ausgewaehlten_originale_endgueltig_s": {
+  "message": "Verwijdert de geselecteerde originelen definitief zodra Paperless de archivering heeft bevestigd. Bij fouten blijven ze behouden."
+ },
+ "lokale_originaldateien_loeschen": {
+  "message": "Lokale originele bestanden verwijderen"
+ },
+ "lokale_pdf_nicht_lesbar_datei_auswaehlen": {
+  "message": "Lokale pdf niet leesbaar. Selecteer het bestand of gebruik de bestandshelper."
+ },
+ "lokale_pdf_original_bleibt_erhalten": {
+  "message": "Lokale pdf · origineel blijft behouden"
+ },
+ "lokales_original_beibehalten": {
+  "message": " Lokaal origineel behouden."
+ },
+ "lokales_original_geloescht": {
+  "message": " Lokaal origineel verwijderd."
+ },
+ "mausrad_seitenzahl_in_der_pdf_anzeige": {
+  "message": "Muiswiel / ← → · paginanummer in de pdf-viewer"
+ },
+ "mit_dateihelfer_auswaehlen": {
+  "message": "Selecteren met bestandshelper"
+ },
+ "n1_tag": {
+  "message": "1 dag"
+ },
+ "n30_tage": {
+  "message": "30 dagen"
+ },
+ "n7_tage": {
+  "message": "7 dagen"
+ },
+ "n_dokumente_bereit": {
+  "message": "$P1$ documenten klaar",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tage": {
+  "message": "$P1$ dagen",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tage_title": {
+  "message": "$P1$ dagen",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "n_tags": {
+  "message": "$P1$ labels",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "nach_bestaetigten_uploads_werden_korrespondent_t": {
+  "message": "Na bevestigde uploads worden correspondent, labels en documenttype lokaal per Paperless-adres onthouden. Suggesties worden alleen na een klik toegepast."
+ },
+ "nach_dem_archivieren": {
+  "message": "Na het archiveren"
+ },
+ "name": {
+  "message": "Naam"
+ },
+ "nav_dokumente": {
+  "message": "DOCUMENTEN"
+ },
+ "nav_verwaltung": {
+  "message": "BEHEER"
+ },
+ "nein": {
+  "message": "Nee"
+ },
+ "nein_nicht_uebernehmen": {
+  "message": "Nee, niet toevoegen"
+ },
+ "neu": {
+  "message": "+ Nieuw"
+ },
+ "nextcloud_adresse": {
+  "message": "Nextcloud-adres"
+ },
+ "nextcloud_anmeldung_wurde_verworfen_weil_die": {
+  "message": "Nextcloud-aanmelding verworpen omdat de sessie is gewijzigd."
+ },
+ "nextcloud_app_passwort_aus_der_sitzung": {
+  "message": "Nextcloud-app-wachtwoord uit de sessie verwijderd."
+ },
+ "nextcloud_deck_wiedervorlage": {
+  "message": "Nextcloud Deck · opvolging"
+ },
+ "nextcloud_in_den_einstellungen_verbinden_und": {
+  "message": "Verbind Nextcloud in de instellingen en sla een Deck-bord met lijst op"
+ },
+ "nextcloud_nicht_erreichbar_oder_anfrage_unterbro": {
+  "message": "Nextcloud niet bereikbaar of verzoek onderbroken."
+ },
+ "nextcloud_sitzung_gesperrt_in_den_einstellungen": {
+  "message": "Nextcloud-sessie vergrendeld. Ontgrendel in de instellingen."
+ },
+ "nextcloud_sitzung_gesperrt_zum_anlegen_von": {
+  "message": "Nextcloud-sessie vergrendeld. Maak in de instellingen verbinding om Deck-kaarten aan te maken."
+ },
+ "nextcloud_sperren": {
+  "message": "Nextcloud vergrendelen"
+ },
+ "nextcloud_verbunden_board_und_liste_auswaehlen": {
+  "message": "Nextcloud verbonden. Selecteer bord en lijst en sla het Deck-doel op."
+ },
+ "nicht_uebernommen_lokales_original_bleibt_erhalt": {
+  "message": "Niet toegevoegd. Lokaal origineel blijft behouden."
+ },
+ "noch_kein_deck_ziel_gespeichert": {
+  "message": "Nog geen Deck-doel opgeslagen."
+ },
+ "noch_kein_oeffentlicher_link_verfuegbar": {
+  "message": "Nog geen openbare link beschikbaar."
+ },
+ "noch_keine_auftraege_rechtsklick_auf_eine": {
+  "message": "Nog geen taken. Klik met rechts op een pdf of pdf-link → Naar Paperless versturen."
+ },
+ "noch_keine_bestaetigte_archivierung_original_ble": {
+  "message": "Archivering nog niet bevestigd. Origineel blijft behouden. Controleer de status later opnieuw."
+ },
+ "noch_keine_datei_ausgewaehlt": {
+  "message": "Nog geen bestand geselecteerd"
+ },
+ "noch_keine_paperless_adresse_eingerichtet": {
+  "message": "Nog geen Paperless-adres ingesteld"
+ },
+ "noch_keine_profile_gespeichert_auf_der": {
+  "message": "Nog geen profielen opgeslagen. Selecteer op de uploadpagina labels en andere gegevens en sla ze op als profiel."
+ },
+ "noch_keine_uebertragungen_in_dieser_sitzung": {
+  "message": "Nog geen overdrachten in deze sessie."
+ },
+ "nur_ausgefuellte_felder_werden_uebertragen_die": {
+  "message": "Alleen ingevulde velden worden verzonden. De waarden gelden voor alle geselecteerde pdf’s en worden niet in profielen opgeslagen."
+ },
+ "nur_im_sitzungsspeicher_mit_sperren_jederzeit": {
+  "message": "Alleen in de sessieopslag. Op elk moment te verwijderen met ‘Vergrendelen’."
+ },
+ "nur_nach_bestaetigter_verarbeitung_fuer_lokale": {
+  "message": "Alleen na bevestigde verwerking. Gebruik voor lokale bestanden de bestandshelper of de Firefox-downloadlijst."
+ },
+ "oder_dateien_auf_deinem_rechner_auswaehlen": {
+  "message": "of selecteer bestanden op je computer"
+ },
+ "oeffentlich": {
+  "message": " · openbaar"
+ },
+ "oeffentlich_2": {
+  "message": "Openbaar: "
+ },
+ "oeffentliche_freigabe": {
+  "message": "Openbaar delen"
+ },
+ "oeffentliche_freigabe_nicht_bestaetigt_bitte_die": {
+  "message": "Openbaar delen niet bevestigd. Controleer de deellinks bij het document in Paperless. "
+ },
+ "oeffentlichen_link_erzeugen": {
+  "message": "Openbare link aanmaken"
+ },
+ "oeffentlichen_link_fuer_x_erzeugen_und": {
+  "message": "Openbare link voor $P1$ aanmaken en kopiëren",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "oeffentlichen_link_kopieren": {
+  "message": "Openbare link kopiëren"
+ },
+ "oeffentlichen_link_nach_dem_archivieren_erzeugen": {
+  "message": "Openbare link aanmaken na het archiveren"
+ },
+ "oeffentlichen_link_umschalten": {
+  "message": "Openbare link aan/uit"
+ },
+ "oeffentlichen_link_x_erzeugen_und_kopieren": {
+  "message": "Openbare link ($P1$) aanmaken en kopiëren. Toegankelijk zonder aanmelding.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "oeffentlicher_freigabelink_erstellt": {
+  "message": " Openbare deellink aangemaakt."
+ },
+ "oeffentlicher_link": {
+  "message": "Openbare link:"
+ },
+ "oeffentlicher_link_2": {
+  "message": "Openbare link: "
+ },
+ "oeffentlicher_link_aus": {
+  "message": "Openbare link: uit"
+ },
+ "oeffentlicher_link_automatisch_kopiert_mit_strg": {
+  "message": "Openbare link automatisch gekopieerd · plakken met Ctrl+V."
+ },
+ "oeffentlicher_link_kopiert": {
+  "message": "Openbare link gekopieerd."
+ },
+ "oeffentlicher_link_x_x": {
+  "message": "Openbare link: $P1$$P2$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "oeffentliches_dokument_oeffnen": {
+  "message": "Openbaar document openen"
+ },
+ "ohne_anmeldung_zugaenglich_link_wird_nach": {
+  "message": "Toegankelijk zonder aanmelding · link wordt na het archiveren gekopieerd."
+ },
+ "ohne_dezimaltrennzeichen_centbetrag_z_b_1489": {
+  "message": "Zonder decimaalteken: bedrag in centen, bijv. 1489 → 14.89. Valuta optioneel, bijv. EUR1489."
+ },
+ "ohne_haken_wird_die_originaldatei_freigegeben": {
+  "message": "Zonder vinkje wordt het originele bestand gedeeld."
+ },
+ "optional": {
+  "message": "optioneel"
+ },
+ "optional_nextcloud_deck_in_den_einstellungen": {
+  "message": "Optioneel: verbind Nextcloud Deck in de instellingen om datumvelden als kaarten over te nemen."
+ },
+ "optionaler_dateihelfer": {
+  "message": "Optionele bestandshelper"
+ },
+ "original_bleibt_erhalten": {
+  "message": " Origineel blijft behouden."
+ },
+ "original_bleibt_erhalten_x": {
+  "message": " Origineel blijft behouden: $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "original_wird_geloescht": {
+  "message": "Origineel wordt verwijderd"
+ },
+ "paperless_adresse": {
+  "message": "Paperless-adres"
+ },
+ "paperless_hat_die_angaben_abgelehnt_tags": {
+  "message": "Paperless heeft de gegevens geweigerd. Controleer labels en metadata."
+ },
+ "paperless_hat_die_identische_datei_abgelehnt": {
+  "message": "Paperless heeft het identieke bestand geweigerd. Een nieuwe upload kan deze blokkade op de server niet omzeilen. Origineel blijft behouden."
+ },
+ "paperless_lieferte_einen_api_link_ausserhalb": {
+  "message": "Paperless gaf een API-link buiten het ingestelde adres terug."
+ },
+ "paperless_lieferte_keine_gueltige_naechste_seite": {
+  "message": "Paperless gaf geen geldig volgend paginanummer terug."
+ },
+ "paperless_lieferte_keine_json_antwort_basis": {
+  "message": "Paperless gaf geen JSON-antwoord. Controleer de basis-URL."
+ },
+ "paperless_link_automatisch_kopiert_mit_strg": {
+  "message": "Paperless-link automatisch gekopieerd · plakken met Ctrl+V."
+ },
+ "paperless_link_kopiert_jetzt_in_der": {
+  "message": "Paperless-link gekopieerd – plak hem nu met Ctrl+V in je boekhouding."
+ },
+ "paperless_send_archivierung_abgeschlossen": {
+  "message": "Paperless Send · archivering voltooid"
+ },
+ "paperless_send_auftraege": {
+  "message": "Paperless Send · taken"
+ },
+ "paperless_send_auftrag_benoetigt_aufmerksamkeit": {
+  "message": "Paperless Send · taak vraagt aandacht"
+ },
+ "paperless_send_x_laufende_auftraege": {
+  "message": "Paperless Send · $P1$ lopende taken",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "paperless_token_und_nextcloud_app_passwort": {
+  "message": "Paperless-token en Nextcloud-app-wachtwoord uit de sessie verwijderd."
+ },
+ "paperless_verarbeitet_die_pdf": {
+  "message": "Paperless verwerkt de pdf …"
+ },
+ "paperless_verbinden_und_das_verhalten_festlegen": {
+  "message": "Paperless verbinden en het gedrag instellen."
+ },
+ "paperless_verbindung": {
+  "message": "Paperless-verbinding"
+ },
+ "pdf_aus_dem_geschuetzten_viewer_automatisch": {
+  "message": "Pdf uit de beveiligde viewer automatisch geselecteerd. Precies dit gedownloade bestand wordt verzonden."
+ },
+ "pdf_aus_dem_webmail_viewer_automatisch": {
+  "message": "Pdf uit de webmailviewer automatisch toegevoegd. Controleer de toewijzing en start de taak."
+ },
+ "pdf_bereits_ausgewaehlt_bei_anmerkungen_im": {
+  "message": "Pdf al geselecteerd · klik bij aantekeningen in de viewer op ‘Downloaden’."
+ },
+ "pdf_bis_100_mib_je_datei": {
+  "message": "Pdf · tot 100 MiB per bestand"
+ },
+ "pdf_download_fehlgeschlagen_http_x": {
+  "message": "Pdf-download mislukt (HTTP $P1$).",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "pdf_erkannt_jetzt_im_webmail_viewer": {
+  "message": "Pdf gedetecteerd. Klik nu één keer op ‘Downloaden’ in de webmailviewer; de selectie gebeurt automatisch."
+ },
+ "pdf_erneut_uebernehmen": {
+  "message": "Pdf opnieuw toevoegen"
+ },
+ "pdf_im_firefox_viewer_erkannt_original": {
+  "message": "Pdf gedetecteerd in de Firefox-viewer. Origineel wordt geselecteerd; de downloadbewaking loopt parallel."
+ },
+ "pdf_ist_groesser_als_100_mib": {
+  "message": "Pdf is groter dan 100 MiB."
+ },
+ "pdf_link": {
+  "message": "Pdf-link"
+ },
+ "pdf_link_nicht_abrufbar_bei_geschuetzten": {
+  "message": "Pdf-link niet op te halen. Sla bij beveiligde pdf’s het bestand op en selecteer het."
+ },
+ "pdf_nicht_verfuegbar": {
+  "message": "Pdf niet beschikbaar."
+ },
+ "pdf_ueber_einen_link_hinzufuegen": {
+  "message": "Pdf toevoegen via een link"
+ },
+ "pdf_uebernommen_zuordnung_pruefen_und_auftrag": {
+  "message": "Pdf toegevoegd. Controleer de toewijzing en start de taak."
+ },
+ "pdf_vorschau_auf_100_mib_begrenzt": {
+  "message": "Pdf-voorbeeld beperkt tot 100 MiB."
+ },
+ "pdf_vorschau_konnte_nicht_angezeigt_werden": {
+  "message": "Pdf-voorbeeld kon niet worden weergegeven."
+ },
+ "pdf_vorschau_nicht_verfuegbar": {
+  "message": "Pdf-voorbeeld niet beschikbaar: "
+ },
+ "pdf_vorschau_vergroessern": {
+  "message": "Pdf-voorbeeld vergroten: "
+ },
+ "pdf_vorschau_x": {
+  "message": "Pdf-voorbeeld: $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "pdf_wird_geladen": {
+  "message": "Pdf wordt geladen …"
+ },
+ "pdf_wird_uebernommen": {
+  "message": "Pdf wordt toegevoegd …"
+ },
+ "pdf_wird_uebertragen": {
+  "message": "Pdf wordt verzonden …"
+ },
+ "pdfs_aus_den_letzten_100_abgeschlossenen": {
+  "message": "Pdf’s uit de laatste 100 voltooide downloads."
+ },
+ "pdfs_hier_ablegen": {
+  "message": "Pdf’s hier neerzetten"
+ },
+ "pdfs_hinzufuegen": {
+  "message": "+ Pdf’s toevoegen"
+ },
+ "pdfs_uebernehmen_zuordnen_und_in_paperless": {
+  "message": "Pdf’s toevoegen, toewijzen en in Paperless archiveren."
+ },
+ "plus_1_monat": {
+  "message": "+1 maand"
+ },
+ "plus_4_wochen": {
+  "message": "+4 weken"
+ },
+ "plus_6_wochen": {
+  "message": "+6 weken"
+ },
+ "posteingangs_tags_beibehalten": {
+  "message": "Inboxlabels behouden"
+ },
+ "posteingangs_tags_entfernen": {
+  "message": "Inboxlabels verwijderen"
+ },
+ "posteingangs_tags_erneut_entfernen": {
+  "message": "Inboxlabels opnieuw verwijderen"
+ },
+ "posteingangs_tags_konnten_nicht_bestaetigt_entfe": {
+  "message": "Verwijderen van inboxlabels kon niet worden bevestigd. "
+ },
+ "posteingangs_tags_sind_weiterhin_gesetzt_bitte": {
+  "message": "Inboxlabels zijn nog steeds ingesteld. Controleer de Paperless-workflows."
+ },
+ "posteingangs_tags_werden_entfernt": {
+  "message": "Inboxlabels worden verwijderd"
+ },
+ "profil": {
+  "message": "Profiel"
+ },
+ "profil_aktualisieren": {
+  "message": "Profiel bijwerken"
+ },
+ "profil_gespeichert": {
+  "message": "Profiel opgeslagen."
+ },
+ "profil_speichern": {
+  "message": "Profiel opslaan"
+ },
+ "profil_titel_datum_tagsuche_korrespondent_dokume": {
+  "message": "Profiel → titel → datum → labels zoeken → correspondent → documenttype → opslagpad → aangepaste velden → versturen. Shift+Tab gaat terug. Resultaten, chips en extra knoppen worden overgeslagen. Met de optie uitgeschakeld is elk bedieningselement weer met Tab bereikbaar."
+ },
+ "profilname": {
+  "message": "Profielnaam"
+ },
+ "profilnamen_eingeben": {
+  "message": "Voer een profielnaam in."
+ },
+ "pruefung_fehlgeschlagen": {
+  "message": "Controle mislukt"
+ },
+ "pruefung_wiederholen": {
+  "message": "Controle herhalen"
+ },
+ "schliessen": {
+  "message": "Sluiten"
+ },
+ "seite_1_pdf_wird_beim_verweilen": {
+  "message": "Pagina 1 · pdf laadt bij aanwijzen …"
+ },
+ "seite_x_von_x_mausrad": {
+  "message": "Pagina $P1$ van $P2$ · muiswiel / ← →",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "senden": {
+  "message": "Versturen"
+ },
+ "serienmodus_pdfs_einzeln_bearbeiten": {
+  "message": "Seriemodus · pdf’s één voor één bewerken"
+ },
+ "sitzung_entsperren": {
+  "message": "Sessie ontgrendelen"
+ },
+ "sitzung_entsperren_um_felder_aus_paperless": {
+  "message": "Ontgrendel de sessie om velden uit Paperless te laden."
+ },
+ "sitzung_entsperren_um_tags_aus_paperless": {
+  "message": "Ontgrendel de sessie om labels uit Paperless te laden."
+ },
+ "sitzung_gesperrt": {
+  "message": "Sessie vergrendeld."
+ },
+ "sitzung_gesperrt_2": {
+  "message": "Sessie vergrendeld"
+ },
+ "sitzung_gesperrt_bitte_den_api_token": {
+  "message": "Sessie vergrendeld. Voer het API-token opnieuw in."
+ },
+ "sitzung_hat_sich_geaendert": {
+  "message": "De sessie is gewijzigd."
+ },
+ "sitzung_hat_sich_geaendert_oder_ein": {
+  "message": "De sessie is gewijzigd of er loopt een taak. Sla opnieuw op."
+ },
+ "sitzung_sperren": {
+  "message": "Sessie vergrendelen"
+ },
+ "sitzung_verbunden": {
+  "message": "Sessie verbonden"
+ },
+ "sitzung_verbunden_token_nur_im_speicher": {
+  "message": "Sessie verbonden · token alleen in het geheugen"
+ },
+ "sitzung_vor_dem_senden_entsperren": {
+  "message": " · ontgrendel de sessie voor het versturen"
+ },
+ "speicherpfad": {
+  "message": "Opslagpad"
+ },
+ "sperren": {
+  "message": "Vergrendelen"
+ },
+ "standardbelegung": {
+  "message": "Standaardsneltoetsen"
+ },
+ "status_dublettenentscheidungen_und_ergebnisse_di": {
+  "message": "Status, beslissingen over duplicaten en resultaten van deze Firefox-sessie."
+ },
+ "status_erneut_pruefen": {
+  "message": "Status opnieuw controleren"
+ },
+ "status_offen": {
+  "message": "Status open"
+ },
+ "status_pruefen": {
+  "message": "Status controleren"
+ },
+ "strg_oder_alt_optional_umschalt_plus": {
+  "message": "Gebruik Ctrl of Alt, optioneel Shift, plus een letter, cijfer of Enter."
+ },
+ "tab_springt_direkt_zwischen_eingabebereichen": {
+  "message": "Tab springt direct tussen invoergebieden"
+ },
+ "tag": {
+  "message": "Label "
+ },
+ "tag_anlegen": {
+  "message": "Label aanmaken"
+ },
+ "tag_in_paperless_anlegen": {
+  "message": "Label aanmaken in Paperless"
+ },
+ "tag_name_fehlt": {
+  "message": "Labelnaam ontbreekt."
+ },
+ "tag_x": {
+  "message": "Label $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "tags_2": {
+  "message": "Labels"
+ },
+ "tags_auswaehlen": {
+  "message": "Labels kiezen …"
+ },
+ "tags_dokumenttyp_korrespondent_speicherpfad_datu": {
+  "message": "Labels, documenttype, correspondent, opslagpad, datum en veldwaarden van de laatst verzonden pdf overnemen. Alles blijft bewerkbaar. Alleen voor deze ontgrendelde sessie."
+ },
+ "tags_dokumenttyp_korrespondent_speicherpfad_und_": {
+  "message": "Labels, documenttype, correspondent, opslagpad en aangepaste velden overnemen"
+ },
+ "tags_geladen_einige_weitere_auswahllisten_sind": {
+  "message": "Labels geladen. Sommige andere keuzelijsten zijn niet beschikbaar: "
+ },
+ "tags_konnten_nicht_sicher_gelesen_werden": {
+  "message": "Labels konden niet betrouwbaar worden gelezen."
+ },
+ "tags_suchen": {
+  "message": "Labels zoeken …"
+ },
+ "tags_und_weitere_angaben_aus_paperless": {
+  "message": "Labels en andere gegevens uit Paperless vernieuwen"
+ },
+ "tagsuche_fokussieren": {
+  "message": "Naar labels zoeken gaan"
+ },
+ "tastatur_einstellungen_speichern": {
+  "message": "Toetsenbordinstellingen opslaan"
+ },
+ "tastenkuerzel_doppelt_vergeben": {
+  "message": "Sneltoets dubbel toegewezen: "
+ },
+ "tastenkuerzel_und_tab_bereiche": {
+  "message": "Sneltoetsen en tabgebieden"
+ },
+ "tastenkuerzel_und_tab_bereiche_gespeichert": {
+  "message": "Sneltoetsen en tabgebieden opgeslagen."
+ },
+ "titelverlauf_dieser_paperless_instanz_geloescht": {
+  "message": "Titelgeschiedenis van deze Paperless-instantie verwijderd."
+ },
+ "titelverlauf_dieser_paperless_instanz_loeschen": {
+  "message": "Titelgeschiedenis van deze Paperless-instantie verwijderen"
+ },
+ "titelvorschlaege": {
+  "message": "Titelsuggesties"
+ },
+ "token_fuer_diese_sitzung_eingeben": {
+  "message": "Token voor deze sessie invoeren"
+ },
+ "trotz_doublette_senden": {
+  "message": "↥ Ondanks duplicaat versturen"
+ },
+ "trotz_doublette_senden_2": {
+  "message": "Ondanks duplicaat versturen"
+ },
+ "trotz_doublette_senden_weiter": {
+  "message": "↥ Ondanks duplicaat versturen · volgende"
+ },
+ "tt_mm_jjjj": {
+  "message": "DD.MM.JJJJ"
+ },
+ "ttmmjj_oder_tt_mm_jjjj_zweistellige": {
+  "message": "DDMMJJ, DD.MM.JJJJ of JJJJ-MM-DD; jaartallen met twee cijfers betekenen 20xx. Tijd optioneel: 22.08.2026 14:30."
+ },
+ "uebertragung_gestartet_firefox_bis_zum_abschluss": {
+  "message": "Overdracht gestart. Laat Firefox geopend tot het klaar is."
+ },
+ "uebertragungen": {
+  "message": "Overdrachten"
+ },
+ "unbearbeitetes_original_verwenden": {
+  "message": "Onbewerkt origineel gebruiken"
+ },
+ "unbearbeitetes_original_wird_uebernommen": {
+  "message": "Onbewerkt origineel wordt toegevoegd …"
+ },
+ "unbefristet": {
+  "message": "Onbeperkt"
+ },
+ "unbefristet_lc": {
+  "message": "onbeperkt"
+ },
+ "unbekannter_zeitraum": {
+  "message": "Onbekende periode."
+ },
+ "unerwartetes_listenformat_der_api": {
+  "message": "Onverwacht lijstformaat van de API."
+ },
+ "ungueltige_benutzerdefinierte_felder": {
+  "message": "Ongeldige aangepaste velden."
+ },
+ "ungueltige_bestaetigung": {
+  "message": "Ongeldige bevestiging."
+ },
+ "ungueltige_custom_field_id": {
+  "message": "Ongeldig ID van aangepast veld."
+ },
+ "ungueltige_dateipruefsumme": {
+  "message": "Ongeldige bestandschecksum."
+ },
+ "ungueltige_deck_id": {
+  "message": "Ongeldig Deck-ID."
+ },
+ "ungueltige_dokument_id": {
+  "message": "Ongeldig document-ID."
+ },
+ "ungueltige_dokumentzuordnung": {
+  "message": "Ongeldige documenttoewijzing."
+ },
+ "ungueltige_dublettenentscheidung": {
+  "message": "Ongeldige beslissing over duplicaat."
+ },
+ "ungueltige_feld_id": {
+  "message": "Ongeldig veld-ID."
+ },
+ "ungueltige_freigabeoptionen": {
+  "message": "Ongeldige deelopties."
+ },
+ "ungueltige_seitennavigation_der_api": {
+  "message": "Ongeldige paginanavigatie van de API."
+ },
+ "ungueltiger_deck_api_pfad": {
+  "message": "Ongeldig Deck-API-pad."
+ },
+ "ungueltiger_paperless_link": {
+  "message": "Ongeldige Paperless-link."
+ },
+ "ungueltiger_wert_fuer_benutzerdefiniertes_feld_x": {
+  "message": "Ongeldige waarde voor aangepast veld $P1$.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "ungueltiges_dokumentdatum_bitte_datum_und_uhrzei": {
+  "message": "Ongeldige documentdatum. Controleer datum en tijd."
+ },
+ "unvollstaendige_antwort_vom_dateihelfer": {
+  "message": "Onvolledig antwoord van de bestandshelper."
+ },
+ "upload_ergebnis_unklar": {
+  "message": "Uploadresultaat onduidelijk"
+ },
+ "upload_ergebnis_unklar_vor_erneutem_senden": {
+  "message": " Uploadresultaat onduidelijk: controleer in Paperless voordat je opnieuw verstuurt. Origineel blijft behouden."
+ },
+ "upload_moeglicherweise_angenommen_aber_keine_gue": {
+  "message": "Upload mogelijk geaccepteerd, maar geen geldig taak-ID ontvangen. Controleer in Paperless; origineel blijft behouden."
+ },
+ "verarbeitung_durch_paperless_abgebrochen_origina": {
+  "message": "Verwerking door Paperless geannuleerd. Origineel blijft behouden."
+ },
+ "verarbeitung_fehlgeschlagen": {
+  "message": "Verwerking mislukt"
+ },
+ "verarbeitung_in_paperless_fehlgeschlagen_origina": {
+  "message": "Verwerking in Paperless mislukt. Origineel blijft behouden."
+ },
+ "verbinden_und_boards_laden": {
+  "message": "Verbinden en borden laden"
+ },
+ "verbinden_und_tags_laden": {
+  "message": "Verbinden en labels laden"
+ },
+ "verbindung_aktiv": {
+  "message": "Verbinding actief"
+ },
+ "verbindung_beendet": {
+  "message": "Verbinding verbroken"
+ },
+ "verbindung_testen": {
+  "message": "Verbinding testen"
+ },
+ "verbunden": {
+  "message": "Verbonden"
+ },
+ "verbunden_api_token_bleibt_nur_fuer": {
+  "message": "Verbonden. Het API-token blijft alleen voor deze Firefox-sessie beschikbaar."
+ },
+ "versanddialog_konnte_nicht_vollstaendig_geladen_": {
+  "message": "Het verzendvenster kon niet volledig worden geladen. Sluit het en open het opnieuw via de extensie."
+ },
+ "versandfenster_konnte_nicht_geoeffnet_werden_bit": {
+  "message": "Het verzendvenster kon niet worden geopend. Gebruik het extensiepictogram."
+ },
+ "versandgruppe_ist_nicht_mehr_verfuegbar_bitte": {
+  "message": "Verzendgroep is niet meer beschikbaar. Start opnieuw."
+ },
+ "versandgruppe_nicht_mehr_verfuegbar": {
+  "message": "Verzendgroep niet meer beschikbaar."
+ },
+ "vor_erneutem_senden_in_paperless_pruefen": {
+  "message": " Controleer in Paperless voordat je opnieuw verstuurt."
+ },
+ "vorhandenen_link_nutzen": {
+  "message": "Bestaande link gebruiken"
+ },
+ "vorhandenes_dokument_genutzt_kein_upload_lokale": {
+  "message": "Bestaand document gebruikt. Geen upload; lokaal bestand behouden."
+ },
+ "vorhandenes_dokument_link_kopiert": {
+  "message": "Bestaand document · link gekopieerd: "
+ },
+ "vorhandenes_dokument_link_zum_kopieren": {
+  "message": "Bestaand document · link om te kopiëren: "
+ },
+ "vorhandenes_dokument_nutzen": {
+  "message": "Bestaand document gebruiken"
+ },
+ "vorschau_erst_mit_verbundener_paperless_sitzung": {
+  "message": "Voorbeeld pas beschikbaar met een verbonden Paperless-sessie."
+ },
+ "vorschau_nicht_verfuegbar": {
+  "message": "Voorbeeld niet beschikbaar."
+ },
+ "vorschau_wird_geladen": {
+  "message": "Voorbeeld wordt geladen …"
+ },
+ "warte_auf_pdf_download": {
+  "message": "Wachten op pdf-download …"
+ },
+ "warte_auf_pdf_download_anmerkungen_werden": {
+  "message": "Wachten op pdf-download · aantekeningen worden automatisch overgenomen."
+ },
+ "wartet": {
+  "message": "Wacht"
+ },
+ "wartet_n": {
+  "message": "Wacht · $P1$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "web_pdf_kein_lokales_original": {
+  "message": "Web-pdf · geen lokaal origineel"
+ },
+ "weitere_seiten_nicht_verfuegbar_erneut_darueberf": {
+  "message": "Meer pagina’s niet beschikbaar · opnieuw aanwijzen"
+ },
+ "weitere_seiten_pdf_anzeige_in_firefox": {
+  "message": "Meer pagina’s: pdf-weergave in Firefox inschakelen."
+ },
+ "weitere_seiten_pdfs_in_firefox_mit": {
+  "message": "Meer pagina’s: pdf’s in Firefox tonen met ‘Openen in Firefox’."
+ },
+ "wie_das_betriebssystem": {
+  "message": "Zoals het besturingssysteem"
+ },
+ "wird_bestaetigt": {
+  "message": "Wordt bevestigd"
+ },
+ "wird_gesendet": {
+  "message": "Wordt verzonden"
+ },
+ "x_deck_karte_n_mit_dokumentlink": {
+  "message": " $P1$ Deck-kaart(en) met documentlink aangemaakt.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_fuer_die_deck_karte_ein": {
+  "message": "$P1$: voer een datum in voor de Deck-kaart.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_gespeichertes_ziel_x_x": {
+  "message": "$P1$ · opgeslagen doel: $P2$ → $P3$",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "x_keine_leseberechtigung_oder_nicht_verfuegbar": {
+  "message": "$P1$: geen leesrechten of niet beschikbaar.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_laufend_x_archiviert_x_mit": {
+  "message": "$P1$ bezig · $P2$ gearchiveerd · $P3$ met melding",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   }
+  }
+ },
+ "x_pdf_s_in_der_warteschlange": {
+  "message": "$P1$ pdf(’s) in de wachtrij · $P2$ taak/taken gestart",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "x_weitere_pdf_s_in_der": {
+  "message": "Nog $P1$ pdf(’s) in de wachtrij",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "x_x_uebernehmen": {
+  "message": "$P1$ · $P2$ overnemen",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   }
+  }
+ },
+ "x_x_x_dokument_in_paperless": {
+  "message": "$P1$: $P2$\n\n$P3$\n\n[Document openen in Paperless]($P4$)",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   },
+   "p2": {
+    "content": "$2"
+   },
+   "p3": {
+    "content": "$3"
+   },
+   "p4": {
+    "content": "$4"
+   }
+  }
+ },
+ "z_b_rechnungen": {
+  "message": "bijv. Facturen"
+ },
+ "zeitueberschreitung_beim_api_aufruf": {
+  "message": "Time-out bij de API-aanroep."
+ },
+ "ziel": {
+  "message": "Doel: "
+ },
+ "zu_viele_api_seiten": {
+  "message": "Te veel API-pagina’s."
+ },
+ "zuerst_den_dateihelfer_aktivieren": {
+  "message": "Activeer eerst de bestandshelper."
+ },
+ "zuerst_den_helfer_aus_dem_mitgelieferten": {
+  "message": "Installeer eerst de helper uit het meegeleverde pakket. Activeer daarna hier de Firefox-toestemming."
+ },
+ "zuerst_die_adresse_deiner_paperless_instanz": {
+  "message": "Sla eerst het adres van je Paperless-instantie op."
+ },
+ "zuerst_mit_nextcloud_verbinden_und_ein": {
+  "message": "Maak eerst verbinding met Nextcloud en selecteer een bord."
+ },
+ "zuerst_verbinden": {
+  "message": "Eerst verbinden"
+ },
+ "zum_erzeugen_zuerst_die_sitzung_in": {
+  "message": "Ontgrendel eerst de sessie in de instellingen om er een aan te maken."
+ },
+ "zum_loeschen_die_datei_ueber_den": {
+  "message": "Selecteer om te verwijderen het bestand via de bestandshelper of de Firefox-downloadlijst."
+ },
+ "zuordnung": {
+  "message": "Toewijzing"
+ },
+ "zuordnung_als_profil_speichern": {
+  "message": "Toewijzing opslaan als profiel"
+ },
+ "zuordnung_aus_x_uebernommen_du_kannst": {
+  "message": "Toewijzing uit ‘$P1$’ overgenomen. Je kunt deze verder aanvullen en wijzigen.",
+  "placeholders": {
+   "p1": {
+    "content": "$1"
+   }
+  }
+ },
+ "zuordnung_speichern": {
+  "message": "Toewijzing opslaan"
+ },
+ "zuordnung_uebernehmen": {
+  "message": "Toewijzing overnemen"
+ },
+ "zuordnungsverlauf_dieser_instanz_loeschen": {
+  "message": "Toewijzingsgeschiedenis van deze instantie verwijderen"
+ },
+ "zuordnungsverlauf_geloescht": {
+  "message": "Toewijzingsgeschiedenis verwijderd."
+ },
+ "zuordnungsvorschlaege": {
+  "message": "Toewijzingssuggesties"
+ },
+ "zurueck_zur_naechsten_pdf": {
+  "message": "Terug naar de volgende pdf"
+ },
+ "zwischenablage_nicht_verfuegbar": {
+  "message": "Klembord niet beschikbaar."
+ }
+}

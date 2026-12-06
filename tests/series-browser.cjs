@@ -1,4 +1,5 @@
 // Real Firefox composer; Paperless/file APIs are fixtures. No live upload.
+const { i18nInit } = require('./i18n-mock.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -18,6 +19,7 @@ const { firefox } = require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MOD
       remembered.assignment = structuredClone({ tags, correspondent, document_type, storage_path, custom_fields, created, complete_tagging });
       return 'job-' + accepted.length;
     });
+    await context.addInitScript(i18nInit());
     await context.addInitScript(({ version }) => {
       let sequence = 0;
       const base = 'https://archive.test/';
@@ -34,7 +36,7 @@ const { firefox } = require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MOD
           custom_fields: [{ id: 10, name: 'Aktenzeichen', data_type: 'string' }, { id: 11, name: 'Betrag', data_type: 'monetary' }, { id: 12, name: 'Erledigt', data_type: 'boolean' }], warnings: [] }),
         beginBatch: async () => 'batch', sealBatch: async () => {}, start: async (_, metadata) => window.seriesStart(metadata)
       };
-      window.browser = { runtime: { getManifest: () => ({ version }), getBackgroundPage: async () => ({ Paperless: P }) },
+      window.browser = {i18n:window.__i18n, runtime: { getManifest: () => ({ version }), getBackgroundPage: async () => ({ Paperless: P }) },
         storage: { session: { get: async () => ({}), set: async () => {} } } };
     }, { version: require('../extension/manifest.json').version });
     const url = pathToFileURL(path.resolve(__dirname, '../extension/app.html')).href + '?compact=1&intent=fixture';

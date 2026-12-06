@@ -101,7 +101,7 @@ class DuplicatePreview {
     img.alt = '';
     img.hidden = true;
     status.className = 'duplicate-thumb-status';
-    status.textContent = 'Vorschau wird geladen …';
+    status.textContent = tr('vorschau_wird_geladen');
     box.append(img, status);
     link.append(box);
     this.pages.attach(link, box, img, id, base);
@@ -125,7 +125,7 @@ class DuplicatePreview {
         img.hidden = true;
         status.hidden = false;
         status.textContent =
-          'Vorschau erst mit verbundener Paperless-Sitzung verfügbar.';
+          tr('vorschau_erst_mit_verbundener_paperless_sitzung');
         return;
       }
       const generation = this.generation,
@@ -148,7 +148,7 @@ class DuplicatePreview {
         if (this.cache.get(key) === item) this.cache.delete(key);
         img.hidden = true;
         status.hidden = false;
-        status.textContent = 'Vorschau nicht verfügbar.';
+        status.textContent = tr('vorschau_nicht_verfuegbar');
         return;
       }
       img.onload = () => {
@@ -160,7 +160,7 @@ class DuplicatePreview {
       img.onerror = () => {
         img.hidden = true;
         status.hidden = false;
-        status.textContent = 'Vorschau nicht verfügbar.';
+        status.textContent = tr('vorschau_nicht_verfuegbar');
       };
       if (img.src !== url) img.src = url;
       else if (img.complete && img.naturalWidth) {
@@ -170,7 +170,7 @@ class DuplicatePreview {
     };
     const start = () => {
       void load().catch(() => {
-        status.textContent = 'Vorschau nicht verfügbar.';
+        status.textContent = tr('vorschau_nicht_verfuegbar');
       });
     };
     link.addEventListener('mouseenter', start);

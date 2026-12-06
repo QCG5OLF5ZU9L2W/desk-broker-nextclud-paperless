@@ -76,7 +76,7 @@
   function thumbnail(j, top) {
     const link = node('div', '', 'job-thumbnail'),
       img = node('img');
-    img.alt = 'PDF-Vorschau: ' + j.name;
+    img.alt = tr('pdf_vorschau_x', j.name);
     img.width = 120;
     img.height = 160;
     link.hidden = true;
@@ -113,7 +113,7 @@
           return item.url;
         })
         .catch((e) => {
-          item.error = e.message || 'Bildabruf fehlgeschlagen.';
+          item.error = e.message || tr('bildabruf_fehlgeschlagen');
           return null;
         });
     }
@@ -124,7 +124,7 @@
         if (error) {
           const hint = node(
             'p',
-            'PDF-Vorschau nicht verfügbar: ' + error,
+            tr('pdf_vorschau_nicht_verfuegbar') + error,
             'muted small thumbnail-error'
           );
           top.append(hint);
@@ -136,7 +136,7 @@
           link.hidden = false;
           top.classList.add('has-thumbnail');
           link.tabIndex = 0;
-          link.setAttribute('aria-label', 'PDF-Vorschau vergrößern: ' + j.name);
+          link.setAttribute('aria-label', tr('pdf_vorschau_vergroessern') + j.name);
           large.src = url;
         }
       };
@@ -146,7 +146,7 @@
         top.append(
           node(
             'p',
-            'PDF-Vorschau konnte nicht angezeigt werden.',
+            tr('pdf_vorschau_konnte_nicht_angezeigt_werden'),
             'muted small thumbnail-error'
           )
         );
@@ -164,8 +164,8 @@
           : 'light'
         : state.config.theme;
     $('session').textContent = state.unlocked
-      ? 'Sitzung verbunden · Token nur im Speicher'
-      : 'Sitzung gesperrt';
+      ? tr('sitzung_verbunden_token_nur_im_speicher')
+      : tr('sitzung_gesperrt_2');
     $('lock-session').disabled = !state.unlocked || state.busy;
     const context = JSON.stringify([
       state.unlocked,
@@ -186,7 +186,7 @@
       }
 
     $('job-summary').textContent =
-      `${list.filter((j) => j.busy).length} laufend · ${list.filter((j) => j.state === 'success').length} archiviert · ${list.filter((j) => ['duplicate', 'check_failed', 'duplicate_rejected', 'pending', 'uncertain', 'failed'].includes(j.state) || j.deckWarning || j.cleanupWarning || j.shareWarning || j.inboxWarning).length} mit Rückmeldung`;
+      tr('x_laufend_x_archiviert_x_mit', list.filter((j) => j.busy).length, list.filter((j) => j.state === 'success').length, list.filter((j) => ['duplicate', 'check_failed', 'duplicate_rejected', 'pending', 'uncertain', 'failed'].includes(j.state) || j.deckWarning || j.cleanupWarning || j.shareWarning || j.inboxWarning).length);
     if (next === signature) return;
     signature = next;
     $('popup-jobs').replaceChildren();
@@ -194,27 +194,27 @@
       $('popup-jobs').append(
         node(
           'p',
-          'Noch keine Aufträge. Rechtsklick auf eine PDF oder einen PDF-Link → An Paperless senden.',
+          tr('noch_keine_auftraege_rechtsklick_auf_eine'),
           'empty'
         )
       );
     const labels = {
-      tagging: 'Posteingangs-Tags werden entfernt',
-      sharing: 'Freigabelink wird erzeugt',
-      checking: 'Dublettenprüfung',
-      uploading: 'Wird gesendet',
-      processing: 'In Verarbeitung',
-      confirming: 'Wird bestätigt',
-      deck: 'Deck-Karten werden angelegt',
-      cleanup: 'Original wird gelöscht',
-      success: 'Archiviert',
-      failed: 'Fehlgeschlagen',
-      pending: 'Status offen',
-      uncertain: 'Ergebnis unklar',
-      duplicate: 'Entscheidung erforderlich',
-      duplicate_rejected: 'Duplikat abgelehnt',
-      check_failed: 'Prüfung fehlgeschlagen',
-      cancelled: 'Abgebrochen'
+      tagging: tr('posteingangs_tags_werden_entfernt'),
+      sharing: tr('freigabelink_wird_erzeugt'),
+      checking: tr('dublettenpruefung'),
+      uploading: tr('wird_gesendet'),
+      processing: tr('in_verarbeitung'),
+      confirming: tr('wird_bestaetigt'),
+      deck: tr('deck_karten_werden_angelegt'),
+      cleanup: tr('original_wird_geloescht'),
+      success: tr('archiviert'),
+      failed: tr('fehlgeschlagen'),
+      pending: tr('status_offen'),
+      uncertain: tr('ergebnis_unklar'),
+      duplicate: tr('entscheidung_erforderlich'),
+      duplicate_rejected: tr('duplikat_abgelehnt'),
+      check_failed: tr('pruefung_fehlgeschlagen'),
+      cancelled: tr('abgebrochen')
     };
     for (const j of list) {
       const card = node('article', '', 'card job ' + j.state),
@@ -231,33 +231,33 @@
         node(
           'span',
           j.inboxWarning
-            ? 'Archiviert · Zuordnung offen'
+            ? tr('archiviert_zuordnung_offen')
             : j.shareWarning
-              ? 'Archiviert · Freigabe offen'
+              ? tr('archiviert_freigabe_offen')
               : j.deckWarning
-                ? 'Archiviert · Deck offen'
+                ? tr('archiviert_deck_offen')
                 : j.cleanupWarning
-                  ? 'Archiviert · Original erhalten'
+                  ? tr('archiviert_original_erhalten')
                   : j.linkCopied
-                    ? 'Archiviert · Link kopiert'
-                    : labels[j.state] || 'Wartet',
+                    ? tr('archiviert_link_kopiert')
+                    : labels[j.state] || tr('wartet'),
           'badge'
         )
       );
       card.append(top);
       if (j.busy) {
         const progress = document.createElement('progress');
-        progress.setAttribute('aria-label', labels[j.state] || 'Auftrag läuft');
+        progress.setAttribute('aria-label', labels[j.state] || tr('auftrag_laeuft'));
         card.append(progress);
       }
-      card.append(node('p', j.message || 'Auftrag gestartet.'));
+      card.append(node('p', j.message || tr('auftrag_gestartet')));
       if (j.linkCopied)
         card.append(
           node(
             'p',
             j.shareURL
-              ? 'Öffentlicher Link automatisch kopiert · mit Strg+V einfügen.'
-              : 'Paperless-Link automatisch kopiert · mit Strg+V einfügen.',
+              ? tr('oeffentlicher_link_automatisch_kopiert_mit_strg')
+              : tr('paperless_link_automatisch_kopiert_mit_strg'),
             'muted small'
           )
         );
@@ -265,26 +265,26 @@
         card.append(node('p', j.linkCopyError, 'muted small'));
       const actions = node('div', '', 'job-actions');
       if (j.documentURL) {
-        const a = node('a', 'In Paperless öffnen');
+        const a = node('a', tr('in_paperless_oeffnen'));
         a.href = j.documentURL;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         actions.append(
           a,
-          button('Link kopieren', async () => {
+          button(tr('link_kopieren'), async () => {
             await P.copyJobLink(j.id);
             await render();
           })
         );
       }
       if (j.shareURL) {
-        const a = node('a', 'Öffentliches Dokument öffnen');
+        const a = node('a', tr('oeffentliches_dokument_oeffnen'));
         a.href = j.shareURL;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         actions.append(
           a,
-          button('Öffentlichen Link kopieren', () => P.copyShareLink(j.id))
+          button(tr('oeffentlichen_link_kopieren'), () => P.copyShareLink(j.id))
         );
       }
       if (
@@ -299,15 +299,15 @@
         panel.append(
           node(
             'span',
-            busy ? 'Link wird erzeugt …' : 'Öffentlicher Link:',
+            busy ? tr('link_wird_erzeugt') : tr('oeffentlicher_link'),
             'popup-share-label'
           )
         );
         const controls = [];
         for (const [days, label] of [
-          [7, '7 Tage'],
-          [30, '30 Tage'],
-          [0, 'Unbefristet']
+          [7, tr('n_tage_title', 7)],
+          [30, tr('n_tage_title', 30)],
+          [0, tr('unbefristet')]
         ]) {
           const create = button(label, async () => {
             if (create.disabled || pendingShares.has(j.id)) return;
@@ -327,10 +327,10 @@
           create.type = 'button';
           create.className = 'quiet share-shortcut';
           create.disabled = busy || !state.unlocked;
-          create.title = `Öffentlichen Link (${label}) erzeugen und kopieren. Ohne Anmeldung zugänglich.`;
+          create.title = tr('oeffentlichen_link_x_erzeugen_und_kopieren', label);
           create.setAttribute(
             'aria-label',
-            `Öffentlichen Link für ${label} erzeugen und kopieren`
+            tr('oeffentlichen_link_fuer_x_erzeugen_und', label)
           );
           controls.push(create);
           choices.append(create);
@@ -340,7 +340,7 @@
           panel.append(
             node(
               'p',
-              'Zum Erzeugen zuerst die Sitzung in den Einstellungen entsperren.',
+              tr('zum_erzeugen_zuerst_die_sitzung_in'),
               'muted small'
             )
           );
@@ -352,7 +352,7 @@
         card.append(node('p', j.inboxWarning, 'error'));
         if (!j.busy)
           actions.append(
-            button('Posteingangs-Tags erneut entfernen', () =>
+            button(tr('posteingangs_tags_erneut_entfernen'), () =>
               P.retryInbox(j.id)
             )
           );
@@ -360,7 +360,7 @@
       if (j.shareWarning) card.append(node('p', j.shareWarning, 'error'));
       if (!j.busy && j.taskId && ['pending', 'uncertain'].includes(j.state))
         actions.append(
-          button('Status prüfen', async () => {
+          button(tr('status_pruefen'), async () => {
             await P.retryStatus(j.id);
             await render();
           })
@@ -383,16 +383,16 @@
           matches,
           node(
             'p',
-            'Ja sendet die unveränderte PDF. Paperless muss Duplikate erlauben.',
+            tr('ja_sendet_die_unveraenderte_pdf_paperless'),
             'muted small'
           )
         );
-        const no = button('Nein, nicht übernehmen', async () => {
+        const no = button(tr('nein_nicht_uebernehmen'), async () => {
           await P.decideDuplicate(j.id, false);
           await render();
         });
         no.className = 'secondary';
-        const yes = button('Ja, trotzdem übernehmen', async () => {
+        const yes = button(tr('ja_trotzdem_uebernehmen'), async () => {
           await P.decideDuplicate(j.id, true);
           await render();
         });
@@ -401,26 +401,26 @@
       }
       if (j.state === 'check_failed' && !j.busy)
         actions.append(
-          button('Prüfung wiederholen', async () => {
+          button(tr('pruefung_wiederholen'), async () => {
             await P.retryCheck(j.id);
             await render();
           })
         );
       for (const item of j.deckLinks || []) {
-        const a = node('a', 'Deck: ' + item.name);
+        const a = node('a', tr('deck') + item.name);
         a.href = item.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         actions.append(a);
       }
       if (j.deckWarning && !j.busy) {
-        actions.append(button('Deck erneut prüfen', () => P.retryDeck(j.id)));
+        actions.append(button(tr('deck_erneut_pruefen'), () => P.retryDeck(j.id)));
         if (j.deckUncertain)
           actions.append(
-            button('Kartenanlage erneut zulassen', async () => {
+            button(tr('kartenanlage_erneut_zulassen'), async () => {
               if (
                 window.confirm(
-                  'Die letzte Kartenanlage ist unklar. Bitte zuerst in Deck prüfen. Wenn weiterhin keine passende Karte gefunden wird, erneut anlegen? Es könnte eine zweite Karte entstehen.'
+                  tr('die_letzte_kartenanlage_ist_unklar_bitte')
                 )
               )
                 await P.retryDeck(j.id, true);
@@ -429,14 +429,14 @@
       }
       if (j.state === 'success' && j.unread)
         actions.append(
-          button('Als gelesen markieren', async () => {
+          button(tr('als_gelesen_markieren'), async () => {
             await P.acknowledgeJob(j.id);
             await render();
           })
         );
       if (!j.busy && !j.manualShareBusy)
         actions.append(
-          button('Entfernen', async () => {
+          button(tr('entfernen'), async () => {
             await P.discardJob(j.id);
             await render();
           })
@@ -453,5 +453,5 @@
   });
 })().catch(() => {
   document.getElementById('error').textContent =
-    'Hintergrundseite nicht verfügbar. Erweiterung neu laden.';
+    tr('hintergrundseite_nicht_verfuegbar_erweiterung_ne');
 });

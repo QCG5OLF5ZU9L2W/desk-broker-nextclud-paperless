@@ -1,6 +1,6 @@
 # Datenschutzerklärung – Paperless Send
 
-Stand: Dezember 2026, gültig ab Version 2.4.13
+Stand: Dezember 2026, gültig ab Version 2.4.13 (unverändert in 2.5.0)
 
 Paperless Send ist eine Firefox-Erweiterung, die PDF-Dokumente an eine vom
 Nutzer selbst betriebene oder gewählte Paperless-ngx-Instanz überträgt. Der

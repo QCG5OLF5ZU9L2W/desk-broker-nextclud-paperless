@@ -1,3 +1,4 @@
+const {i18n} = require('./i18n-mock.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
@@ -42,12 +43,12 @@ async function ui({metadata,source,download,intent={url:'https://mail.test/attac
     removeSource:async id=>calls.push(['release',id]),openPage:async()=>{}};
   const location=new URL('moz-extension://test/app.html?compact=1&intent=ticket');
   const ctx={URL,document:{getElementById:id=>nodes.get(id),createElement:tag=>{const e=new Element();if(tag==='textarea'||tag==='select'){e.tagName=tag.toUpperCase();Object.defineProperty(e,'type',{get:()=>tag==='select'?'select-one':'textarea',configurable:true});}return e;},querySelector:()=>new Element(),querySelectorAll:()=>[],body:new Element(),documentElement:new Element()},
-    browser:{runtime:{getManifest:()=>JSON.parse(readFileSync(__dirname+'/../extension/manifest.json','utf8')),getBackgroundPage:async()=>({Paperless:P})},storage:{session:{get:async()=>({}),set:async value=>calls.push(['session-set',value])}}},
+    browser:{i18n:i18n(),runtime:{getManifest:()=>JSON.parse(readFileSync(__dirname+'/../extension/manifest.json','utf8')),getBackgroundPage:async()=>({Paperless:P})},storage:{session:{get:async()=>({}),set:async value=>calls.push(['session-set',value])}}},
     location,history:{replaceState:(_,__,url)=>{location.href=new URL(url,location).href;}},
     matchMedia:()=>({matches:false,addEventListener(){}}),Option:class extends Element {constructor(text,value){super();this.textContent=text;this.value=value;}},
     setInterval:()=>1,setTimeout,clearTimeout,clearInterval(){},console};
   ctx.window={addEventListener:(event,fn)=>{windowEvents[event]=fn;},close(){calls.push('window-close');}};
-  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname + '/../extension/pdf-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/duplicate-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/keyboard.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/custom-fields.js','utf8'),ctx);const startup=vm.runInContext(appCode,ctx);
+  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname + '/../extension/i18n.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/pdf-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/duplicate-preview.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/keyboard.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/custom-fields.js','utf8'),ctx);const startup=vm.runInContext(appCode,ctx);
   await tick();return {nodes,calls,startup,P,windowEvents,document:ctx.document};
 }
 test('incoming PDF is adopted while the metadata API is still waiting',async()=>{

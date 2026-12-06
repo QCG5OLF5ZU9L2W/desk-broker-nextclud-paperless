@@ -1,4 +1,5 @@
 // Real Firefox test of duplicate-name previews in the actual composer.
+const { i18nInit } = require('./i18n-mock.cjs');
 const assert=require('node:assert/strict'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 const {firefox}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'):'playwright');
@@ -7,6 +8,7 @@ const {firefox}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join
  try{
   const page=await browser.newPage({viewport:{width:680,height:850}});page.setDefaultTimeout(10000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(i18nInit());
   await page.addInitScript(({version})=>{
    window.previewReads=[];window.assignmentReads=[];window.unlocked=true;window.revision=0;window.delay42=false;
    const base='https://archive.test/';
@@ -25,7 +27,7 @@ const {firefox}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join
       return new Promise(r=>canvas.toBlob(r,'image/png'));
     }
    };
-   window.browser={runtime:{getManifest:()=>({version}),getBackgroundPage:async()=>({Paperless:P})},storage:{session:{get:async()=>({}),set:async()=>{}}}};
+   window.browser={i18n:window.__i18n,runtime:{getManifest:()=>({version}),getBackgroundPage:async()=>({Paperless:P})},storage:{session:{get:async()=>({}),set:async()=>{}}}};
   },{version:require('../extension/manifest.json').version});
   await page.goto(pathToFileURL(path.resolve(__dirname,'../extension/app.html')).href+'?compact=1&intent=test');
   const links=page.locator('#files .duplicate-preview-trigger');await links.nth(1).waitFor({state:'visible'});
