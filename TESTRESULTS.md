@@ -1,3 +1,13 @@
+# Version 2.4.13 – Langtext-Felder, AMO-Listung
+
+- **146 Node-Tests bestanden**, 0 fehlgeschlagen (`validation/node-tests-2.4.13.txt`).
+  Neuer Regressionstest: alle zehn Paperless-Feldtypen werden gerendert; `type` ist bei
+  `<textarea>`/`<select>` wie in Firefox schreibgeschützt. Der Test schlägt mit dem Code
+  von 2.4.12 fehl („setting getter-only property“) und besteht mit 2.4.13.
+- Manifest: `gecko_android.strict_min_version` 142.0, `homepage_url`.
+- Mozilla addons-linter für 2.4.13 noch nicht ausgeführt (vor dem Einreichen prüfen;
+  der Developer Hub validiert beim Hochladen ohnehin).
+
 # Version 2.4.12 – Übernahme der letzten Serienzuordnung
 
 - **145 Node-Tests bestanden**, 0 fehlgeschlagen. Neue Fälle: vollständige und
