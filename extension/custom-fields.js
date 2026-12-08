@@ -3,7 +3,7 @@
   function dateOnly(value) {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
     if (!match || Number(match[1]) < 1)
-      throw new Error('Bitte ein gültiges Datum ohne Uhrzeit eingeben.');
+      throw new Error(tr('bitte_ein_gueltiges_datum_ohne_uhrzeit'));
     const [year, month, day] = match.slice(1).map(Number),
       date = new Date(0);
     date.setUTCHours(0, 0, 0, 0);
@@ -13,7 +13,7 @@
       date.getUTCMonth() !== month - 1 ||
       date.getUTCDate() !== day
     )
-      throw new Error('Bitte ein gültiges Kalenderdatum eingeben.');
+      throw new Error(tr('bitte_ein_gueltiges_kalenderdatum_eingeben'));
     return date;
   }
   function documentDate(value) {
@@ -43,14 +43,14 @@
       hour = match[4] || '00';
       minute = match[5] || '00';
     } else
-      throw new Error('Dokumentdatum: z. B. 220826 oder 22.08.2026 eingeben.');
+      throw new Error(tr('dokumentdatum_z_b_220826_oder_22'));
     if (year.length === 2) year = '20' + year;
     day = day.padStart(2, '0');
     month = month.padStart(2, '0');
     hour = hour.padStart(2, '0');
     dateOnly(`${year}-${month}-${day}`);
     if (Number(hour) > 23 || Number(minute) > 59)
-      throw new Error('Dokumentdatum: ungültige Uhrzeit.');
+      throw new Error(tr('dokumentdatum_ungueltige_uhrzeit'));
     const local = new Date(0);
     local.setFullYear(Number(year), Number(month) - 1, Number(day));
     local.setHours(Number(hour), Number(minute), 0, 0);
@@ -59,7 +59,7 @@
       local.getMinutes() !== Number(minute)
     )
       throw new Error(
-        'Diese lokale Uhrzeit existiert wegen der Zeitumstellung nicht.'
+        tr('diese_lokale_uhrzeit_existiert_wegen_der')
       );
     return {
       display:
@@ -83,19 +83,19 @@
       date.setUTCDate(Math.min(day, last.getUTCDate()));
     } else if (period === '4w' || period === '6w')
       date.setUTCDate(date.getUTCDate() + (period === '4w' ? 28 : 42));
-    else throw new Error('Unbekannter Zeitraum.');
+    else throw new Error(tr('unbekannter_zeitraum'));
     if (date.getUTCFullYear() > 9999)
-      throw new Error('Das Datum liegt außerhalb des unterstützten Bereichs.');
+      throw new Error(tr('das_datum_liegt_ausserhalb_des_unterstuetzten'));
     return date.toISOString().slice(0, 10);
   }
   function cleanMap(raw) {
     if (raw === undefined) return {};
     if (!raw || typeof raw !== 'object' || Array.isArray(raw))
-      throw new Error('Ungültige benutzerdefinierte Felder.');
+      throw new Error(tr('ungueltige_benutzerdefinierte_felder'));
     const out = {};
     for (const [id, value] of Object.entries(raw)) {
       if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id)))
-        throw new Error('Ungültige Custom-Field-ID.');
+        throw new Error(tr('ungueltige_custom_field_id'));
       if (value === undefined || value === '') continue;
       if (
         value === null ||
@@ -110,7 +110,7 @@
       )
         out[id] = [...new Set(value)];
       else
-        throw new Error(`Ungültiger Wert für benutzerdefiniertes Feld ${id}.`);
+        throw new Error(tr('ungueltiger_wert_fuer_benutzerdefiniertes_feld_x', id));
     }
     return out;
   }
@@ -125,14 +125,14 @@
       case 'boolean':
         if (value === true || value === 'true') return true;
         if (value === false || value === 'false') return false;
-        throw new Error('Bitte Ja oder Nein auswählen.');
+        throw new Error(tr('bitte_ja_oder_nein_auswaehlen'));
       case 'integer': {
         if (!/^-?\d+$/.test(text))
-          throw new Error('Bitte eine ganze Zahl eingeben.');
+          throw new Error(tr('bitte_eine_ganze_zahl_eingeben'));
         const n = Number(text);
         if (!Number.isInteger(n) || n < -2147483648 || n > 2147483647)
           throw new Error(
-            'Die ganze Zahl liegt außerhalb des unterstützten Bereichs.'
+            tr('die_ganze_zahl_liegt_ausserhalb_des')
           );
         return n;
       }
@@ -142,7 +142,7 @@
           !/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) ||
           !Number.isFinite(Number(raw))
         )
-          throw new Error('Bitte eine gültige Zahl eingeben.');
+          throw new Error(tr('bitte_eine_gueltige_zahl_eingeben'));
         return Number(raw);
       }
       case 'monetary': {
@@ -151,7 +151,7 @@
         );
         if (!match)
           throw new Error(
-            'Bitte einen Betrag eingeben, z. B. 1489 für 14.89 oder EUR14,89.'
+            tr('bitte_einen_betrag_eingeben_z_b')
           );
         let whole = match[3],
           fraction = match[4];
@@ -171,7 +171,7 @@
             (option) => String(option.id) === text
           )
         )
-          throw new Error('Bitte eine verfügbare Option auswählen.');
+          throw new Error(tr('bitte_eine_verfuegbare_option_auswaehlen'));
         return text;
       case 'documentlink': {
         const values = Array.isArray(value)
@@ -183,25 +183,25 @@
               /^[1-9]\d*$/.test(String(n)) && Number.isSafeInteger(Number(n))
           )
         )
-          throw new Error('Bitte Dokument-IDs durch Komma trennen.');
+          throw new Error(tr('bitte_dokument_ids_durch_komma_trennen'));
         return [...new Set(values.map(Number))];
       }
       case 'url': {
         const url = new URL(text);
         if (!['http:', 'https:', 'ftp:', 'ftps:'].includes(url.protocol))
-          throw new Error('Bitte eine vollständige Webadresse eingeben.');
+          throw new Error(tr('bitte_eine_vollstaendige_webadresse_eingeben'));
         return text;
       }
       case 'string':
         if (String(value).length > 128)
-          throw new Error('Höchstens 128 Zeichen erlaubt.');
+          throw new Error(tr('hoechstens_128_zeichen_erlaubt'));
         return String(value);
       case 'longtext':
         if (String(value).length > 20000)
-          throw new Error('Höchstens 20000 Zeichen erlaubt.');
+          throw new Error(tr('hoechstens_20000_zeichen_erlaubt'));
         return String(value);
       default:
-        throw new Error('Dieser Feldtyp wird noch nicht unterstützt.');
+        throw new Error(tr('dieser_feldtyp_wird_noch_nicht_unterstuetzt'));
     }
   }
   function validate(values, definitions) {
@@ -211,7 +211,7 @@
       const field = definitions.find((f) => String(f.id) === id);
       if (!field)
         throw new Error(
-          `Benutzerdefiniertes Feld ${id} ist nicht mehr verfügbar. Bitte die Felder aktualisieren.`
+          tr('benutzerdefiniertes_feld_x_ist_nicht_mehr', id)
         );
       try {
         const result = normalize(field, value);
@@ -298,8 +298,8 @@
         list = make('div', '', 'tag-list');
       search.setAttribute('data-tab-stop', '');
       search.type = 'search';
-      search.placeholder = 'Felder suchen und hinzufügen …';
-      search.setAttribute('aria-label', 'Benutzerdefinierte Felder suchen');
+      search.placeholder = tr('felder_suchen_und_hinzufuegen');
+      search.setAttribute('aria-label', tr('benutzerdefinierte_felder_suchen'));
       list.id = 'custom-field-options';
       const cursor = new SearchList.Cursor();
       let available = [];
@@ -352,7 +352,7 @@
         }
         SearchList.paint(search, list, cursor.index);
         if (!list.children.length)
-          list.append(make('p', 'Keine passenden Felder.', 'empty'));
+          list.append(make('p', tr('keine_passenden_felder'), 'empty'));
       };
       search.addEventListener('input', render);
       search.addEventListener('keydown', (event) =>
@@ -390,11 +390,11 @@
           const options =
             type === 'boolean'
               ? [
-                  { id: 'true', label: 'Ja' },
-                  { id: 'false', label: 'Nein' }
+                  { id: 'true', label: tr('ja') },
+                  { id: 'false', label: tr('nein') }
                 ]
               : field.extra_data?.select_options || [];
-          input.append(new Option('Keine Vorgabe', ''));
+          input.append(new Option(tr('keine_vorgabe'), ''));
           for (const option of options)
             input.append(new Option(option.label, String(option.id)));
         } else {
@@ -416,7 +416,7 @@
           if (type === 'monetary') {
             input.placeholder = '1489 → 14.89';
             input.title =
-              'Ohne Dezimaltrennzeichen: Centbetrag, z. B. 1489 → 14.89. Währung optional, z. B. EUR1489.';
+              tr('ohne_dezimaltrennzeichen_centbetrag_z_b_1489');
             input.addEventListener('change', () => {
               if (!input.value.trim()) return;
               try {
@@ -427,7 +427,7 @@
             });
           }
           if (type === 'documentlink')
-            input.placeholder = 'Dokument-IDs, z. B. 12, 34';
+            input.placeholder = tr('dokument_ids_beispiel');
         }
         const old = prior.get(String(field.id));
         input.value = old?.field.data_type === type ? old.input.value : '';
@@ -436,10 +436,10 @@
         if (type === 'date') {
           const actions = make('div', '', 'date-shortcuts');
           for (const [text, period] of [
-            ['+4 Wochen', '4w'],
-            ['+1 Monat', 'month'],
-            ['+6 Wochen', '6w'],
-            ['Leeren', '']
+            [tr('plus_4_wochen'), '4w'],
+            [tr('plus_1_monat'), 'month'],
+            [tr('plus_6_wochen'), '6w'],
+            [tr('leeren'), '']
           ]) {
             const button = make('button', text, 'secondary');
             button.type = 'button';
@@ -457,7 +457,7 @@
             actions,
             make(
               'p',
-              'Ab eingetragenem Datum, sonst ab heute. Ohne Uhrzeit.',
+              tr('ab_eingetragenem_datum_sonst_ab_heute'),
               'muted small'
             )
           );
@@ -467,10 +467,10 @@
           deck.checked = old?.deck?.checked || false;
           deck.disabled = !this.deckEnabled;
           deck.title =
-            'Nextcloud in den Einstellungen verbinden und Deck-Board mit Liste speichern';
+            tr('nextcloud_in_den_einstellungen_verbinden_und');
           deckLabel.append(
             deck,
-            make('span', 'Deck-Karte mit diesem Fälligkeitsdatum anlegen')
+            make('span', tr('deck_karte_mit_diesem_faelligkeitsdatum_anlegen'))
           );
           row.append(deckLabel);
           entry.deck = deck;
@@ -487,7 +487,7 @@
         const entry = this.entries.get(id);
         if (!entry)
           throw new Error(
-            `Benutzerdefiniertes Feld ${id} ist nicht verfügbar.`
+            tr('benutzerdefiniertes_feld_x_ist_nicht_verfuegbar', id)
           );
         // Stored monetary values are amounts, whereas newly typed digits mean cents.
         let input = value;
@@ -529,7 +529,7 @@
         .map(([id, entry]) => {
           if (!entry.input.value)
             throw new Error(
-              `${entry.field.name}: Für die Deck-Karte ein Datum eingeben.`
+              tr('x_fuer_die_deck_karte_ein', entry.field.name)
             );
           return Number(id);
         });

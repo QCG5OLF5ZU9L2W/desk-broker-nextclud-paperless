@@ -79,7 +79,7 @@ class PdfPreview {
     binding.wanted = 1;
     delete binding.box.dataset.page;
     delete binding.box.dataset.pages;
-    binding.footer.textContent = 'Seite 1 · PDF wird beim Verweilen geladen …';
+    binding.footer.textContent = tr('seite_1_pdf_wird_beim_verweilen');
   }
   dispose(entry) {
     entry.disposed = true;
@@ -129,7 +129,7 @@ class PdfPreview {
     frame.setAttribute('sandbox', 'allow-scripts');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     footer.className = 'pdf-page-footer';
-    footer.textContent = 'Seite 1 · PDF wird beim Verweilen geladen …';
+    footer.textContent = tr('seite_1_pdf_wird_beim_verweilen');
     body.append(placeholder);
     box.append(body, footer);
     const binding = {
@@ -177,11 +177,11 @@ class PdfPreview {
         !state.unlocked ||
         (binding.base && state.config.base !== binding.base)
       )
-        throw new Error('Sitzung gesperrt.');
+        throw new Error(tr('sitzung_gesperrt'));
       // Do not turn a hover into a download when the user disabled the viewer.
       if (!navigator.pdfViewerEnabled) {
         binding.footer.textContent =
-          'Weitere Seiten: PDF-Anzeige in Firefox aktivieren.';
+          tr('weitere_seiten_pdf_anzeige_in_firefox');
         return;
       }
       generation = this.generation;
@@ -197,7 +197,7 @@ class PdfPreview {
             this.P.documentPageCount(binding.id, base).catch(() => null)
           ]);
           if (!blob || entry.disposed || generation !== this.generation)
-            throw new Error('PDF nicht verfügbar.');
+            throw new Error(tr('pdf_nicht_verfuegbar'));
           entry.pages = Number.isSafeInteger(count) && count > 0 ? count : null;
           entry.url = URL.createObjectURL(blob);
         })();
@@ -215,14 +215,14 @@ class PdfPreview {
         this.cache.set(key, entry);
       }
       binding.entry = entry;
-      binding.footer.textContent = 'PDF wird geladen …';
+      binding.footer.textContent = tr('pdf_wird_geladen');
       await entry.promise;
       if (generation !== this.generation || this.current() !== binding) return;
       this.render(binding);
     } catch (error) {
       if (generation === this.generation && binding.trigger.isConnected)
         binding.footer.textContent =
-          'Weitere Seiten nicht verfügbar · erneut darüberfahren';
+          tr('weitere_seiten_nicht_verfuegbar_erneut_darueberf');
     }
   }
   turn(binding, delta) {
@@ -267,7 +267,7 @@ class PdfPreview {
       binding.loadTimer = setTimeout(() => {
         if (!binding.ready && binding.entry === entry)
           binding.footer.textContent =
-            'Weitere Seiten: PDFs in Firefox mit „In Firefox öffnen“ anzeigen.';
+            tr('weitere_seiten_pdfs_in_firefox_mit');
       }, 8000);
     } else if (binding.frame.getAttribute('src') !== url) {
       binding.frame.setAttribute('src', url);
@@ -277,11 +277,11 @@ class PdfPreview {
     binding.box.dataset.page = String(binding.wanted);
     if (entry.pages) binding.box.dataset.pages = String(entry.pages);
     if (!binding.ready) {
-      binding.footer.textContent = 'PDF wird geladen …';
+      binding.footer.textContent = tr('pdf_wird_geladen');
       return;
     }
     binding.footer.textContent = entry.pages
-      ? `Seite ${binding.wanted} von ${entry.pages} · Mausrad / ← →`
-      : 'Mausrad / ← → · Seitenzahl in der PDF-Anzeige';
+      ? tr('seite_x_von_x_mausrad', binding.wanted, entry.pages)
+      : tr('mausrad_seitenzahl_in_der_pdf_anzeige');
   }
 }

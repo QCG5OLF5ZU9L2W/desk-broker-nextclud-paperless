@@ -250,18 +250,21 @@
   on('clear-title-history', async () => {
     await P.clearTitleHistory();
     await loadTitleSuggestions();
-    notice('Titelverlauf dieser Paperless-Instanz gelöscht.');
+    notice(tr('titelverlauf_dieser_paperless_instanz_geloescht'));
   });
+  function shareDuration(days) {
+    return Number(days) ? tr('n_tage', days) : tr('unbefristet_lc');
+  }
   function profileOptionsText(p) {
     const sharing = p?.share
-      ? `Öffentlicher Link: ${p.share.days ? p.share.days + ' Tage' : 'unbefristet'}${p.share.archive ? ' · Archivversion' : ''}`
-      : 'Kein öffentlicher Link';
+      ? tr('oeffentlicher_link_x_x', shareDuration(p.share.days), p.share.archive ? tr('archivversion_suffix') : '')
+      : tr('kein_oeffentlicher_link');
     return (
       sharing +
       ' · ' +
       (p?.complete_tagging
-        ? 'Posteingangs-Tags entfernen'
-        : 'Posteingangs-Tags beibehalten')
+        ? tr('posteingangs_tags_entfernen')
+        : tr('posteingangs_tags_beibehalten'))
     );
   }
   let keyboardDraft = { ...Shortcuts.defaults };
@@ -277,7 +280,7 @@
       name.htmlFor = input.id;
       input.readOnly = true;
       input.value = keyboardDraft[action];
-      input.placeholder = 'Deaktiviert';
+      input.placeholder = tr('deaktiviert');
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Tab' || e.key === 'Escape') return;
         e.preventDefault();
@@ -295,7 +298,7 @@
       row.append(
         name,
         input,
-        button('Aus', () => {
+        button(tr('aus'), () => {
           input.value = '';
           keyboardDraft[action] = '';
           input.focus();
@@ -313,7 +316,7 @@
         fastTabs: $('fast-tabs').checked
       });
       renderKeyboardSettings();
-      notice('Tastenkürzel und Tab-Bereiche gespeichert.');
+      notice(tr('tastenkuerzel_und_tab_bereiche_gespeichert'));
     },
     'submit'
   );
@@ -386,37 +389,37 @@
       customEditor.setFields([]);
       customBase = state.config.base;
       $('custom-fields-status').textContent =
-        'Benutzerdefinierte Felder für das neue Ziel laden.';
+        tr('benutzerdefinierte_felder_fuer_das_neue_ziel');
     }
     renderDeckStatus();
     const priorProfile = $('profile').value;
     $('session-state').textContent = state.unlocked
-      ? 'Sitzung verbunden'
-      : 'Sitzung gesperrt';
+      ? tr('sitzung_verbunden')
+      : tr('sitzung_gesperrt_2');
     $('session-state').classList.toggle('connected', state.unlocked);
     $('connect').textContent = state.unlocked
-      ? 'Verbindung aktiv'
-      : 'Sitzung entsperren';
+      ? tr('verbindung_aktiv')
+      : tr('sitzung_entsperren');
     $('connect').disabled = state.unlocked;
     $('lock').disabled = !state.unlocked;
     $('helper-status').textContent = state.helperAllowed
-      ? 'Firefox-Berechtigung aktiviert. Helfer mit „Verbindung testen“ prüfen.'
-      : 'Dateihelfer ist optional. API-Uploads funktionieren auch ohne ihn.';
-    $('profile').replaceChildren(new Option('Individuelle Zuordnung', ''));
+      ? tr('firefox_berechtigung_aktiviert_helfer_mit_verbin')
+      : tr('dateihelfer_ist_optional_api_uploads_funktionier');
+    $('profile').replaceChildren(new Option(tr('individuelle_zuordnung'), ''));
     for (const p of state.config.profiles)
       $('profile').append(
-        new Option(p.name + (p.share ? ' · öffentlich' : ''), p.id)
+        new Option(p.name + (p.share ? tr('oeffentlich') : ''), p.id)
       );
     $('profile').value = priorProfile;
     $('target-server').textContent = state.config.base
-      ? 'Ziel: ' + state.config.base
-      : 'Noch keine Paperless-Adresse eingerichtet';
+      ? tr('ziel') + state.config.base
+      : tr('noch_keine_paperless_adresse_eingerichtet');
     $('profiles-list').replaceChildren();
     if (!state.config.profiles.length)
       $('profiles-list').append(
         textNode(
           'p',
-          'Noch keine Profile gespeichert. Auf der Upload-Seite Tags und weitere Angaben auswählen und als Profil speichern.',
+          tr('noch_keine_profile_gespeichert_auf_der'),
           'muted small'
         )
       );
@@ -425,9 +428,9 @@
       row.append(
         textNode(
           'span',
-          `${p.name} · ${p.tags.length} Tags · ${profileOptionsText(p)}`
+          `${p.name} · ${tr('n_tags', p.tags.length)} · ${profileOptionsText(p)}`
         ),
-        button('Entfernen', async () => {
+        button(tr('entfernen'), async () => {
           await P.removeProfile(p.id);
           state = await P.state();
           renderState();
@@ -448,16 +451,13 @@
     const parts = [
       name('document_type'),
       name('correspondent'),
-      selected.size + ' Tags'
+      tr('n_tags', selected.size)
     ];
     if ($('share-enabled').checked)
       parts.push(
-        'Öffentlich: ' +
-          (Number($('share-days').value)
-            ? $('share-days').value + ' Tage'
-            : 'unbefristet')
+        tr('oeffentlich_2') + shareDuration($('share-days').value)
       );
-    if ($('complete-tagging').checked) parts.push('Fertig zugeordnet');
+    if ($('complete-tagging').checked) parts.push(tr('fertig_zugeordnet'));
     $('assignment-summary').textContent = parts.filter(Boolean).join(' · ');
     $('update-profile').hidden = !state.config.profiles.some(
       (p) => p.id === $('profile').value
@@ -550,7 +550,7 @@
       (previous.tags || [])
         .filter((id) => {
           if (tags.some((tag) => Number(tag.id) === Number(id))) return true;
-          missing.push('Tag ' + id);
+          missing.push(tr('tag') + id);
           return false;
         })
         .map(Number)
@@ -590,7 +590,7 @@
     updateSend();
     if (missing.length)
       notice(
-        'Letzte Zuordnung teilweise übernommen. Nicht mehr verfügbar: ' +
+        tr('letzte_zuordnung_teilweise_uebernommen_nicht_meh') +
           missing.join(', '),
         true
       );
@@ -630,13 +630,13 @@
       const type =
         singleItems.document_type.find(
           (t) => Number(t.id) === choice.document_type
-        )?.name || 'Kein Dokumenttyp';
+        )?.name || tr('kein_dokumenttyp');
       const names = choice.tags
         .map((id) => tags.find((t) => Number(t.id) === id).name)
         .join(', ');
       $('assignment-suggestions').append(
         button(
-          `${type} · ${names || 'keine Tags'} übernehmen`,
+          tr('x_x_uebernehmen', type, names || tr('keine_tags')),
           () => {
             for (const id of choice.tags) selected.add(id);
             $('document_type').value = choice.document_type
@@ -656,7 +656,7 @@
     await P.clearAssignmentHistory();
     suggestionKey = '';
     await loadAssignmentSuggestions();
-    notice('Zuordnungsverlauf gelöscht.');
+    notice(tr('zuordnungsverlauf_geloescht'));
   });
   function openExisting(file, match) {
     existingChoice = { file, match, base: state.config.base };
@@ -695,14 +695,14 @@
         textNode(
           'span',
           result.copied
-            ? 'Vorhandenes Dokument · Link kopiert: '
-            : 'Vorhandenes Dokument · Link zum Kopieren: '
+            ? tr('vorhandenes_dokument_link_kopiert')
+            : tr('vorhandenes_dokument_link_zum_kopieren')
         ),
         link
       );
       $('existing-result').hidden = false;
       notice(
-        'Vorhandenes Dokument genutzt. Kein Upload; lokale Datei beibehalten.'
+        tr('vorhandenes_dokument_genutzt_kein_upload_lokale')
       );
     } finally {
       file.existingBusy = false;
@@ -759,22 +759,22 @@
     customEditor.setDeckEnabled(!!(target && state.nextcloudUnlocked));
     $('deck-hint').textContent = target
       ? state.nextcloudUnlocked
-        ? `Deck-Ziel: ${target.boardName} → ${target.stackName}. Gewünschte Datumsfelder einzeln aktivieren.`
-        : 'Nextcloud-Sitzung gesperrt. Zum Anlegen von Deck-Karten in den Einstellungen verbinden.'
-      : 'Optional: Nextcloud Deck in den Einstellungen verbinden, um Datumsfelder als Karten zu übernehmen.';
+        ? tr('deck_ziel_x_x_gewuenschte_datumsfelder', target.boardName, target.stackName)
+        : tr('nextcloud_sitzung_gesperrt_zum_anlegen_von')
+      : tr('optional_nextcloud_deck_in_den_einstellungen');
     $('cloud-status').textContent = target
-      ? `${state.nextcloudUnlocked ? 'Verbunden' : 'Sitzung gesperrt'} · Gespeichertes Ziel: ${target.boardName} → ${target.stackName}`
-      : 'Noch kein Deck-Ziel gespeichert.';
+      ? tr('x_gespeichertes_ziel_x_x', state.nextcloudUnlocked ? tr('verbunden') : tr('sitzung_gesperrt_2'), target.boardName, target.stackName)
+      : tr('noch_kein_deck_ziel_gespeichert');
   }
   async function loadDeckStacks() {
     const board = $('deck-board').value,
       revision = ++deckLoadRevision;
-    $('deck-stack').replaceChildren(new Option('Listen werden geladen …', ''));
+    $('deck-stack').replaceChildren(new Option(tr('listen_werden_geladen'), ''));
     $('cloud-save').disabled = true;
     if (!board) return;
     const stacks = await P.deckStacks(board);
     if (revision !== deckLoadRevision) return;
-    $('deck-stack').replaceChildren(new Option('Liste auswählen', ''));
+    $('deck-stack').replaceChildren(new Option(tr('liste_auswaehlen'), ''));
     for (const stack of stacks)
       $('deck-stack').append(new Option(stack.name, stack.id));
     const target = state.config.nextcloud;
@@ -787,7 +787,7 @@
     $('cloud-save').disabled = false;
     if (!stacks.length)
       notice(
-        'Dieses Board hat noch keine Liste. Bitte in Deck eine Liste anlegen.'
+        tr('dieses_board_hat_noch_keine_liste')
       );
   }
   on('cloud-connect', async () => {
@@ -800,7 +800,7 @@
         username: $('cloud-user').value,
         password
       });
-      $('deck-board').replaceChildren(new Option('Board auswählen', ''));
+      $('deck-board').replaceChildren(new Option(tr('board_auswaehlen'), ''));
       for (const board of boards)
         $('deck-board').append(new Option(board.name, board.id));
       const saved = state.config.nextcloud?.boardId;
@@ -811,7 +811,7 @@
       renderDeckStatus();
       await loadDeckStacks();
       notice(
-        'Nextcloud verbunden. Board und Liste auswählen und Deck-Ziel speichern.'
+        tr('nextcloud_verbunden_board_und_liste_auswaehlen')
       );
     } finally {
       $('cloud-password').value = '';
@@ -831,7 +831,7 @@
       });
       renderDeckStatus();
       notice(
-        'Deck-Ziel gespeichert. Gewünschte Datumsfelder beim Senden aktivieren.'
+        tr('deck_ziel_gespeichert_gewuenschte_datumsfelder_b')
       );
     },
     'submit'
@@ -840,7 +840,7 @@
     state = await P.lockNextcloud();
     $('cloud-password').value = '';
     renderDeckStatus();
-    notice('Nextcloud-App-Passwort aus der Sitzung entfernt.');
+    notice(tr('nextcloud_app_passwort_aus_der_sitzung'));
   });
   const tagCursor = new SearchList.Cursor();
   let tagMatches = [];
@@ -852,14 +852,14 @@
     for (const id of selected) {
       const t = byId.get(id),
         chip = button(
-          (t?.name || `Tag ${id}`) + ' ×',
+          (t?.name || tr('tag_x', id)) + ' ×',
           () => {
             selected.delete(id);
             renderTags();
           },
           'tag-chip'
         );
-      chip.title = 'Auswahl entfernen';
+      chip.title = tr('auswahl_entfernen');
       $('selected-tags').append(chip);
     }
     const sorted = [...tags].sort(
@@ -897,8 +897,8 @@
         textNode(
           'p',
           state.unlocked
-            ? 'Keine passenden Tags.'
-            : 'Sitzung entsperren, um Tags aus Paperless zu laden.',
+            ? tr('keine_passenden_tags')
+            : tr('sitzung_entsperren_um_tags_aus_paperless'),
           'empty'
         )
       );
@@ -955,7 +955,7 @@
     );
     if (!matches.length)
       $(key + '-list').append(
-        textNode('p', 'Keine passenden Einträge.', 'empty')
+        textNode('p', tr('keine_passenden_eintraege'), 'empty')
       );
     assignmentSummary();
     if (key === 'correspondent')
@@ -993,11 +993,8 @@
     $('share-1').hidden = !enabled || $('share-days').value !== '1';
     assignmentSummary();
     $('quick-share').textContent = enabled
-      ? 'Öffentlicher Link: ' +
-        (Number($('share-days').value)
-          ? $('share-days').value + ' Tage'
-          : 'unbefristet')
-      : 'Öffentlicher Link: aus';
+      ? tr('oeffentlicher_link_2') + shareDuration($('share-days').value)
+      : tr('oeffentlicher_link_aus');
   }
   on('complete-tagging', assignmentSummary, 'change');
   for (const key of ['off', '7', '30', '0', '1'])
@@ -1028,7 +1025,7 @@
         ['storage_path', 'storage_paths']
       ]) {
         const prev = $(field).value;
-        $(field).replaceChildren(new Option('Automatisch / keine Vorgabe', ''));
+        $(field).replaceChildren(new Option(tr('automatisch_keine_vorgabe'), ''));
         for (const item of data[key])
           $(field).append(new Option(item.name, item.id));
         $(field).value = prev;
@@ -1039,12 +1036,12 @@
       }
       if (data.custom_fields_error) {
         $('custom-fields-status').textContent =
-          'Benutzerdefinierte Felder konnten nicht geladen werden. Bitte Leserechte prüfen und aktualisieren. Vorhandene Eingaben bleiben erhalten.';
+          tr('benutzerdefinierte_felder_konnten_nicht_geladen__2');
       } else {
         customEditor.setFields(data.custom_fields || []);
         $('custom-fields-status').textContent = data.custom_fields?.length
-          ? 'Felder aus Paperless · Datumswerte ohne Uhrzeit'
-          : 'Keine benutzerdefinierten Felder in Paperless vorhanden.';
+          ? tr('felder_aus_paperless_datumswerte_ohne_uhrzeit')
+          : tr('keine_benutzerdefinierten_felder_in_paperless_vo');
       }
       metadataLoaded = true;
       metadataCatalog = data;
@@ -1060,7 +1057,7 @@
       updateSend();
       if (data.warnings.length)
         notice(
-          'Tags geladen. Einige weitere Auswahllisten sind nicht verfügbar: ' +
+          tr('tags_geladen_einige_weitere_auswahllisten_sind') +
             data.warnings.join(' ')
         );
       return data;
@@ -1105,31 +1102,31 @@
     const knownDuplicate = scope.some((f) => f.precheck?.state === 'duplicate');
     $('send').textContent = knownDuplicate
       ? $('series-mode').checked
-        ? '↥ Trotz Doublette senden · weiter'
-        : '↥ Trotz Doublette senden'
+        ? tr('trotz_doublette_senden_weiter')
+        : tr('trotz_doublette_senden')
       : $('series-mode').checked
-        ? '↥ Diese PDF senden · weiter'
-        : '↥ An Paperless senden';
+        ? tr('diese_pdf_senden_weiter')
+        : tr('an_paperless_senden_2');
     $('quick-send').textContent = knownDuplicate
-      ? 'Trotz Doublette senden'
-      : 'Senden';
+      ? tr('trotz_doublette_senden_2')
+      : tr('senden');
     $('series-add').hidden = !$('series-mode').checked;
     $('series-history').hidden = !$('series-mode').checked;
     $('series-return').hidden = !$('series-mode').checked;
     $('series-status').hidden = !$('series-mode').checked;
     $('series-status').textContent =
-      `${files.length} PDF(s) in der Warteschlange · ${seriesStarted} Auftrag/Aufträge gestartet` +
-      (seriesRestored ? ' · Letzte Zuordnung übernommen' : '');
+      tr('x_pdf_s_in_der_warteschlange', files.length, seriesStarted) +
+      (seriesRestored ? tr('letzte_zuordnung_uebernommen') : '');
     assignmentSummary();
     $('selection-summary').textContent =
       loadingFiles > 0
-        ? 'PDF wird übernommen …'
+        ? tr('pdf_wird_uebernommen')
         : files.length
-          ? `${files.length} ${files.length === 1 ? 'Dokument bereit' : 'Dokumente bereit'}${state.unlocked ? '' : ' · Sitzung vor dem Senden entsperren'}`
-          : 'Noch keine Datei ausgewählt';
+          ? (files.length === 1 ? tr('ein_dokument_bereit') : tr('n_dokumente_bereit', files.length)) + (state.unlocked ? '' : tr('sitzung_vor_dem_senden_entsperren'))
+          : tr('noch_keine_datei_ausgewaehlt');
     $('delete-hint').textContent = eligible
-      ? 'Löscht die ausgewählten Originale endgültig, sobald Paperless die Archivierung bestätigt hat. Bei Fehlern bleiben sie erhalten.'
-      : 'Für lokale Dateien den Dateihelfer oder die Firefox-Downloadliste verwenden. Eine normale Dateiauswahl übermittelt keinen löschbaren Dateipfad.';
+      ? tr('loescht_die_ausgewaehlten_originale_endgueltig_s')
+      : tr('fuer_lokale_dateien_den_dateihelfer_oder');
   }
   function syncSourceChecks() {
     const context = JSON.stringify([state.config.base, state.unlocked]);
@@ -1190,7 +1187,7 @@
           !available[key].some((item) => Number(item.id) === assignment[key])
         )
           throw new Error(
-            'Eine Zuordnung der Doublette ist nicht mehr verfügbar.'
+            tr('eine_zuordnung_der_doublette_ist_nicht')
           );
       customEditor.importValues(assignment.custom_fields);
       for (const id of assignment.tags) selected.add(id);
@@ -1205,7 +1202,7 @@
       renderTags();
       updateSend();
       notice(
-        `Zuordnung aus „${match.title}“ übernommen. Du kannst sie weiter ergänzen und ändern.`
+        tr('zuordnung_aus_x_uebernommen_du_kannst', match.title)
       );
     } finally {
       file.existingBusy = false;
@@ -1223,15 +1220,15 @@
     queued.append(
       textNode(
         'summary',
-        `${Math.max(0, files.length - 1)} weitere PDF(s) in der Warteschlange`
+        tr('x_weitere_pdf_s_in_der', Math.max(0, files.length - 1))
       )
     );
     const kind = {
-      web: 'Web-PDF · kein lokales Original',
-      helper: 'Dateihelfer · Löschen verfügbar',
-      download: 'Firefox-Download · Löschen verfügbar',
-      picker: 'Dateiauswahl · Original bleibt erhalten',
-      local: 'Lokale PDF · Original bleibt erhalten'
+      web: tr('web_pdf_kein_lokales_original'),
+      helper: tr('dateihelfer_loeschen_verfuegbar'),
+      download: tr('firefox_download_loeschen_verfuegbar'),
+      picker: tr('dateiauswahl_original_bleibt_erhalten'),
+      local: tr('lokale_pdf_original_bleibt_erhalten')
     };
     for (const f of files) {
       const row = textNode('div', '', 'file-row'),
@@ -1240,7 +1237,7 @@
         textNode('div', f.name, 'file-name'),
         textNode(
           'div',
-          `${(f.size / 1024 / 1024).toLocaleString('de', { maximumFractionDigits: 2 })} MiB · ${kind[f.kind]}`,
+          `${(f.size / 1024 / 1024).toLocaleString(I18n.lang(), { maximumFractionDigits: 2 })} MiB · ${kind[f.kind]}`,
           'file-sub'
         )
       );
@@ -1249,8 +1246,8 @@
           textNode(
             'div',
             files[0] === f
-              ? 'Jetzt bearbeiten'
-              : 'Wartet · ' + (files.indexOf(f) + 1),
+              ? tr('jetzt_bearbeiten')
+              : tr('wartet_n', files.indexOf(f) + 1),
             'file-sub'
           )
         );
@@ -1258,15 +1255,15 @@
       const check = f.precheck;
       if (check) {
         const labels = {
-          checking: 'Dublettenprüfung läuft …',
-          locked: 'Dublettenprüfung nach dem Entsperren',
-          clear: 'Keine identische PDF gefunden',
-          duplicate: 'Identische PDF bereits vorhanden',
-          error: 'Dublettenprüfung nicht möglich'
+          checking: tr('dublettenpruefung_laeuft'),
+          locked: tr('dublettenpruefung_nach_dem_entsperren'),
+          clear: tr('keine_identische_pdf_gefunden'),
+          duplicate: tr('identische_pdf_bereits_vorhanden'),
+          error: tr('dublettenpruefung_nicht_moeglich')
         };
         const status = textNode(
           'div',
-          labels[check.state] || 'Dublettenprüfung offen',
+          labels[check.state] || tr('dublettenpruefung_offen'),
           'source-check ' + check.state
         );
         status.setAttribute('role', 'status');
@@ -1283,12 +1280,12 @@
           } else nameRow.append(textNode('span', match.title, 'file-sub'));
           if (match.id && (!$('series-mode').checked || files[0] === f)) {
             const copyTags = button(
-              'Zuordnung übernehmen',
+              tr('zuordnung_uebernehmen'),
               () => importDuplicateAssignment(f, match),
               'quiet duplicate-tags'
             );
             copyTags.title =
-              'Tags, Dokumenttyp, Korrespondent, Speicherpfad und benutzerdefinierte Felder übernehmen';
+              tr('tags_dokumenttyp_korrespondent_speicherpfad_und_');
             copyTags.disabled = !!f.existingBusy || sending;
             nameRow.append(copyTags);
           }
@@ -1296,12 +1293,12 @@
           if (match.id && (!$('series-mode').checked || files[0] === f)) {
             const actions = textNode('div', '', 'row wrap');
             const use = button(
-                'Vorhandenen Link nutzen',
+                tr('vorhandenen_link_nutzen'),
                 () => useExisting(f, match),
                 'quiet'
               ),
               share = button(
-                'Öffentlichen Link erzeugen',
+                tr('oeffentlichen_link_erzeugen'),
                 () => openExisting(f, match),
                 'quiet'
               );
@@ -1313,7 +1310,7 @@
         if (check.state === 'error') {
           meta.append(
             textNode('div', check.message, 'file-sub'),
-            button('Erneut prüfen', () => checkSource(f))
+            button(tr('erneut_pruefen'), () => checkSource(f))
           );
         }
       }
@@ -1365,7 +1362,7 @@
     downloadWatchGeneration++;
     downloadWatchActive = false;
     $('watch-annotated').disabled = false;
-    $('watch-annotated').textContent = 'Download-Überwachung neu starten';
+    $('watch-annotated').textContent = tr('download_ueberwachung_neu_starten');
   }
   async function removeViewerOriginal() {
     const id = viewerOriginalId;
@@ -1381,24 +1378,24 @@
     $('annotation-choice').hidden = true;
     sourceStatus(
       protectedViewer
-        ? 'PDF aus dem geschützten Viewer automatisch ausgewählt. Genau diese heruntergeladene Datei wird übertragen.'
-        : 'Heruntergeladene PDF automatisch ausgewählt. Die darin gespeicherten Firefox-Anmerkungen werden mit übertragen.'
+        ? tr('pdf_aus_dem_geschuetzten_viewer_automatisch')
+        : tr('heruntergeladene_pdf_automatisch_ausgewaehlt_die')
     );
   }
   function showDownloadChoice(isProtected = false) {
     protectedViewer = isProtected;
     $('download-choice-title').textContent = isProtected
-      ? 'Geschützten Webmail-Viewer erkannt'
-      : 'Firefox-Anmerkungen übernehmen?';
+      ? tr('geschuetzten_webmail_viewer_erkannt')
+      : tr('firefox_anmerkungen_uebernehmen');
     $('download-choice-text').textContent = isProtected
-      ? 'Der Viewer zeigt die PDF an, gibt bei einem direkten Abruf aber die Webmail-Seite zurück. Paperless Send wartet deshalb automatisch auf genau den nächsten neu gestarteten PDF-Download.'
-      : 'Firefox hält Text, Zeichnungen und Markierungen zunächst nur im PDF-Editor. Paperless Send wartet automatisch auf die daraus heruntergeladene Fassung.';
+      ? tr('der_viewer_zeigt_die_pdf_an')
+      : tr('firefox_haelt_text_zeichnungen_und_markierungen');
     $('download-choice-step-one').textContent =
-      'Die Download-Überwachung läuft automatisch.';
+      tr('die_download_ueberwachung_laeuft_automatisch');
     $('download-choice-step-two').textContent = isProtected
-      ? 'Im Webmail-Viewer einmal „Download“ anklicken. Die PDF wird automatisch ausgewählt.'
-      : 'Im Firefox-PDF-Viewer einmal „Download“ anklicken. Die annotierte PDF wird automatisch ausgewählt.';
-    $('watch-annotated').textContent = 'Download-Überwachung neu starten';
+      ? tr('im_webmail_viewer_einmal_download_anklicken')
+      : tr('im_firefox_pdf_viewer_einmal_download');
+    $('watch-annotated').textContent = tr('download_ueberwachung_neu_starten');
     $('use-original').hidden = isProtected;
     $('annotation-details').open = false;
     $('annotation-choice').hidden = false;
@@ -1407,7 +1404,7 @@
     if (!state.config.base) {
       view('settings');
       $('base').focus();
-      notice('Zuerst die Adresse deiner Paperless-Instanz speichern.');
+      notice(tr('zuerst_die_adresse_deiner_paperless_instanz'));
       return;
     }
     $('auth-error').textContent = '';
@@ -1424,7 +1421,7 @@
     renderState();
     renderTags();
     notice(
-      'Paperless-Token und Nextcloud-App-Passwort aus der Sitzung entfernt.'
+      tr('paperless_token_und_nextcloud_app_passwort')
     );
   });
   on(
@@ -1443,7 +1440,7 @@
         await loadMetadata();
         await saveSeriesOptions();
         notice(
-          'Verbunden. API-Token bleibt nur für diese Firefox-Sitzung verfügbar.'
+          tr('verbunden_api_token_bleibt_nur_fuer')
         );
       } catch (err) {
         if ($('auth-dialog').open) $('auth-error').textContent = err.message;
@@ -1482,7 +1479,7 @@
         selected.clear();
         renderTags();
       }
-      notice('Einstellungen gespeichert.');
+      notice(tr('einstellungen_gespeichert'));
     },
     'submit'
   );
@@ -1503,17 +1500,17 @@
     renderState();
     notice(
       granted
-        ? 'Berechtigung aktiviert. Jetzt die Verbindung zum installierten Dateihelfer testen.'
-        : 'Berechtigung nicht erteilt.',
+        ? tr('berechtigung_aktiviert_jetzt_die_verbindung_zum')
+        : tr('berechtigung_nicht_erteilt'),
       !granted
     );
   });
   on('test-helper', async () => {
     if (!state.helperAllowed)
-      throw new Error('Zuerst den Dateihelfer aktivieren.');
+      throw new Error(tr('zuerst_den_dateihelfer_aktivieren'));
     const r = await P.testHelper();
     $('helper-status').textContent =
-      `Dateihelfer verbunden · Version ${r.version}`;
+      tr('dateihelfer_verbunden_version_x', r.version);
   });
   on('pick', () => {
     annotationPicker = false;
@@ -1542,7 +1539,7 @@
     if (!state.helperAllowed) {
       view('settings');
       notice(
-        'Dateihelfer installieren und aktivieren, um lokale Originale nach dem Import zu löschen.'
+        tr('dateihelfer_installieren_und_aktivieren_um_lokal')
       );
       return;
     }
@@ -1577,12 +1574,12 @@
       if (!state.helperAllowed)
         throw new Error(
           readError.message +
-            ' Alternativ den Dateihelfer aktivieren oder die gespeicherte PDF auswählen.'
+            tr('alternativ_den_dateihelfer_aktivieren_oder_die')
         );
       await addFile(P.helperFile(d.path));
     }
     if (files.length <= before)
-      throw new Error('Der PDF-Download konnte nicht übernommen werden.');
+      throw new Error(tr('der_pdf_download_konnte_nicht_uebernommen'));
     if (annotations) {
       await removeViewerOriginal();
       annotatedSelected();
@@ -1592,11 +1589,11 @@
     const list = await P.downloads();
     $('downloads-list').replaceChildren();
     $('downloads-hint').textContent = annotations
-      ? 'Die zuletzt über den PDF-Viewer gespeicherte Datei steht normalerweise oben. Sie enthält die exportierten Anmerkungen.'
-      : 'PDFs aus den letzten 100 abgeschlossenen Downloads.';
+      ? tr('die_zuletzt_ueber_den_pdf_viewer')
+      : tr('pdfs_aus_den_letzten_100_abgeschlossenen');
     if (!list.length)
       $('downloads-list').append(
-        textNode('p', 'Keine passenden Downloads gefunden.', 'empty')
+        textNode('p', tr('keine_passenden_downloads_gefunden'), 'empty')
       );
     for (const d of list) {
       const row = textNode('div', '', 'download-row');
@@ -1605,7 +1602,7 @@
       row.append(
         info,
         button(
-          'Auswählen',
+          tr('auswaehlen'),
           async () => {
             try {
               await selectDownloaded(d, annotations);
@@ -1629,11 +1626,11 @@
       label = control.textContent;
     downloadWatchActive = true;
     control.disabled = true;
-    control.textContent = 'Warte auf PDF-Download …';
+    control.textContent = tr('warte_auf_pdf_download');
     sourceStatus(
       protectedViewer
-        ? 'PDF erkannt. Jetzt im Webmail-Viewer einmal „Download“ anklicken; die Auswahl erfolgt automatisch.'
-        : 'Warte auf PDF-Download · Anmerkungen werden automatisch übernommen.'
+        ? tr('pdf_erkannt_jetzt_im_webmail_viewer')
+        : tr('warte_auf_pdf_download_anmerkungen_werden')
     );
     try {
       const item = await P.waitForPDFDownload(Date.now(), incomingName);
@@ -1642,8 +1639,8 @@
       window.focus?.();
       notice(
         protectedViewer
-          ? 'PDF aus dem Webmail-Viewer automatisch übernommen. Zuordnung prüfen und Auftrag starten.'
-          : 'Annotierte PDF automatisch übernommen. Zuordnung prüfen und Auftrag starten.'
+          ? tr('pdf_aus_dem_webmail_viewer_automatisch')
+          : tr('annotierte_pdf_automatisch_uebernommen_zuordnung')
       );
     } catch (error) {
       if (!closed && marker === downloadWatchGeneration) {
@@ -1714,7 +1711,7 @@
     profileEditId = p.id;
     $('profile-name').value = p.name;
     $('profile-options').textContent =
-      'Dieses Profil aktualisieren: ' + profileOptionsText(rawMetadata());
+      tr('dieses_profil_aktualisieren') + profileOptionsText(rawMetadata());
     $('profile-dialog').showModal();
   });
   on(
@@ -1730,7 +1727,7 @@
       renderState();
       $('profile').value = p.id;
       $('profile-dialog').close();
-      notice('Profil gespeichert.');
+      notice(tr('profil_gespeichert'));
     },
     'submit'
   );
@@ -1796,7 +1793,7 @@
         renderTags();
         if (state.unlocked) await loadMetadata();
         throw new Error(
-          'Die Zieladresse wurde geändert. Bitte Zuordnung prüfen.'
+          tr('die_zieladresse_wurde_geaendert_bitte_zuordnung')
         );
       }
       if (!state.unlocked) return askAuth();
@@ -1833,8 +1830,8 @@
         view('upload');
         notice(
           files.length
-            ? 'Auftrag gestartet. Nächste PDF bereit.'
-            : 'Auftrag gestartet. Weitere PDFs hinzufügen; Zuordnung bleibt erhalten.'
+            ? tr('auftrag_gestartet_naechste_pdf_bereit')
+            : tr('auftrag_gestartet_weitere_pdfs_hinzufuegen_zuord')
         );
         $('title').focus();
       } else if (compact) {
@@ -1843,7 +1840,7 @@
       } else {
         view('history');
         notice(
-          'Übertragung gestartet. Firefox bis zum Abschluss geöffnet lassen.'
+          tr('uebertragung_gestartet_firefox_bis_zum_abschluss')
         );
       }
     } finally {
@@ -1863,27 +1860,27 @@
       $('jobs').append(
         textNode(
           'div',
-          'Noch keine Übertragungen in dieser Sitzung.',
+          tr('noch_keine_uebertragungen_in_dieser_sitzung'),
           'card empty'
         )
       );
     const labels = {
-      tagging: 'Posteingangs-Tags werden entfernt',
-      sharing: 'Freigabelink wird erzeugt',
-      checking: 'Dublettenprüfung',
-      uploading: 'Wird gesendet',
-      processing: 'In Verarbeitung',
-      confirming: 'Wird bestätigt',
-      deck: 'Deck-Karten werden angelegt',
-      cleanup: 'Original wird gelöscht',
-      success: 'Archiviert',
-      failed: 'Fehlgeschlagen',
-      pending: 'Status offen',
-      uncertain: 'Ergebnis unklar',
-      duplicate: 'Entscheidung erforderlich',
-      duplicate_rejected: 'Duplikat abgelehnt',
-      check_failed: 'Prüfung fehlgeschlagen',
-      cancelled: 'Abgebrochen'
+      tagging: tr('posteingangs_tags_werden_entfernt'),
+      sharing: tr('freigabelink_wird_erzeugt'),
+      checking: tr('dublettenpruefung'),
+      uploading: tr('wird_gesendet'),
+      processing: tr('in_verarbeitung'),
+      confirming: tr('wird_bestaetigt'),
+      deck: tr('deck_karten_werden_angelegt'),
+      cleanup: tr('original_wird_geloescht'),
+      success: tr('archiviert'),
+      failed: tr('fehlgeschlagen'),
+      pending: tr('status_offen'),
+      uncertain: tr('ergebnis_unklar'),
+      duplicate: tr('entscheidung_erforderlich'),
+      duplicate_rejected: tr('duplikat_abgelehnt'),
+      check_failed: tr('pruefung_fehlgeschlagen'),
+      cancelled: tr('abgebrochen')
     };
     for (const j of [...list].reverse()) {
       const card = textNode('article', '', 'card job ' + j.state),
@@ -1893,15 +1890,15 @@
         textNode(
           'span',
           j.inboxWarning
-            ? 'Archiviert · Zuordnung offen'
+            ? tr('archiviert_zuordnung_offen')
             : j.shareWarning
-              ? 'Archiviert · Freigabe offen'
+              ? tr('archiviert_freigabe_offen')
               : j.deckWarning
-                ? 'Archiviert · Deck offen'
+                ? tr('archiviert_deck_offen')
                 : j.cleanupWarning
-                  ? 'Archiviert · Original erhalten'
+                  ? tr('archiviert_original_erhalten')
                   : j.linkCopied
-                    ? 'Archiviert · Link kopiert'
+                    ? tr('archiviert_link_kopiert')
                     : labels[j.state] || j.state,
           'badge'
         )
@@ -1914,8 +1911,8 @@
           textNode(
             'p',
             j.shareURL
-              ? 'Öffentlicher Link automatisch kopiert · mit Strg+V einfügen.'
-              : 'Paperless-Link automatisch kopiert · mit Strg+V einfügen.',
+              ? tr('oeffentlicher_link_automatisch_kopiert_mit_strg')
+              : tr('paperless_link_automatisch_kopiert_mit_strg'),
             'muted small'
           )
         );
@@ -1923,18 +1920,18 @@
         card.append(textNode('p', j.linkCopyError, 'muted small'));
       const actions = textNode('div', '', 'job-actions');
       if (j.documentURL) {
-        const link = textNode('a', 'Dokument in Paperless öffnen');
+        const link = textNode('a', tr('dokument_in_paperless_oeffnen'));
         link.href = j.documentURL;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         actions.append(
           link,
           button(
-            'Link kopieren',
+            tr('link_kopieren'),
             async () => {
               await P.copyJobLink(j.id);
               notice(
-                'Paperless-Link kopiert – jetzt in der Buchhaltung mit Strg+V einfügen.'
+                tr('paperless_link_kopiert_jetzt_in_der')
               );
               await renderJobs();
             },
@@ -1943,17 +1940,17 @@
         );
       }
       if (j.shareURL) {
-        const link = textNode('a', 'Öffentliches Dokument öffnen');
+        const link = textNode('a', tr('oeffentliches_dokument_oeffnen'));
         link.href = j.shareURL;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         actions.append(
           link,
           button(
-            'Öffentlichen Link kopieren',
+            tr('oeffentlichen_link_kopieren'),
             async () => {
               await P.copyShareLink(j.id);
-              notice('Öffentlicher Link kopiert.');
+              notice(tr('oeffentlicher_link_kopiert'));
             },
             'secondary'
           )
@@ -1964,7 +1961,7 @@
         if (!j.busy)
           actions.append(
             button(
-              'Posteingangs-Tags erneut entfernen',
+              tr('posteingangs_tags_erneut_entfernen'),
               () => P.retryInbox(j.id),
               'secondary'
             )
@@ -1973,7 +1970,7 @@
       if (j.shareWarning) card.append(textNode('p', j.shareWarning, 'error'));
       if (j.taskId && !j.busy && ['pending', 'uncertain'].includes(j.state))
         actions.append(
-          button('Status erneut prüfen', () => P.retryStatus(j.id), 'secondary')
+          button(tr('status_erneut_pruefen'), () => P.retryStatus(j.id), 'secondary')
         );
       if (j.state === 'duplicate') {
         const matches = textNode('ul', '', 'duplicate-matches');
@@ -1993,18 +1990,18 @@
           matches,
           textNode(
             'p',
-            'Ja sendet die unveränderte PDF. Paperless muss identische Dateien zulassen; eine Serversperre kann das Plugin nicht übersteuern.',
+            tr('ja_sendet_die_unveraenderte_pdf_paperless_2'),
             'muted small'
           )
         );
         actions.append(
           button(
-            'Nein, nicht übernehmen',
+            tr('nein_nicht_uebernehmen'),
             () => P.decideDuplicate(j.id, false),
             'secondary'
           ),
           button(
-            'Ja, trotzdem übernehmen',
+            tr('ja_trotzdem_uebernehmen'),
             () => P.decideDuplicate(j.id, true),
             'primary'
           )
@@ -2012,23 +2009,23 @@
       }
       if (j.state === 'check_failed' && !j.busy)
         actions.append(
-          button('Prüfung wiederholen', () => P.retryCheck(j.id), 'secondary')
+          button(tr('pruefung_wiederholen'), () => P.retryCheck(j.id), 'secondary')
         );
       for (const item of j.deckLinks || []) {
-        const a = textNode('a', 'Deck: ' + item.name);
+        const a = textNode('a', tr('deck') + item.name);
         a.href = item.url;
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         actions.append(a);
       }
       if (j.deckWarning && !j.busy) {
-        actions.append(button('Deck erneut prüfen', () => P.retryDeck(j.id)));
+        actions.append(button(tr('deck_erneut_pruefen'), () => P.retryDeck(j.id)));
         if (j.deckUncertain)
           actions.append(
-            button('Kartenanlage erneut zulassen', async () => {
+            button(tr('kartenanlage_erneut_zulassen'), async () => {
               if (
                 window.confirm(
-                  'Die letzte Kartenanlage ist unklar. Bitte zuerst in Deck prüfen. Wenn weiterhin keine passende Karte gefunden wird, erneut anlegen? Es könnte eine zweite Karte entstehen.'
+                  tr('die_letzte_kartenanlage_ist_unklar_bitte')
                 )
               )
                 await P.retryDeck(j.id, true);
@@ -2037,22 +2034,22 @@
       }
       if (j.state === 'success' && j.unread)
         actions.append(
-          button('Als gelesen markieren', () => P.acknowledgeJob(j.id))
+          button(tr('als_gelesen_markieren'), () => P.acknowledgeJob(j.id))
         );
       if (!j.busy)
-        actions.append(button('Eintrag entfernen', () => P.discardJob(j.id)));
+        actions.append(button(tr('eintrag_entfernen'), () => P.discardJob(j.id)));
       card.append(actions);
       $('jobs').append(card);
     }
   }
   if (compact) {
     document.querySelector('#view-upload h1').textContent =
-      'An Paperless senden';
-    $('send').textContent = 'Auftrag starten';
+      tr('an_paperless_senden_3');
+    $('send').textContent = tr('auftrag_starten');
     document.querySelector('.submit-area .tiny').textContent =
-      'Danach kannst du dieses Fenster schließen. Aufträge findest du am Plugin-Symbol. Firefox geöffnet lassen.';
+      tr('danach_kannst_du_dieses_fenster_schliessen');
     $('quick-send').hidden = false;
-    const settings = button('Einstellungen', () => P.openPage('settings'));
+    const settings = button(tr('einstellungen'), () => P.openPage('settings'));
     document.querySelector('.topbar .row').append(settings);
   }
   $('cloud-base').value = state.config.nextcloud?.base || '';
@@ -2095,8 +2092,8 @@
           j.deckWarning
       ).length;
       $('series-history').textContent = open
-        ? `Aufträge · ${open} offen`
-        : 'Aufträge';
+        ? tr('auftraege_x_offen', open)
+        : tr('auftraege');
     }
   }, 1000);
   window.addEventListener('unload', () => {
@@ -2113,7 +2110,7 @@
   async function adoptIncoming(monitorAnnotations = false) {
     if (!incomingURL || loadingFiles > 0) return;
     $('retry-source').hidden = true;
-    sourceStatus('PDF wird übernommen …');
+    sourceStatus(tr('pdf_wird_uebernommen'));
     $('source-url').value = incomingURL;
     try {
       const task =
@@ -2132,11 +2129,11 @@
       if (files.length)
         sourceStatus(
           monitorAnnotations
-            ? 'PDF bereits ausgewählt · Bei Anmerkungen im Viewer „Download“ anklicken.'
-            : 'PDF übernommen. Zuordnung prüfen und Auftrag starten.'
+            ? tr('pdf_bereits_ausgewaehlt_bei_anmerkungen_im')
+            : tr('pdf_uebernommen_zuordnung_pruefen_und_auftrag')
         );
       else {
-        sourceStatus('Keine Datei übernommen. Bitte erneut auswählen.', true);
+        sourceStatus(tr('keine_datei_uebernommen_bitte_erneut_auswaehlen'), true);
         $('retry-source').hidden = false;
       }
     } catch (e) {
@@ -2145,13 +2142,13 @@
         $('retry-source').hidden = true;
         showDownloadChoice(true);
         sourceStatus(
-          'Geschützter PDF-Viewer erkannt. Die Download-Überwachung wurde automatisch gestartet.'
+          tr('geschuetzter_pdf_viewer_erkannt_die_download')
         );
         void watchAnnotatedDownload();
         return;
       }
       sourceStatus(
-        e.message + ' Die PDF wurde noch nicht an Paperless gesendet.',
+        e.message + tr('die_pdf_wurde_noch_nicht_an'),
         true
       );
       $('retry-source').hidden = false;
@@ -2162,21 +2159,21 @@
     cancelDownloadWatch();
     $('annotation-choice').hidden = true;
     if (viewerOriginalId) {
-      sourceStatus('Die bereits ausgewählte Original-PDF wird übertragen.');
+      sourceStatus(tr('die_bereits_ausgewaehlte_original_pdf_wird'));
       return;
     }
-    sourceStatus('Unbearbeitetes Original wird übernommen …');
+    sourceStatus(tr('unbearbeitetes_original_wird_uebernommen'));
     await adoptIncoming();
   });
   async function loadIncoming() {
     if (!intent) return;
-    sourceStatus('PDF wird übernommen …');
+    sourceStatus(tr('pdf_wird_uebernommen'));
     try {
       const data = await P.intent(intent);
       if (closed) return;
       if (!data?.url)
         throw new Error(
-          'Die Dateiübergabe fehlt oder ist abgelaufen. Bitte die PDF erneut per Rechtsklick übernehmen.'
+          tr('die_dateiuebergabe_fehlt_oder_ist_abgelaufen')
         );
       history.replaceState(
         null,
@@ -2195,7 +2192,7 @@
       if (data.viewerSource) {
         showDownloadChoice(false);
         sourceStatus(
-          'PDF im Firefox-Viewer erkannt. Original wird ausgewählt; die Download-Überwachung läuft parallel.'
+          tr('pdf_im_firefox_viewer_erkannt_original')
         );
         void watchAnnotatedDownload();
         await adoptIncoming(true);
@@ -2217,7 +2214,7 @@
   const error = document.getElementById('notice');
   if (error) {
     error.textContent =
-      'Versanddialog konnte nicht vollständig geladen werden. Bitte schließen und über das Plugin erneut öffnen.';
+      tr('versanddialog_konnte_nicht_vollstaendig_geladen_');
     error.hidden = false;
     error.classList.add('bad');
   }

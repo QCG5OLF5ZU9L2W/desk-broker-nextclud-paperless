@@ -1,3 +1,18 @@
+# Paperless Send 2.5.0 — multilingual, listed submission (addons.mozilla.org)
+
+## Change in 2.5.0
+
+- UI available in German, English (default_locale), French, Spanish, Dutch and Polish
+  through the standard WebExtension `_locales` mechanism and `browser.i18n`.
+- New readable helper `extension/i18n.js`; static HTML uses `data-i18n`,
+  `data-i18n-title`, `data-i18n-placeholder`, `data-i18n-aria-label` and (twice)
+  `data-i18n-rich` for `<strong>`/`<code>`, built via DOM APIs, never `innerHTML`.
+- Add-on ID changed to `send-to-paperless-ngx@paperless-send.local` to match the listed
+  AMO entry; the optional native helper accepts both the new and the former ID.
+- No permission, CSP, host or data-collection change.
+
+---
+
 # Paperless Send 2.4.13 — listed submission (addons.mozilla.org)
 
 2.4.12 was signed by Mozilla on the **unlisted** channel. 2.4.13 is intended for the

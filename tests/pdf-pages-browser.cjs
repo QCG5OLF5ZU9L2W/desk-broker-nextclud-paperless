@@ -1,4 +1,5 @@
 // Real Firefox built-in PDF viewer under the extension CSP; no bundled renderer.
+const { i18nInit } = require('./i18n-mock.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http');
 const dep=name=>require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,name):name);
 const {firefox}=dep('playwright'),{PDFDocument,StandardFonts,rgb,degrees}=dep('pdf-lib');
@@ -13,6 +14,7 @@ const {firefox}=dep('playwright'),{PDFDocument,StandardFonts,rgb,degrees}=dep('p
   for(const mode of ['popup','app']){
    const page=await browser.newPage({viewport:mode==='popup'?{width:410,height:590}:{width:680,height:850}});page.setDefaultTimeout(20000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')console.log('BROWSER',m.text());});
+   await page.addInitScript(i18nInit());
    await page.addInitScript(({png,fixture3,fixture2,version,mode})=>{
     const blob=(data,type)=>new Blob([Uint8Array.from(atob(data),c=>c.charCodeAt(0))],{type}),base='https://archive.test/';
     window.pdfReads=[];window.connected=true;window.revision=0;
@@ -24,7 +26,7 @@ const {firefox}=dep('playwright'),{PDFDocument,StandardFonts,rgb,degrees}=dep('p
      lock:async()=>{window.connected=false;window.revision++;},titleHistory:async()=>[],assignmentSuggestions:async()=>[],
      metadata:async()=>({tags:[],correspondents:[],document_types:[],storage_paths:[],custom_fields:[],warnings:[]}),intent:async()=>({url:base+'new.pdf'}),sourceURL:async()=>({id:'s',name:'Quelle.pdf',kind:'picker',size:1200,canDelete:false}),removeSource:async()=>{},
      precheckSource:async()=>({state:'duplicate',matches:[12,13].map(id=>({id,title:'Doublette '+id,url:base+'documents/'+id+'/details'}))})};
-    window.browser={runtime:{getBackgroundPage:async()=>({Paperless:P}),getManifest:()=>({version}),getURL:p=>location.origin+'/'+p},storage:{session:{get:async()=>({}),set:async()=>{}}}};
+    window.browser={i18n:window.__i18n,runtime:{getBackgroundPage:async()=>({Paperless:P}),getManifest:()=>({version}),getURL:p=>location.origin+'/'+p},storage:{session:{get:async()=>({}),set:async()=>{}}}};
    },{png,fixture3,fixture2,version:manifest.version,mode});
    await page.goto(origin+'/'+(mode==='popup'?'popup.html':'app.html?compact=1&intent=test'));
    const trigger=page.locator(mode==='popup'?'.job-thumbnail':'#files .duplicate-preview-trigger').first(),box=trigger.locator('.pdf-pager');

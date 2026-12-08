@@ -1,4 +1,4 @@
-# Notes to Reviewer – Paperless Send 2.4.13 (listed)
+# Notes to Reviewer – Paperless Send 2.5.0 (listed)
 
 Paste into “Notes to Reviewer” when submitting. The source is plain, readable
 JavaScript – no bundler, minifier, transpiler or third-party library. The XPI
@@ -63,7 +63,15 @@ checked → paste token → “Entsperren”. Open any PDF link → right-click 
 
 _Test credentials for a hosted instance: (fill in if you want to provide one)_
 
-## Changes since 2.4.12 (signed unlisted)
+## Changes in 2.5.0
+
+- Add-on ID is now `send-to-paperless-ngx@paperless-send.local` (this listed AMO entry). The former ID `paperless-send@local` belonged to a separate, unlisted self-distributed entry. The optional native helper (not part of the XPI) allows both IDs during the transition.
+
+- Internationalisation via the standard `browser.i18n` API: `_locales/` for de, en (default_locale), fr, es, nl, pl. All UI strings moved from code to `messages.json`.
+- New file `i18n.js` (≈90 lines, readable): wraps `browser.i18n.getMessage` and localises static HTML via `data-i18n*` attributes using `textContent`/`setAttribute` only. Two messages contain `<strong>`/`<code>`; these are built with `createElement` + `textContent` (no `innerHTML`).
+- Manifest: `default_locale`, `__MSG_extensionDescription__`, `__MSG_browserActionTitle__`. Permissions, CSP, ID, remote hosts and data-collection declaration unchanged.
+
+## Changes in 2.4.13
 
 - Fix: Paperless “Long Text” custom fields crashed the custom-field list in
   Firefox (“setting getter-only property "type"” on `<textarea>`).

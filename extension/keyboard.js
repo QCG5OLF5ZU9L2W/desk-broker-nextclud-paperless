@@ -8,11 +8,11 @@
     share: 'Alt+L'
   };
   const labels = {
-    send: 'Auftrag an Paperless senden',
-    profile: 'Zuordnung als Profil speichern',
-    tags: 'Tagsuche fokussieren',
-    calendar: 'Kalender öffnen',
-    share: 'Öffentlichen Link umschalten'
+    send: tr('auftrag_an_paperless_senden'),
+    profile: tr('zuordnung_als_profil_speichern'),
+    tags: tr('tagsuche_fokussieren'),
+    calendar: tr('kalender_oeffnen'),
+    share: tr('oeffentlichen_link_umschalten')
   };
   function normalize(value) {
     if (!String(value || '').trim()) return '';
@@ -31,7 +31,7 @@
       !/^([A-Z0-9]|ENTER)$/.test(key || '')
     )
       throw new Error(
-        'Strg oder Alt, optional Umschalt, plus Buchstabe, Ziffer oder Enter verwenden.'
+        tr('strg_oder_alt_optional_umschalt_plus')
       );
     const result = ['CTRL', 'ALT', 'SHIFT']
       .filter((x) => mods.has(x))
@@ -54,7 +54,7 @@
       ].includes(result)
     )
       throw new Error(
-        'Dieses Kürzel ist für grundlegende Browser- oder Textfunktionen reserviert.'
+        tr('dieses_kuerzel_ist_fuer_grundlegende_browser')
       );
     return result;
   }
@@ -66,7 +66,7 @@
         raw[key] === undefined ? defaults[key] : raw[key]
       );
       if (value && seen.has(value))
-        throw new Error('Tastenkürzel doppelt vergeben: ' + value);
+        throw new Error(tr('tastenkuerzel_doppelt_vergeben') + value);
       if (value) seen.add(value);
       out[key] = value;
     }

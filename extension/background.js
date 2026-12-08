@@ -44,7 +44,7 @@
       ![0, 1, 7, 30].includes(raw.days) ||
       typeof raw.archive !== 'boolean'
     )
-      throw new Error('Ungültige Freigabeoptionen.');
+      throw new Error(tr('ungueltige_freigabeoptionen'));
     return { days: raw.days, archive: raw.archive };
   }
   function cleanNextcloud(raw) {
@@ -99,7 +99,7 @@
   function api(base = config.base) {
     return new C.API(base, async () => {
       if (config.base !== base)
-        throw new Error('Die Paperless-Adresse hat sich geändert.');
+        throw new Error(tr('die_paperless_adresse_hat_sich_geaendert'));
       return token();
     });
   }
@@ -134,12 +134,12 @@
       });
       await browser.browserAction.setTitle({
         title: count
-          ? `Paperless Send · ${count} laufende Aufträge`
+          ? tr('paperless_send_x_laufende_auftraege', count)
           : warning
-            ? 'Paperless Send · Auftrag benötigt Aufmerksamkeit'
+            ? tr('paperless_send_auftrag_benoetigt_aufmerksamkeit')
             : completed
-              ? 'Paperless Send · Archivierung abgeschlossen'
-              : 'Paperless Send · Aufträge'
+              ? tr('paperless_send_archivierung_abgeschlossen')
+              : tr('paperless_send_auftraege')
       });
     } catch (_) {}
   }
@@ -156,7 +156,7 @@
   async function writeClipboard(raw) {
     const text = String(raw || '');
     if (!text || text.length > 100000)
-      throw new Error('Der Paperless-Link kann nicht kopiert werden.');
+      throw new Error(tr('der_paperless_link_kann_nicht_kopiert'));
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
       return;
@@ -170,7 +170,7 @@
     area.select();
     try {
       if (!document.execCommand('copy'))
-        throw new Error('Zwischenablage nicht verfügbar.');
+        throw new Error(tr('zwischenablage_nicht_verfuegbar'));
     } finally {
       area.remove();
     }
@@ -199,7 +199,7 @@
       for (const job of list.filter((item) => resultLink(item))) {
         job.linkCopied = false;
         job.linkCopyError =
-          'Automatisches Kopieren nicht möglich. „Link kopieren“ verwenden.';
+          tr('automatisches_kopieren_nicht_moeglich_link_kopie');
       }
     }
   }
@@ -218,21 +218,21 @@
     void queueBatchClipboard(job.batchId);
     const titles = {
       success: job.inboxWarning
-        ? 'Archiviert · Zuordnung offen'
+        ? tr('archiviert_zuordnung_offen')
         : job.shareWarning
-          ? 'Archiviert · Freigabe offen'
+          ? tr('archiviert_freigabe_offen')
           : job.deckWarning
-            ? 'Archiviert · Deck offen'
+            ? tr('archiviert_deck_offen')
             : job.cleanupWarning
-              ? 'Archiviert · Original erhalten'
-              : 'Archivierung abgeschlossen',
-      duplicate: 'Dublettenentscheidung erforderlich',
-      duplicate_rejected: 'Dublettenimport vom Server abgelehnt',
-      cancelled: 'Auftrag abgebrochen',
-      pending: 'Archivierung noch nicht bestätigt',
-      check_failed: 'Dublettenprüfung fehlgeschlagen',
-      failed: 'Verarbeitung fehlgeschlagen',
-      uncertain: 'Upload-Ergebnis unklar'
+              ? tr('archiviert_original_erhalten')
+              : tr('archivierung_abgeschlossen'),
+      duplicate: tr('dublettenentscheidung_erforderlich'),
+      duplicate_rejected: tr('dublettenimport_vom_server_abgelehnt'),
+      cancelled: tr('auftrag_abgebrochen'),
+      pending: tr('archivierung_noch_nicht_bestaetigt'),
+      check_failed: tr('dublettenpruefung_fehlgeschlagen'),
+      failed: tr('verarbeitung_fehlgeschlagen'),
+      uncertain: tr('upload_ergebnis_unklar')
     };
     const signature = `${job.state}:${job.message}`;
     if (job.lastNotification === signature) return;
@@ -257,7 +257,7 @@
           const timer = setTimeout(
             () => {
               waiting.delete(id);
-              reject(new Error('Dateihelfer antwortet nicht.'));
+              reject(new Error(tr('dateihelfer_antwortet_nicht')));
             },
             action === 'choose' ? 300000 : 60000
           );
@@ -273,16 +273,16 @@
       clearTimeout(w.timer);
       m.ok
         ? w.resolve(m)
-        : w.reject(new Error(m.error || 'Dateihelfer meldet einen Fehler.'));
+        : w.reject(new Error(m.error || tr('dateihelfer_meldet_einen_fehler')));
     });
     port.onDisconnect.addListener(() => {
       if (helper === connection) helper = null;
-      const detail = port.error?.message || 'Verbindung beendet';
+      const detail = port.error?.message || tr('verbindung_beendet');
       for (const w of waiting.values()) {
         clearTimeout(w.timer);
         w.reject(
           new Error(
-            `Dateihelfer: ${detail}. Den optionalen Helfer aus dem Paket installieren und Firefox neu starten. API-Uploads benötigen diesen Helfer nicht.`
+            tr('dateihelfer_x_den_optionalen_helfer_aus', detail)
           )
         );
       }
@@ -303,13 +303,13 @@
           ? resolve(xhr.response)
           : reject(
               new Error(
-                'Lokale PDF nicht lesbar. Datei auswählen oder Dateihelfer verwenden.'
+                tr('lokale_pdf_nicht_lesbar_datei_auswaehlen')
               )
             );
       xhr.onerror = xhr.ontimeout = () =>
         reject(
           new Error(
-            'Firefox erlaubt hier keinen Dateizugriff. Datei auswählen oder Dateihelfer verwenden.'
+            tr('firefox_erlaubt_hier_keinen_dateizugriff_datei')
           )
         );
       xhr.send();
@@ -322,7 +322,7 @@
       }))
     )
       throw new Error(
-        'Bitte den Dateihelfer zuerst in den Einstellungen aktivieren.'
+        tr('bitte_den_dateihelfer_zuerst_in_den')
       );
     const conn = connectHelper(),
       opened = await conn.call(path ? 'open' : 'choose', path ? { path } : {});
@@ -333,14 +333,14 @@
         const r = await conn.call('read', { ref: opened.ref, offset });
         const bytes = Uint8Array.from(atob(r.data), (c) => c.charCodeAt(0));
         if (!bytes.length || offset + bytes.length > C.MAX_BYTES)
-          throw new Error('Unvollständige Antwort vom Dateihelfer.');
+          throw new Error(tr('unvollstaendige_antwort_vom_dateihelfer'));
         parts.push(bytes);
         offset += bytes.length;
       }
       const blob = new Blob(parts, { type: 'application/pdf' });
       await C.checkPDF(blob);
       if (blob.size !== opened.size || (await C.sha256(blob)) !== opened.sha256)
-        throw new Error('Die lokale Datei wurde während des Lesens verändert.');
+        throw new Error(tr('die_lokale_datei_wurde_waehrend_des'));
       return addSource(blob, opened.filename, {
         path: opened.path,
         ref: opened.ref,
@@ -394,7 +394,7 @@
     }
     if (!Number.isInteger(s.downloadId))
       throw new Error(
-        'Für diese Datei ist kein sicherer Löschzugriff vorhanden.'
+        tr('fuer_diese_datei_ist_kein_sicherer')
       );
     const list = await browser.downloads.search({ id: s.downloadId });
     if (
@@ -404,12 +404,12 @@
       list[0].exists === false
     )
       throw new Error(
-        'Die ursprüngliche Download-Datei ist nicht mehr eindeutig verfügbar.'
+        tr('die_urspruengliche_download_datei_ist_nicht')
       );
     const current = await fileFetch(C.pathURL(s.path));
     if ((await C.sha256(current)) !== s.hash)
       throw new Error(
-        'Die Download-Datei wurde verändert und wird nicht gelöscht.'
+        tr('die_download_datei_wurde_veraendert_und')
       );
     await browser.downloads.removeFile(s.downloadId);
     if (config.eraseHistory)
@@ -425,24 +425,24 @@
   async function finishArchive(job) {
     if (job.completeTagging && !job.inboxDone) {
       job.state = 'tagging';
-      job.message = 'Archiviert. Posteingangs-Tags werden entfernt …';
+      job.message = tr('archiviert_posteingangs_tags_werden_entfernt');
       try {
         await api(job.base).removeInboxTags(job.documentId);
         job.inboxDone = true;
         delete job.inboxWarning;
       } catch (e) {
         job.inboxWarning =
-          'Posteingangs-Tags konnten nicht bestätigt entfernt werden. ' +
+          tr('posteingangs_tags_konnten_nicht_bestaetigt_entfe') +
           e.message;
         job.state = 'success';
         job.message =
-          'In Paperless archiviert. Zuordnung noch offen; weitere Folgeschritte warten. Original bleibt erhalten.';
+          tr('in_paperless_archiviert_zuordnung_noch_offen');
         return;
       }
     }
     if (job.share && !job.shareURL) {
       job.state = 'sharing';
-      job.message = 'Archiviert. Öffentlicher Link wird erzeugt …';
+      job.message = tr('archiviert_oeffentlicher_link_wird_erzeugt');
       try {
         const link = await api(job.base).createShareLink(
           job.documentId,
@@ -452,17 +452,17 @@
         job.shareExpiration = link.expiration;
       } catch (e) {
         job.shareWarning =
-          'Öffentliche Freigabe nicht bestätigt. Bitte die Share Links am Dokument in Paperless prüfen. ' +
+          tr('oeffentliche_freigabe_nicht_bestaetigt_bitte_die') +
           e.message;
         job.state = 'success';
         job.message =
-          'In Paperless archiviert. Freigabe offen; ausgewählte Deck-Karten wurden noch nicht angelegt. Original bleibt erhalten.';
+          tr('in_paperless_archiviert_freigabe_offen_ausgewaeh');
         return;
       }
     }
     if (job.deck) {
       job.state = 'deck';
-      job.message = 'Archiviert. Deck-Karten werden angelegt …';
+      job.message = tr('archiviert_deck_karten_werden_angelegt');
       const create = deckQueue.then(async () => {
         const target = job.deck.target;
         const client = new Nextcloud.Client(target.base, target.username, () =>
@@ -496,33 +496,33 @@
         job.deckUncertain = !!e.uncertain;
         job.state = 'success';
         const count = job.deck.cards.filter((c) => c.done).length;
-        job.message = `In Paperless archiviert. Deck: ${count}/${job.deck.cards.length} Karten bestätigt. ${e.message} Original bleibt erhalten.`;
+        job.message = tr('in_paperless_archiviert_deck_x_x', count, job.deck.cards.length, e.message);
         return;
       } finally {
         delete job.allowDeckCreate;
       }
     }
-    let message = 'In Paperless archiviert.';
-    if (job.shareURL) message += ' Öffentlicher Freigabelink erstellt.';
+    let message = tr('in_paperless_archiviert');
+    if (job.shareURL) message += tr('oeffentlicher_freigabelink_erstellt');
     if (job.inboxDone)
-      message += ' Fertig zugeordnet; keine Posteingangs-Tags gesetzt.';
+      message += tr('fertig_zugeordnet_keine_posteingangs_tags_gesetz');
     if (job.deck)
-      message += ` ${job.deck.cards.length} Deck-Karte(n) mit Dokumentlink angelegt.`;
+      message += tr('x_deck_karte_n_mit_dokumentlink', job.deck.cards.length);
     if (job.deleteLocal) {
       job.state = 'cleanup';
-      job.message = 'Archiviert. Lokales Original wird geprüft und gelöscht …';
+      job.message = tr('archiviert_lokales_original_wird_geprueft_und');
       try {
         await removeOriginal(job.source);
-        message += ' Lokales Original gelöscht.';
+        message += tr('lokales_original_geloescht');
       } catch (e) {
-        message += ` Original bleibt erhalten: ${e.message}`;
+        message += tr('original_bleibt_erhalten_x', e.message);
         job.cleanupWarning = true;
       }
     } else
       message +=
         publicSource(job.source).kind === 'web'
           ? ''
-          : ' Lokales Original beibehalten.';
+          : tr('lokales_original_beibehalten');
     await release(job.source);
     delete job.source;
     job.state = 'success';
@@ -531,7 +531,7 @@
   async function monitor(job, maxChecks = 90) {
     job.busy = true;
     job.state = 'processing';
-    job.message = 'Paperless verarbeitet die PDF …';
+    job.message = tr('paperless_verarbeitet_die_pdf');
     void badge();
     try {
       for (let i = 0; i < maxChecks; i++) {
@@ -542,21 +542,21 @@
           job.state = state.state;
           job.message =
             state.state === 'duplicate_rejected'
-              ? 'Paperless hat die identische Datei abgelehnt. Ein erneuter Upload kann diese Serversperre nicht erzwingen. Original bleibt erhalten.'
+              ? tr('paperless_hat_die_identische_datei_abgelehnt')
               : state.state === 'cancelled'
-                ? 'Verarbeitung durch Paperless abgebrochen. Original bleibt erhalten.'
-                : 'Verarbeitung in Paperless fehlgeschlagen. Original bleibt erhalten.';
+                ? tr('verarbeitung_durch_paperless_abgebrochen_origina')
+                : tr('verarbeitung_in_paperless_fehlgeschlagen_origina');
           return;
         }
         if (state.state === 'success') {
           job.state = 'confirming';
-          job.message = 'Archiviertes Dokument wird bestätigt …';
+          job.message = tr('archiviertes_dokument_wird_bestaetigt');
           const doc = await api(job.base).request(
             `documents/${state.documentId}/`
           );
           if (Number(doc.id) !== state.documentId)
             throw new Error(
-              'Das archivierte Dokument konnte nicht bestätigt werden.'
+              tr('das_archivierte_dokument_konnte_nicht_bestaetigt')
             );
           if (!job.assignmentRemembered) {
             job.assignmentRemembered = true;
@@ -574,16 +574,16 @@
           return;
         }
         job.state = 'processing';
-        job.message = 'Paperless verarbeitet die PDF …';
+        job.message = tr('paperless_verarbeitet_die_pdf');
         if (i < maxChecks - 1)
           await new Promise((resolve) => setTimeout(resolve, 2000));
       }
       job.state = 'pending';
       job.message =
-        'Noch keine bestätigte Archivierung. Original bleibt erhalten. Status später erneut prüfen.';
+        tr('noch_keine_bestaetigte_archivierung_original_ble');
     } catch (e) {
       job.state = 'pending';
-      job.message = e.message + ' Original bleibt erhalten.';
+      job.message = e.message + tr('original_bleibt_erhalten');
     } finally {
       finished(job);
     }
@@ -592,7 +592,7 @@
     job.busy = true;
     job.unread = false;
     job.state = 'uploading';
-    job.message = 'PDF wird übertragen …';
+    job.message = tr('pdf_wird_uebertragen');
     void badge();
     try {
       job.taskId = await api(job.base).upload(
@@ -603,7 +603,7 @@
       await monitor(job);
     } catch (e) {
       job.state = 'uncertain';
-      job.message = e.message + ' Vor erneutem Senden in Paperless prüfen.';
+      job.message = e.message + tr('vor_erneutem_senden_in_paperless_pruefen');
       finished(job);
     }
   }
@@ -611,12 +611,12 @@
     job.busy = true;
     job.unread = false;
     job.state = 'checking';
-    job.message = 'Datei wird auf Dubletten geprüft …';
+    job.message = tr('datei_wird_auf_dubletten_geprueft');
     void badge();
     // Serialize preflights so two copies submitted together also see each other.
     const check = checkQueue.then(async () => {
       if (config.base !== job.base)
-        throw new Error('Die Zieladresse wurde geändert.');
+        throw new Error(tr('die_zieladresse_wurde_geaendert'));
       const hashes = await sourceFingerprints(job.source);
       job.checksum = hashes.sha256;
       const matches = await api(job.base).duplicates(hashes);
@@ -634,7 +634,7 @@
         ) {
           if (!matches.some((m) => m.id && m.id === prior.documentId))
             matches.push({
-              title: prior.name + ' · bereits in dieser Sitzung',
+              title: prior.name + tr('bereits_in_dieser_sitzung'),
               url: prior.documentURL || '',
               sessionJobId: prior.id
             });
@@ -664,14 +664,14 @@
         job.duplicates = matches;
         job.state = 'duplicate';
         job.message =
-          'Identische Datei gefunden. Trotzdem als weiteres Dokument übernehmen?';
+          tr('identische_datei_gefunden_trotzdem_als_weiteres');
         finished(job);
         return;
       }
     } catch (e) {
       job.state = 'check_failed';
       job.message =
-        e.message + ' Es wurde nichts hochgeladen. Original bleibt erhalten.';
+        e.message + tr('es_wurde_nichts_hochgeladen_original_bleibt');
       finished(job);
       return;
     }
@@ -780,7 +780,7 @@
     await browser.contextMenus.removeAll();
     browser.contextMenus.create({
       id: 'send',
-      title: 'An Paperless senden …',
+      title: tr('an_paperless_senden'),
       contexts: ['page', 'link']
     });
     for (const p of config.profiles)
@@ -794,7 +794,7 @@
       browser.contextMenus.create({
         id: 'custom',
         parentId: 'send',
-        title: 'Tags auswählen …',
+        title: tr('tags_auswaehlen'),
         contexts: ['page', 'link']
       });
   }
@@ -844,7 +844,7 @@
         expectedBase !== config.base ||
         expectedRevision !== authRevision
       )
-        throw new Error('Die Sitzung wurde geändert. Bitte erneut entsperren.');
+        throw new Error(tr('die_sitzung_wurde_geaendert_bitte_erneut'));
       series.enabled = raw.enabled === true;
       series.inherit = raw.inherit !== false;
     },
@@ -858,7 +858,7 @@
     },
     async saveSettings(raw) {
       await ready;
-      if (active()) throw new Error('Bitte die laufende Übertragung abwarten.');
+      if (active()) throw new Error(tr('bitte_die_laufende_uebertragung_abwarten'));
       const base = C.baseURL(raw.base, !!raw.allowHttp),
         changed = base !== config.base;
       config = {
@@ -887,11 +887,11 @@
     async unlock(rawToken) {
       await ready;
       if (!config.base)
-        throw new Error('Bitte zuerst die Paperless-Adresse speichern.');
+        throw new Error(tr('bitte_zuerst_die_paperless_adresse_speichern'));
       const key = String(rawToken).trim();
       if (!key || /\s/.test(key))
         throw new Error(
-          'Bitte einen gültigen API-Token ohne Leerzeichen eingeben.'
+          tr('bitte_einen_gueltigen_api_token_ohne')
         );
       const base = config.base,
         rev = ++authRevision;
@@ -900,7 +900,7 @@
       const tags = await client.list('tags');
       if (rev !== authRevision || base !== config.base)
         throw new Error(
-          'Anmeldung verworfen, weil die Sitzung oder Adresse geändert wurde.'
+          tr('anmeldung_verworfen_weil_die_sitzung_oder')
         );
       await browser.storage.session.set({ auth: { base, token: key } });
       catalog = null;
@@ -921,16 +921,16 @@
         username = String(raw.username || '').trim(),
         password = String(raw.password || '');
       if (!password || /[\r\n]/.test(password) || password.length > 4096)
-        throw new Error('Bitte ein gültiges Nextcloud-App-Passwort eingeben.');
+        throw new Error(tr('bitte_ein_gueltiges_nextcloud_app_passwort'));
       const client = new Nextcloud.Client(base, username, async () => password),
         boards = await client.boards();
       if (!boards.length)
         throw new Error(
-          'Keine bearbeitbaren Deck-Boards gefunden. Deck aktivieren und ein Board mit Liste anlegen.'
+          tr('keine_bearbeitbaren_deck_boards_gefunden_deck')
         );
       if (rev !== cloudRevision)
         throw new Error(
-          'Nextcloud-Anmeldung wurde verworfen, weil die Sitzung geändert wurde.'
+          tr('nextcloud_anmeldung_wurde_verworfen_weil_die')
         );
       await browser.storage.session.set({
         nextcloudAuth: { base, username, password, boards }
@@ -942,7 +942,7 @@
         .nextcloudAuth;
       if (!auth?.boards.some((b) => b.id === Number(boardId)))
         throw new Error(
-          'Zuerst mit Nextcloud verbinden und ein Board auswählen.'
+          tr('zuerst_mit_nextcloud_verbinden_und_ein')
         );
       const client = new Nextcloud.Client(auth.base, auth.username, () =>
         cloudPassword(auth)
@@ -954,7 +954,7 @@
     },
     async saveNextcloud(raw) {
       await ready;
-      if (active()) throw new Error('Bitte laufende Aufträge abwarten.');
+      if (active()) throw new Error(tr('bitte_laufende_auftraege_abwarten'));
       const base = C.baseURL(raw.base),
         username = String(raw.username || '').trim(),
         rev = cloudRevision;
@@ -966,16 +966,16 @@
           : null;
       if (!board)
         throw new Error(
-          'Zuerst mit Nextcloud verbinden und ein Board auswählen.'
+          tr('zuerst_mit_nextcloud_verbinden_und_ein')
         );
       const stack = (await this.deckStacks(board.id)).find(
         (s) => s.id === Number(raw.stackId)
       );
       if (!stack)
-        throw new Error('Bitte eine vorhandene Deck-Liste auswählen.');
+        throw new Error(tr('bitte_eine_vorhandene_deck_liste_auswaehlen'));
       if (rev !== cloudRevision || active())
         throw new Error(
-          'Sitzung hat sich geändert oder ein Auftrag läuft. Bitte erneut speichern.'
+          tr('sitzung_hat_sich_geaendert_oder_ein')
         );
       config.nextcloud = cleanNextcloud({
         base,
@@ -997,7 +997,7 @@
       await ready;
       if (!(await token()))
         throw new Error(
-          'Bitte zuerst den API-Token für diese Sitzung eingeben.'
+          tr('bitte_zuerst_den_api_token_fuer')
         );
       if (catalog && !refresh) return structuredClone(catalog);
       const base = config.base,
@@ -1019,12 +1019,12 @@
         result[key] = lists[i].status === 'fulfilled' ? lists[i].value : [];
         if (lists[i].status === 'rejected')
           result.warnings.push(
-            `${key}: keine Leseberechtigung oder nicht verfügbar.`
+            tr('x_keine_leseberechtigung_oder_nicht_verfuegbar', key)
           );
       });
       result.custom_fields_error = lists[4].status === 'rejected';
       if (base !== config.base || revision !== authRevision)
-        throw new Error('Sitzung hat sich geändert.');
+        throw new Error(tr('sitzung_hat_sich_geaendert'));
       catalog = result;
       return structuredClone(result);
     },
@@ -1043,7 +1043,7 @@
     async rememberTitle(value, expectedBase = config.base) {
       await ready;
       if (expectedBase !== config.base)
-        throw new Error('Die Paperless-Adresse hat sich geändert.');
+        throw new Error(tr('die_paperless_adresse_hat_sich_geaendert'));
       const base = config.base,
         title = String(value || '')
           .trim()
@@ -1081,7 +1081,7 @@
     },
     async createTag(name, color) {
       const clean = String(name).trim();
-      if (!clean) throw new Error('Tag-Name fehlt.');
+      if (!clean) throw new Error(tr('tag_name_fehlt'));
       const tag = await api().request('tags/', {
         method: 'POST',
         json: true,
@@ -1095,12 +1095,12 @@
     },
     async saveProfile(name, raw, existingId = null) {
       const clean = String(name).trim().slice(0, 70);
-      if (!clean) throw new Error('Profilnamen eingeben.');
+      if (!clean) throw new Error(tr('profilnamen_eingeben'));
       const old = existingId
         ? config.profiles.find((p) => p.id === existingId)
         : null;
       if (existingId && !old)
-        throw new Error('Das Profil existiert nicht mehr.');
+        throw new Error(tr('das_profil_existiert_nicht_mehr'));
       const profile = {
         id: old?.id || crypto.randomUUID(),
         name: clean,
@@ -1195,8 +1195,8 @@
         source.used ||
         source.existingBusy
       )
-        throw new Error('Auswahl oder Zieladresse geändert.');
-      if (!(await token())) throw new Error('Bitte Sitzung entsperren.');
+        throw new Error(tr('auswahl_oder_zieladresse_geaendert'));
+      if (!(await token())) throw new Error(tr('bitte_sitzung_entsperren'));
       const options = shareOptions(share);
       source.existingBusy = true;
       try {
@@ -1208,11 +1208,11 @@
           sources.get(sourceId) !== source ||
           source.used
         )
-          throw new Error('Auswahl oder Sitzung geändert.');
+          throw new Error(tr('auswahl_oder_sitzung_geaendert'));
         const match = matches.find((m) => m.id === Number(documentId));
         if (!match)
           throw new Error(
-            'Dieses Dokument wurde nicht als identische Dublette bestätigt.'
+            tr('dieses_dokument_wurde_nicht_als_identische')
           );
         const documentURL = match.url;
         let url = documentURL;
@@ -1226,7 +1226,7 @@
                 .createShareLink(Number(documentId), options)
                 .catch(() => {
                   throw new Error(
-                    'Freigabe nicht bestätigt. Bitte Share Links in Paperless prüfen; kein automatischer erneuter Versuch.'
+                    tr('freigabe_nicht_bestaetigt_bitte_share_links')
                   );
                 })
             );
@@ -1276,7 +1276,7 @@
       }
       if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password)
         throw new Error(
-          'Diese URL lässt sich nicht direkt laden. PDF speichern und über die Dateiauswahl hinzufügen.'
+          tr('diese_url_laesst_sich_nicht_direkt')
         );
       let response;
       try {
@@ -1287,22 +1287,22 @@
         });
       } catch (_) {
         throw new Error(
-          'PDF-Link nicht abrufbar. Bei geschützten PDFs Datei speichern und auswählen.'
+          tr('pdf_link_nicht_abrufbar_bei_geschuetzten')
         );
       }
       if (!response.ok) {
         const error = new Error(
-          `PDF-Download fehlgeschlagen (HTTP ${response.status}).`
+          tr('pdf_download_fehlgeschlagen_http_x', response.status)
         );
         if ([401, 403].includes(response.status))
           error.code = 'PDF_SOURCE_PROTECTED';
         throw error;
       }
       if (Number(response.headers.get('Content-Length')) > C.MAX_BYTES)
-        throw new Error('PDF ist größer als 100 MiB.');
+        throw new Error(tr('pdf_ist_groesser_als_100_mib'));
       if (/text\/html/i.test(response.headers.get('Content-Type') || '')) {
         const error = new Error(
-          'Der geschützte Viewer liefert beim direkten Abruf die Webmail-Seite statt der PDF.'
+          tr('der_geschuetzte_viewer_liefert_beim_direkten')
         );
         error.code = 'PDF_SOURCE_PROTECTED';
         throw error;
@@ -1316,7 +1316,7 @@
         total += value.byteLength;
         if (total > C.MAX_BYTES) {
           await reader.cancel();
-          throw new Error('PDF ist größer als 100 MiB.');
+          throw new Error(tr('pdf_ist_groesser_als_100_mib'));
         }
         parts.push(value);
       }
@@ -1326,7 +1326,7 @@
       } catch (error) {
         if (/^\s*</.test(await blob.slice(0, 64).text())) {
           const protectedError = new Error(
-            'Der geschützte Viewer liefert beim direkten Abruf eine Webseite statt der PDF.'
+            tr('der_geschuetzte_viewer_liefert_beim_direkten_2')
           );
           protectedError.code = 'PDF_SOURCE_PROTECTED';
           throw protectedError;
@@ -1365,7 +1365,7 @@
         now = Date.now();
       if (!Number.isFinite(since) || since < now - 10000 || since > now + 1000)
         throw new Error(
-          'Die Download-Überwachung konnte nicht sicher gestartet werden. Bitte erneut versuchen.'
+          tr('die_download_ueberwachung_konnte_nicht_sicher')
         );
       const startedAfter = new Date(since).toISOString(),
         expected = comparablePDFName(
@@ -1397,7 +1397,7 @@
           await new Promise((resolve) => setTimeout(resolve, 1000));
       }
       throw new Error(
-        'Innerhalb von zwei Minuten wurde kein neuer PDF-Download gefunden. Bitte erneut starten oder die gespeicherte PDF auswählen.'
+        tr('innerhalb_von_zwei_minuten_wurde_kein')
       );
     },
     async chooseDownload(id) {
@@ -1407,7 +1407,7 @@
         items[0].exists === false ||
         items[0].state !== 'complete'
       )
-        throw new Error('Download nicht mehr vorhanden.');
+        throw new Error(tr('download_nicht_mehr_vorhanden'));
       const d = items[0],
         blob = await fileFetch(C.pathURL(d.filename));
       await C.checkPDF(blob);
@@ -1424,9 +1424,9 @@
         base = config.base,
         revision = authRevision;
       if (!source || source.used)
-        throw new Error('Dateiauswahl nicht mehr verfügbar.');
+        throw new Error(tr('dateiauswahl_nicht_mehr_verfuegbar'));
       if (expectedBase !== base)
-        throw new Error('Die Paperless-Adresse hat sich geändert.');
+        throw new Error(tr('die_paperless_adresse_hat_sich_geaendert'));
       if (!(await token())) return { state: 'locked', matches: [] };
       const current = () =>
         sources.get(id) === source &&
@@ -1436,17 +1436,17 @@
       const task = previewQueue.then(async () => {
         if (!current())
           throw new Error(
-            'Dublettenprüfung verworfen: Auswahl oder Sitzung geändert.'
+            tr('dublettenpruefung_verworfen_auswahl_oder_sitzung')
           );
         const hashes = await sourceFingerprints(source);
         if (!current())
           throw new Error(
-            'Dublettenprüfung verworfen: Auswahl oder Sitzung geändert.'
+            tr('dublettenpruefung_verworfen_auswahl_oder_sitzung')
           );
         const matches = await api(base).duplicates(hashes);
         if (!current())
           throw new Error(
-            'Dublettenprüfung verworfen: Auswahl oder Sitzung geändert.'
+            tr('dublettenpruefung_verworfen_auswahl_oder_sitzung')
           );
         for (const job of jobs.values()) {
           if (
@@ -1461,7 +1461,7 @@
           ) {
             if (!matches.some((m) => m.id && m.id === job.documentId))
               matches.push({
-                title: job.name + ' · bereits in dieser Sitzung',
+                title: job.name + tr('bereits_in_dieser_sitzung'),
                 url: job.documentURL || '',
                 sessionJobId: job.id
               });
@@ -1475,7 +1475,7 @@
     async removeSource(id) {
       const s = sources.get(id);
       if (s?.existingBusy)
-        throw new Error('Bitte die laufende Linkerzeugung abwarten.');
+        throw new Error(tr('bitte_die_laufende_linkerzeugung_abwarten'));
       if (s && !s.used) await release(s);
     },
     async beginBatch() {
@@ -1490,7 +1490,7 @@
     },
     async sealBatch(id) {
       const batch = batches.get(id);
-      if (!batch) throw new Error('Versandgruppe nicht mehr verfügbar.');
+      if (!batch) throw new Error(tr('versandgruppe_nicht_mehr_verfuegbar'));
       batch.sealed = true;
       if (!batch.ids.size) {
         batches.delete(id);
@@ -1510,9 +1510,9 @@
       const revision = authRevision;
       if (expectedBase !== config.base)
         throw new Error(
-          'Die Zieladresse hat sich geändert. Zuordnung erneut prüfen.'
+          tr('die_zieladresse_hat_sich_geaendert_zuordnung')
         );
-      if (!(await token())) throw new Error('Bitte API-Token eingeben.');
+      if (!(await token())) throw new Error(tr('bitte_api_token_eingeben'));
       const metadata = C.metadata(raw);
       const share = shareOptions(raw.share);
       let definitions = [];
@@ -1520,7 +1520,7 @@
         const data = await this.metadata();
         if (data.custom_fields_error)
           throw new Error(
-            'Benutzerdefinierte Felder konnten nicht geladen werden. Bitte aktualisieren.'
+            tr('benutzerdefinierte_felder_konnten_nicht_geladen_')
           );
         definitions = data.custom_fields;
         metadata.custom_fields = CustomFields.validate(
@@ -1534,14 +1534,14 @@
       if (deckIDs.length) {
         if (!target || !(await cloudPassword(target)))
           throw new Error(
-            'Bitte Nextcloud in den Einstellungen verbinden und ein Deck-Board mit Liste speichern.'
+            tr('bitte_nextcloud_in_den_einstellungen_verbinden')
           );
         const cards = deckIDs.map((id) => {
           const field = definitions.find((f) => Number(f.id) === id),
             date = metadata.custom_fields?.[id];
           if (!field || field.data_type !== 'date' || !date)
             throw new Error(
-              'Für jeden ausgewählten Deck-Auftrag muss ein Datumsfeld ausgefüllt sein.'
+              tr('fuer_jeden_ausgewaehlten_deck_auftrag_muss')
             );
           CustomFields.dateOnly(date);
           return {
@@ -1556,23 +1556,23 @@
       }
       if (expectedBase !== config.base || revision !== authRevision)
         throw new Error(
-          'Die Zieladresse hat sich geändert. Bitte neu zuordnen.'
+          tr('die_zieladresse_hat_sich_geaendert_bitte')
         );
       const s = sources.get(id);
       if (!s || s.used || s.existingBusy)
         throw new Error(
-          'Datei nicht mehr verfügbar oder bereits in Verarbeitung.'
+          tr('datei_nicht_mehr_verfuegbar_oder_bereits')
         );
       if (deleteLocal && !publicSource(s).canDelete)
         throw new Error(
-          'Zum Löschen die Datei über den Dateihelfer oder die Firefox-Downloadliste auswählen.'
+          tr('zum_loeschen_die_datei_ueber_den')
         );
       let batchId = String(requestedBatch || '');
       if (batchId) {
         const batch = batches.get(batchId);
         if (!batch || batch.sealed)
           throw new Error(
-            'Versandgruppe ist nicht mehr verfügbar. Bitte erneut starten.'
+            tr('versandgruppe_ist_nicht_mehr_verfuegbar_bitte')
           );
       } else {
         batchId = crypto.randomUUID();
@@ -1587,7 +1587,7 @@
         !Array.isArray(approvedDuplicates) ||
         approvedDuplicates.some((k) => typeof k !== 'string' || !k)
       )
-        throw new Error('Ungültige Dublettenentscheidung.');
+        throw new Error(tr('ungueltige_dublettenentscheidung'));
       s.used = true;
       const job = {
         id: crypto.randomUUID(),
@@ -1619,17 +1619,17 @@
     },
     async decideDuplicate(id, accept) {
       if (typeof accept !== 'boolean')
-        throw new Error('Bitte Ja oder Nein wählen.');
+        throw new Error(tr('bitte_ja_oder_nein_waehlen'));
       await ready;
       if (accept && !(await token()))
-        throw new Error('Bitte zuerst die Sitzung entsperren.');
+        throw new Error(tr('bitte_zuerst_die_sitzung_entsperren'));
       const j = jobs.get(id);
       if (!j || j.busy || j.state !== 'duplicate')
-        throw new Error('Diese Dublettenentscheidung ist nicht mehr offen.');
+        throw new Error(tr('diese_dublettenentscheidung_ist_nicht_mehr_offen'));
       if (accept) {
         if (j.base !== config.base)
           throw new Error(
-            'Die Zieladresse wurde geändert. Bitte neu zuordnen.'
+            tr('die_zieladresse_wurde_geaendert_bitte_neu')
           );
         j.duplicateApproved = true;
         void uploadJob(j);
@@ -1638,13 +1638,13 @@
         await release(j.source);
         delete j.source;
         j.state = 'cancelled';
-        j.message = 'Nicht übernommen. Lokales Original bleibt erhalten.';
+        j.message = tr('nicht_uebernommen_lokales_original_bleibt_erhalt');
         finished(j);
       }
     },
     async retryDeck(id, allowCreate = false) {
       if (typeof allowCreate !== 'boolean')
-        throw new Error('Ungültige Bestätigung.');
+        throw new Error(tr('ungueltige_bestaetigung'));
       const j = jobs.get(id);
       if (j?.state === 'success' && j.deckWarning && !j.busy) {
         j.busy = true;
@@ -1654,7 +1654,7 @@
           .catch((e) => {
             j.state = 'success';
             j.deckWarning = true;
-            j.message = 'In Paperless archiviert. ' + e.message;
+            j.message = tr('in_paperless_archiviert_2') + e.message;
           })
           .finally(() => finished(j));
       }
@@ -1679,7 +1679,7 @@
       const job = jobs.get(id);
       if (!job?.documentURL)
         throw new Error(
-          'Für diesen Auftrag ist noch kein Paperless-Link verfügbar.'
+          tr('fuer_diesen_auftrag_ist_noch_kein')
         );
       await writeClipboard(job.documentURL);
       job.linkCopied = true;
@@ -1701,36 +1701,36 @@
     async documentAssignment(documentId, expectedBase = config.base) {
       await ready;
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       const base = config.base,
         revision = authRevision;
       if (base !== expectedBase || !(await token()))
         throw new Error(
-          'Bitte die Sitzung für diese Paperless-Adresse entsperren.'
+          tr('bitte_die_sitzung_fuer_diese_paperless')
         );
       const doc = await api(base).request(`documents/${documentId}/`);
       if (revision !== authRevision || base !== config.base || !(await token()))
         throw new Error(
-          'Die Sitzung wurde geändert. Zuordnung nicht übernommen.'
+          tr('die_sitzung_wurde_geaendert_zuordnung_nicht')
         );
       if (
         Number(doc.id) !== documentId ||
         !Array.isArray(doc.tags) ||
         doc.tags.some((id) => !Number.isSafeInteger(id) || id <= 0)
       )
-        throw new Error('Tags konnten nicht sicher gelesen werden.');
+        throw new Error(tr('tags_konnten_nicht_sicher_gelesen_werden'));
       const result = { tags: [...new Set(doc.tags)], custom_fields: {} };
       for (const key of ['correspondent', 'document_type', 'storage_path']) {
         const value = doc[key] ?? null;
         if (value !== null && (!Number.isSafeInteger(value) || value <= 0))
-          throw new Error('Ungültige Dokumentzuordnung.');
+          throw new Error(tr('ungueltige_dokumentzuordnung'));
         result[key] = value;
       }
       if (doc.custom_fields !== undefined && !Array.isArray(doc.custom_fields))
-        throw new Error('Ungültige benutzerdefinierte Felder.');
+        throw new Error(tr('ungueltige_benutzerdefinierte_felder'));
       for (const entry of doc.custom_fields || []) {
         if (!Number.isSafeInteger(entry.field) || entry.field <= 0)
-          throw new Error('Ungültige Feld-ID.');
+          throw new Error(tr('ungueltige_feld_id'));
         result.custom_fields[entry.field] = entry.value;
       }
       result.custom_fields = CustomFields.cleanMap(result.custom_fields);
@@ -1739,7 +1739,7 @@
     async documentPDF(documentId, expectedBase = config.base) {
       await ready;
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       const base = config.base,
         revision = authRevision;
       if (base !== expectedBase || !(await token())) return null;
@@ -1754,7 +1754,7 @@
     async documentPageCount(documentId, expectedBase = config.base) {
       await ready;
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       const base = config.base,
         revision = authRevision;
       if (base !== expectedBase || !(await token())) return null;
@@ -1769,7 +1769,7 @@
     async documentThumbnail(documentId, expectedBase = config.base) {
       await ready;
       if (!Number.isSafeInteger(documentId) || documentId <= 0)
-        throw new Error('Ungültige Dokument-ID.');
+        throw new Error(tr('ungueltige_dokument_id'));
       const base = config.base,
         revision = authRevision;
       if (base !== expectedBase || !(await token())) return null;
@@ -1818,21 +1818,21 @@
         j.manualShareBusy ||
         !options
       )
-        throw new Error('Bitte die bestätigte Archivierung abwarten.');
+        throw new Error(tr('bitte_die_bestaetigte_archivierung_abwarten'));
       if (j.base !== config.base || !(await token()))
         throw new Error(
-          'Bitte die Sitzung für die Paperless-Adresse dieses Auftrags entsperren.'
+          tr('bitte_die_sitzung_fuer_die_paperless')
         );
       if (j.shareWarning && !j.shareURL)
         throw new Error(
-          'Frühere Freigabe ist unklar. Bitte Share Links in Paperless prüfen.'
+          tr('fruehere_freigabe_ist_unklar_bitte_share')
         );
       j.manualShareBusy = true;
       try {
         if (!j.shareURL) {
           const doc = await api(j.base).request(`documents/${j.documentId}/`);
           if (Number(doc.id) !== j.documentId)
-            throw new Error('Dokument konnte nicht bestätigt werden.');
+            throw new Error(tr('dokument_konnte_nicht_bestaetigt_werden'));
           if (!jobShareRequests.has(id))
             jobShareRequests.set(
               id,
@@ -1840,7 +1840,7 @@
                 .createShareLink(j.documentId, options)
                 .catch(() => {
                   throw new Error(
-                    'Freigabe nicht bestätigt. Bitte Share Links in Paperless prüfen; kein automatischer erneuter Versuch.'
+                    tr('freigabe_nicht_bestaetigt_bitte_share_links')
                   );
                 })
             );
@@ -1854,7 +1854,7 @@
           delete j.linkCopyError;
         } catch (_) {
           j.linkCopyError =
-            'Link erstellt. Automatisches Kopieren nicht möglich; öffentlichen Link manuell kopieren.';
+            tr('link_erstellt_automatisches_kopieren_nicht_moegl');
         }
         delete j.manualShareError;
         return j.shareURL;
@@ -1868,7 +1868,7 @@
     async copyShareLink(id) {
       const j = jobs.get(id);
       if (!j?.shareURL)
-        throw new Error('Noch kein öffentlicher Link verfügbar.');
+        throw new Error(tr('noch_kein_oeffentlicher_link_verfuegbar'));
       await writeClipboard(j.shareURL);
       return j.shareURL;
     },
@@ -1911,7 +1911,7 @@
       info.linkText || tab?.title || ''
     ).catch(() =>
       notify(
-        'Versandfenster konnte nicht geöffnet werden. Bitte das Plugin-Symbol verwenden.'
+        tr('versandfenster_konnte_nicht_geoeffnet_werden_bit')
       )
     );
   });

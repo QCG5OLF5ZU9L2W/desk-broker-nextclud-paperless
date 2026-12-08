@@ -1,3 +1,4 @@
+const {i18n} = require('./i18n-mock.cjs');
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {readFileSync} = require('node:fs');
@@ -8,8 +9,8 @@ const backgroundCode = readFileSync(__dirname + '/../extension/background.js', '
 const task = '11111111-2222-4333-8444-555555555555';
 const pdf = new Blob(['%PDF-1.4\nTest document\n%%EOF'], {type:'application/pdf'});
 function context(fetcher = fetch) {
-  const ctx = {URL,Blob,FormData,TextDecoder,TextEncoder,btoa,Uint8Array,AbortSignal,crypto:webcrypto,fetch:fetcher,console,structuredClone,setTimeout,clearTimeout};
-  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname + '/../extension/keyboard.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/custom-fields.js','utf8'),ctx);vm.runInContext(coreCode,ctx);vm.runInContext(readFileSync(__dirname + '/../extension/nextcloud.js','utf8'),ctx); return ctx;
+  const ctx = {browser:{i18n:i18n()},URL,Blob,FormData,TextDecoder,TextEncoder,btoa,Uint8Array,AbortSignal,crypto:webcrypto,fetch:fetcher,console,structuredClone,setTimeout,clearTimeout};
+  vm.createContext(ctx);vm.runInContext(readFileSync(__dirname + '/../extension/i18n.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/keyboard.js','utf8'),ctx);vm.runInContext(readFileSync(__dirname + '/../extension/custom-fields.js','utf8'),ctx);vm.runInContext(coreCode,ctx);vm.runInContext(readFileSync(__dirname + '/../extension/nextcloud.js','utf8'),ctx); return ctx;
 }
 const C = context().Core;
 test('custom date shortcuts use calendar dates without time or DST drift', () => {
@@ -116,7 +117,7 @@ async function harness(mode='success',extra={}) {
   const ctx=context(fetcher);ctx.window=ctx;ctx.navigator={clipboard:{writeText:async text=>{if(extra.clipboardError)throw new Error('clipboard blocked');clipboard.push(text);}}};
   ctx.setTimeout=(fn,ms)=>setTimeout(fn,Math.min(ms,1));
   ctx.XMLHttpRequest=class {open(method,url){this.url=url;}send(){this.response=paths.get(decodeURIComponent(new URL(this.url).pathname));queueMicrotask(()=>this.response?this.onload():this.onerror());}};
-  ctx.browser={storage:{local:storage(local),session:storage(session)},permissions:{contains:async()=>false},runtime:{getURL:x=>'moz-extension://test/'+x,onInstalled:cb},notifications:{create:async(...args)=>messages.push(args.at(-1)),onClicked:cb},tabs:{create:async()=>{},query:async()=>activeTabs},windows:{create:async x=>windows.push(x)},browserAction:{onClicked:cb,setBadgeText:async x=>badges.push(x.text),setBadgeBackgroundColor:async()=>{},setTitle:async()=>{}},contextMenus:{removeAll:async()=>{},create(){},onClicked:{addListener:fn=>menuListeners.push(fn)}},downloads:{search:async query=>{downloadQueries.push(query);return query?.startedAfter?(extra.newDownloads||[]):[{id:4,filename:'/tmp/original.pdf',exists:true,state:'complete'}];},removeFile:async()=>{events.push('delete');paths.delete('/tmp/original.pdf');},erase:async()=>events.push('erase')}};
+  ctx.browser={i18n:i18n(),storage:{local:storage(local),session:storage(session)},permissions:{contains:async()=>false},runtime:{getURL:x=>'moz-extension://test/'+x,onInstalled:cb},notifications:{create:async(...args)=>messages.push(args.at(-1)),onClicked:cb},tabs:{create:async()=>{},query:async()=>activeTabs},windows:{create:async x=>windows.push(x)},browserAction:{onClicked:cb,setBadgeText:async x=>badges.push(x.text),setBadgeBackgroundColor:async()=>{},setTitle:async()=>{}},contextMenus:{removeAll:async()=>{},create(){},onClicked:{addListener:fn=>menuListeners.push(fn)}},downloads:{search:async query=>{downloadQueries.push(query);return query?.startedAfter?(extra.newDownloads||[]):[{id:4,filename:'/tmp/original.pdf',exists:true,state:'complete'}];},removeFile:async()=>{events.push('delete');paths.delete('/tmp/original.pdf');},erase:async()=>events.push('erase')}};
   vm.runInContext(backgroundCode,ctx);
   const P=ctx.Paperless;await P.saveSettings({base:'https://archive.test/',eraseHistory:true});await P.unlock('session-secret');
   return {P,local,session,events,network,paths,windows,badges,messages,downloadQueries,clipboard,setTabs:tabs=>{activeTabs=tabs;},menuClick:async(info,tab)=>{menuListeners[0](info,tab);await new Promise(resolve=>setImmediate(resolve));},status:x=>{status=x;}};

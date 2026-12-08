@@ -3,7 +3,7 @@
   const id = (value) => {
     const n = Number(value);
     if (!Number.isSafeInteger(n) || n <= 0)
-      throw new Error('Ungültige Deck-ID.');
+      throw new Error(tr('ungueltige_deck_id'));
     return n;
   };
   const md = (value) =>
@@ -26,14 +26,14 @@
       link.username ||
       link.password
     )
-      throw new Error('Ungültiger Paperless-Link.');
+      throw new Error(tr('ungueltiger_paperless_link'));
     const href = link.href.replace(/[()]/g, (c) => encodeURIComponent(c));
     return {
       title: `${name}: ${title}`.replace(/[\r\n]+/g, ' ').slice(0, 255),
       type: 'plain',
       order: 999,
       duedate: due || dueDate(date),
-      description: `${md(name)}: ${date}\n\n${md(title)}\n\n[Dokument in Paperless öffnen](${href})`
+      description: tr('x_x_x_dokument_in_paperless', md(name), date, md(title), href)
     };
   }
   function matches(card, data) {
@@ -53,7 +53,7 @@
       this.fetcher = fetcher.bind(root);
       if (!this.username || /[:\r\n]/.test(this.username))
         throw new Error(
-          'Bitte einen gültigen Nextcloud-Benutzernamen eingeben.'
+          tr('bitte_einen_gueltigen_nextcloud_benutzernamen_ei')
         );
     }
     async request(path, { method = 'GET', body } = {}) {
@@ -63,13 +63,13 @@
           path
         )
       )
-        throw new Error('Ungültiger Deck-API-Pfad.');
+        throw new Error(tr('ungueltiger_deck_api_pfad'));
       const url = new URL('index.php/apps/deck/api/v1.0/' + path, this.base)
           .href,
         password = await this.passwordProvider();
       if (!password)
         throw new Error(
-          'Nextcloud-Sitzung gesperrt. In den Einstellungen entsperren.'
+          tr('nextcloud_sitzung_gesperrt_in_den_einstellungen')
         );
       const bytes = new TextEncoder().encode(this.username + ':' + password),
         auth = btoa(Array.from(bytes, (c) => String.fromCharCode(c)).join(''));
@@ -91,14 +91,14 @@
         });
       } catch (_) {
         const e = new Error(
-          'Nextcloud nicht erreichbar oder Anfrage unterbrochen.'
+          tr('nextcloud_nicht_erreichbar_oder_anfrage_unterbro')
         );
         e.uncertain = method === 'POST';
         throw e;
       }
       if (!response.ok) {
         const e = new Error(
-          `Deck-Anfrage fehlgeschlagen (HTTP ${response.status}). Anmeldung, Deck-Rechte und Serveradresse prüfen.`
+          tr('deck_anfrage_fehlgeschlagen_http_x_anmeldung', response.status)
         );
         e.uncertain = method === 'POST' && response.status >= 500;
         throw e;
@@ -106,7 +106,7 @@
       try {
         return await response.json();
       } catch (_) {
-        const e = new Error('Deck lieferte keine gültige JSON-Antwort.');
+        const e = new Error(tr('deck_lieferte_keine_gueltige_json_antwort'));
         e.uncertain = method === 'POST';
         throw e;
       }
@@ -114,7 +114,7 @@
     async boards() {
       const data = await this.request('boards');
       if (!Array.isArray(data))
-        throw new Error('Deck liefert keine Board-Liste.');
+        throw new Error(tr('deck_liefert_keine_board_liste'));
       return data
         .filter(
           (b) =>
@@ -126,7 +126,7 @@
     }
     async stacks(board) {
       const data = await this.request(`boards/${id(board)}/stacks`);
-      if (!Array.isArray(data)) throw new Error('Deck liefert keine Listen.');
+      if (!Array.isArray(data)) throw new Error(tr('deck_liefert_keine_listen'));
       return data
         .filter((s) => !s.deletedAt)
         .map((s) => ({ ...s, id: id(s.id), name: String(s.title) }));
@@ -147,7 +147,7 @@
       if (known) {
         if (!matches(known.card, data))
           throw new Error(
-            'Die vorhandene Deck-Karte wurde geändert. Bitte in Deck prüfen; sie wird nicht überschrieben.'
+            tr('die_vorhandene_deck_karte_wurde_geaendert')
           );
         entry.cardId = id(known.card.id);
         entry.attempted = false;
@@ -155,17 +155,17 @@
       }
       if (entry.cardId)
         throw new Error(
-          'Die bereits angelegte Deck-Karte ist nicht mehr auffindbar. Bitte in Deck prüfen.'
+          tr('die_bereits_angelegte_deck_karte_ist')
         );
       if (entry.attempted && !allowCreate) {
         const e = new Error(
-          'Die Kartenanlage wurde nicht eindeutig bestätigt. Zuerst in Deck prüfen; es wird keine zweite Karte automatisch angelegt.'
+          tr('die_kartenanlage_wurde_nicht_eindeutig_bestaetig')
         );
         e.uncertain = true;
         throw e;
       }
       if (!stacks.some((s) => s.id === stack))
-        throw new Error('Die gewählte Deck-Liste existiert nicht mehr.');
+        throw new Error(tr('die_gewaehlte_deck_liste_existiert_nicht'));
       entry.attempted = true;
       let card;
       try {
@@ -175,7 +175,7 @@
         throw e;
       }
       if (!card?.id) {
-        const e = new Error('Deck hat keine Karten-ID bestätigt.');
+        const e = new Error(tr('deck_hat_keine_karten_id_bestaetigt'));
         e.uncertain = true;
         throw e;
       }
@@ -184,7 +184,7 @@
         card = await this.request(`${route}/${entry.cardId}`);
       if (!matches(card, data))
         throw new Error(
-          'Deck hat Datum und Dokumentlink noch nicht bestätigt. Bitte Karte prüfen.'
+          tr('deck_hat_datum_und_dokumentlink_noch')
         );
       entry.attempted = false;
       return this.cardLink(board, entry.cardId);
